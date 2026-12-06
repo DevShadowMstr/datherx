@@ -20,6 +20,7 @@ Marca y plan:
 - `distro/` — perfil de `live-build`: paquetes, marca, idioma, instalador.
   Ver `distro/README.md`.
 - `brand/` — isotipo, logotipo, paleta, fondos y hoja de marca (`hoja-de-marca.html`).
+- `web/` — sitio local: `./serve.sh` levanta `http://127.0.0.1:8080`, `./serve.sh stop` lo baja.
 - `kernel/` — esqueleto de kernel x86_64 para Limine. `make verify` sin QEMU.
 - `.github/workflows/build-iso.yml` — compila la ISO gratis en GitHub Actions,
   en contenedor Debian, sin instalar nada localmente.
