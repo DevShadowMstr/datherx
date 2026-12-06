@@ -1,0 +1,74 @@
+# DatherX OS — paquetes base (toda edición)
+# Formato live-build: un paquete por línea, # comenta.
+
+# --- sistema vivo ---
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+locales
+console-setup
+keyboard-configuration
+tzdata
+sudo
+ca-certificates
+gnupg
+apt-utils
+
+# --- herramientas ---
+curl
+wget
+nano
+less
+htop
+pciutils
+usbutils
+rsync
+unzip
+zip
+xz-utils
+file
+lsof
+tree
+
+# --- red ---
+network-manager
+network-manager-gnome
+wpasupplicant
+rfkill
+avahi-daemon
+libnss-mdns
+
+# --- servidor gráfico ---
+xorg
+xserver-xorg
+xserver-xorg-input-libinput
+xserver-xorg-video-amdgpu
+xserver-xorg-video-intel
+xserver-xorg-video-nouveau
+xinit
+x11-utils
+x11-xserver-utils
+
+# --- audio ---
+pipewire
+pipewire-pulse
+wireplumber
+alsa-utils
+pavucontrol
+
+# --- impresión y escaneo (escuelas) ---
+cups
+cups-client
+cups-filters
+system-config-printer
+sane-utils
+simple-scan
+
+# --- fuentes ---
+fontconfig
+fonts-inter
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-liberation2
+fonts-dejavu-core

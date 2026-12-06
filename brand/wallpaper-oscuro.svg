@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="brillo" cx="0.72" cy="0.72" r="0.75">
+      <stop offset="0%" stop-color="#C9A227" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#C9A227" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#0B0B0C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0BC48"/>
+      <stop offset="100%" stop-color="#A8831A"/>
+    </linearGradient>
+    <linearGradient id="hueso" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F0EB"/>
+      <stop offset="100%" stop-color="#B9B6AF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#0B0B0C"/>
+  <rect width="1920" height="1080" fill="url(#brillo)"/>
+
+  <!-- X grande, marca de agua -->
+  <g opacity="0.10" transform="translate(960 500)">
+    <path d="M-300 -300 L300 300" stroke="url(#oro)" stroke-width="42" stroke-linecap="butt"/>
+    <path d="M300 -300 L100 -100" stroke="url(#hueso)" stroke-width="42" stroke-linecap="butt"/>
+    <path d="M-100 100 L-300 300" stroke="url(#hueso)" stroke-width="42" stroke-linecap="butt"/>
+  </g>
+
+  <!-- firma -->
+  <g transform="translate(96 900)">
+    <path d="M0 0 L56 56" stroke="url(#oro)" stroke-width="9"/>
+    <path d="M56 0 L40 16" stroke="url(#hueso)" stroke-width="9"/>
+    <path d="M16 40 L0 56" stroke="url(#hueso)" stroke-width="9"/>
+    <text x="86" y="34" font-family="Inter, Helvetica Neue, Arial, sans-serif"
+          font-size="40" font-weight="600" letter-spacing="-0.5" fill="#F2F0EB">Dather<tspan fill="#C9A227">X</tspan></text>
+    <text x="88" y="66" font-family="Inter, Helvetica Neue, Arial, sans-serif"
+          font-size="13" letter-spacing="4.5" fill="#6B6B70">EL SISTEMA QUE AÚN NO EXISTE</text>
+  </g>
+</svg>

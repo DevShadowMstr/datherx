@@ -1,0 +1,30 @@
+---
+# Calamares — marca de DatherX OS
+componentName: datherx
+
+strings:
+    productName:         "DatherX OS"
+    shortProductName:    "DatherX"
+    version:             "0.1.0 alpha"
+    shortVersion:        "0.1.0"
+    versionedName:       "DatherX OS 0.1.0 alpha"
+    shortVersionedName:  "DatherX 0.1.0"
+    bootloaderEntryName: "DatherX OS"
+    productUrl:          "https://datherx.mx"
+    supportUrl:          "https://datherx.mx/soporte"
+    releaseNotesUrl:     "https://datherx.mx/notas"
+    knownIssuesUrl:      "https://github.com/datherx/datherx-os/issues"
+    donateUrl:           ""
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "wallpaper.png"
+
+slideshow:               "none"
+
+style:
+    sidebarBackground:    "#0B0B0C"
+    sidebarText:          "#F2F0EB"
+    sidebarTextSelect:    "#C9A227"
+    sidebarTextHighlight: "#0B0B0C"

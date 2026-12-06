@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <rect width="800" height="480" fill="#0B0B0C"/>
+  <text x="48" y="64" font-family="Inter, Helvetica, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#6B6B70">DATHERX · PALETA</text>
+
+  <rect x="48" y="96" width="160" height="160" rx="12" fill="#0B0B0C" stroke="#2A2A2E"/>
+  <text x="48" y="284" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" fill="#F2F0EB">Ónix</text>
+  <text x="48" y="306" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#6B6B70">#0B0B0C</text>
+
+  <rect x="232" y="96" width="160" height="160" rx="12" fill="#C9A227"/>
+  <text x="232" y="284" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" fill="#F2F0EB">Oro</text>
+  <text x="232" y="306" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#6B6B70">#C9A227</text>
+
+  <rect x="416" y="96" width="160" height="160" rx="12" fill="#F2F0EB"/>
+  <text x="416" y="284" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" fill="#F2F0EB">Hueso</text>
+  <text x="416" y="306" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#6B6B70">#F2F0EB</text>
+
+  <rect x="600" y="96" width="160" height="160" rx="12" fill="#6B6B70"/>
+  <text x="600" y="284" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" fill="#F2F0EB">Gris</text>
+  <text x="600" y="306" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#6B6B70">#6B6B70</text>
+
+  <text x="48" y="380" font-family="Inter, Helvetica, Arial, sans-serif" font-size="40" font-weight="600" fill="#F2F0EB">Dather<tspan fill="#C9A227">X</tspan></text>
+  <text x="48" y="424" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" letter-spacing="5" fill="#6B6B70">TITULARES: SPACE GROTESK · TEXTO: INTER</text>
+</svg>

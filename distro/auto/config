@@ -1,0 +1,67 @@
+#!/bin/sh
+# Configuración de live-build para DatherX OS.
+# No se ejecuta sola: la llama build.sh (o `lb config` con LB_EDITION en el entorno).
+set -eu
+
+LB_EDITION="${LB_EDITION:-xfce}"
+LB_VERSION="${LB_VERSION:-0.1.0}"
+
+case "$LB_EDITION" in
+  xfce)
+    # Edición base: ligera, arranca en cualquier equipo de escuela.
+    DESKTOP_PKGS="task-xfce-desktop lightdm lightdm-gtk-greeter
+      xfce4-terminal thunar thunar-volman gvfs gvfs-backends gvfs-fuse
+      file-roller evince"
+    ;;
+  kde)
+    # Edición escritorio: más pulida y con mejor HiDPI.
+    DESKTOP_PKGS="task-kde-desktop sddm
+      dolphin ark okular"
+    ;;
+  *)
+    echo "Edición desconocida: $LB_EDITION (usa xfce o kde)" >&2
+    exit 1
+    ;;
+esac
+
+# Aplicaciones comunes a toda edición.
+APP_PKGS="firefox-esr libreoffice libreoffice-l10n-es libreoffice-gtk3
+  vlc poppler-utils fonts-inter fonts-noto-core fonts-noto-color-emoji
+  fonts-liberation2 fonts-dejavu-core plymouth plymouth-themes
+  calamares calamares-settings-debian"
+
+if [ "${LB_EDUCACION:-1}" = "1" ]; then
+  APP_PKGS="$APP_PKGS gcompris-qt tuxpaint"
+fi
+
+lb config noauto \
+  --mode debian \
+  --system live \
+  --architectures amd64 \
+  --distribution trixie \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --binary-images iso-hybrid \
+  --bootloaders "syslinux,grub-efi" \
+  --memtest none \
+  --apt-recommends false \
+  --firmware-binary true \
+  --firmware-chroot true \
+  --checksums sha256 \
+  --image-name "datherx-os" \
+  --iso-application "DatherX OS" \
+  --iso-preparer "DatherX" \
+  --iso-publisher "DatherX · https://datherx.mx" \
+  --iso-volume "DATHERX_OS" \
+  --mirror-bootstrap "http://deb.debian.org/debian/" \
+  --mirror-chroot "http://deb.debian.org/debian/" \
+  --mirror-chroot-security "http://security.debian.org/debian-security/" \
+  --mirror-binary "http://deb.debian.org/debian/" \
+  --mirror-binary-security "http://security.debian.org/debian-security/" \
+  --keyring-packages debian-archive-keyring \
+  --linux-flavours amd64 \
+  --linux-packages "linux-image" \
+  --bootappend-live "boot=live components username=datherx hostname=datherx locales=es_MX.UTF-8 keyboard-layouts=latam keyboard-model=pc105 timezone=America/Mexico_City" \
+  --packages "$(echo "$DESKTOP_PKGS $APP_PKGS" | tr '\n' ' ' | tr -s ' ')" \
+  "${@}"
+
+echo "auto/config: edición=$LB_EDITION versión=$LB_VERSION listo"

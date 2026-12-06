@@ -1,0 +1,22 @@
+#!/bin/sh
+# DatherX OS — limpieza final del chroot
+set -e
+
+apt-get clean
+rm -rf /var/lib/apt/lists/*
+rm -rf /var/cache/apt/archives/*.deb
+rm -f /etc/ssh/ssh_host_*
+rm -f /root/.bash_history
+find /var/log -type f -exec truncate -s 0 {} + 2>/dev/null || true
+
+# Nota de bienvenida para el usuario de la sesión viva
+cat > /etc/skel/.datherx-bienvenida <<'EOF'
+Bienvenido a DatherX OS.
+
+  · Este es un sistema vivo: nada de lo que hagas aquí se guarda al apagar.
+  · Instálalo con el icono "Instalar DatherX OS" del escritorio.
+  · Dudas: https://datherx.mx/soporte
+
+DatherX OS se construye sobre Debian y su código es abierto.
+EOF
+chmod 644 /etc/skel/.datherx-bienvenida

@@ -1,0 +1,26 @@
+#!/bin/sh
+# DatherX OS — idioma, teclado y zona horaria de México
+set -e
+
+# Español de México
+sed -i 's/^# *es_MX.UTF-8 UTF-8/es_MX.UTF-8 UTF-8/' /etc/locale.gen || true
+grep -q '^es_MX.UTF-8 UTF-8' /etc/locale.gen || echo 'es_MX.UTF-8 UTF-8' >> /etc/locale.gen
+locale-gen
+update-locale LANG=es_MX.UTF-8 LANGUAGE="es_MX:es" LC_TIME=es_MX.UTF-8 LC_NUMERIC=es_MX.UTF-8
+
+# Teclado latinoamericano (consola + X)
+cat > /etc/default/keyboard <<'EOF'
+XKBMODEL="pc105"
+XKBLAYOUT="latam"
+XKBVARIANT=""
+XKBOPTIONS=""
+BACKSPACE="guess"
+EOF
+cat > /etc/vconsole.conf <<'EOF'
+KEYMAP=la-latin1
+FONT=LatArCyrHeb-16
+EOF
+
+# Zona horaria
+ln -sf /usr/share/zoneinfo/America/Mexico_City /etc/localtime
+echo "America/Mexico_City" > /etc/timezone

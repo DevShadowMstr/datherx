@@ -1,0 +1,17 @@
+# Artefactos de live-build
+cache/
+binary/
+chroot/
+bootstrap/
+config/binary
+config/chroot
+config/bootstrap
+
+# ISOs y sumas
+*.iso
+*.iso.zsync
+*.sha256
+SHA256SUMS.txt
+
+# Logs
+*.log

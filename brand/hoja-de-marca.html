@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DatherX — hoja de marca</title>
+<style>
+  :root{
+    --onix:#0B0B0C; --oro:#C9A227; --hueso:#F2F0EB; --gris:#6B6B70; --linea:#242428;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--onix);color:var(--hueso);
+       font-family:Inter,Helvetica,Arial,sans-serif;
+       padding:56px 48px 80px;max-width:1100px;margin:0 auto}
+  header{display:flex;align-items:center;gap:28px;flex-wrap:wrap;
+         border-bottom:1px solid var(--linea);padding-bottom:32px;margin-bottom:44px}
+  header img{width:96px;height:96px}
+  h1{font-size:56px;margin:0;font-weight:600;letter-spacing:-1px}
+  h1 span{color:var(--oro)}
+  .lema{color:var(--gris);letter-spacing:.28em;font-size:12px;margin-top:10px;text-transform:uppercase}
+  h2{font-size:12px;letter-spacing:.24em;color:var(--gris);text-transform:uppercase;
+     font-weight:500;margin:0 0 18px}
+  section{margin-bottom:52px}
+  .fila{display:flex;gap:20px;flex-wrap:wrap}
+  .tarjeta{background:#111113;border:1px solid var(--linea);border-radius:16px;padding:20px;flex:1;min-width:200px}
+  .muestra{height:110px;border-radius:10px;margin-bottom:14px;border:1px solid var(--linea)}
+  .nombre{font-size:14px;margin-bottom:4px}
+  .hex{font-size:12px;color:var(--gris);font-family:ui-monospace,FreeMono,monospace}
+  .logos{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+  .caja{background:#111113;border:1px solid var(--linea);border-radius:16px;padding:24px;
+        display:flex;align-items:center;justify-content:center;flex:1;min-width:260px}
+  .caja img{max-width:100%}
+  ul{line-height:1.8;color:#CFCDC7;padding-left:18px;margin:0}
+  code{font-family:ui-monospace,FreeMono,monospace;color:var(--oro);font-size:13px}
+  footer{border-top:1px solid var(--linea);padding-top:22px;color:var(--gris);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="isotipo.svg" alt="isotipo DatherX">
+  <div>
+    <h1>Dather<span>X</span></h1>
+    <div class="lema">El sistema que aún no existe</div>
+  </div>
+</header>
+
+<section>
+  <h2>Isotipo y logotipo</h2>
+  <div class="logos">
+    <div class="caja"><img src="isotipo.svg" style="width:200px" alt="isotipo"></div>
+    <div class="caja"><img src="horizontal.svg" alt="logotipo horizontal"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Paleta</h2>
+  <div class="fila">
+    <div class="tarjeta"><div class="muestra" style="background:#0B0B0C"></div>
+      <div class="nombre">Ónix</div><div class="hex">#0B0B0C</div></div>
+    <div class="tarjeta"><div class="muestra" style="background:#C9A227"></div>
+      <div class="nombre">Oro</div><div class="hex">#C9A227</div></div>
+    <div class="tarjeta"><div class="muestra" style="background:#F2F0EB"></div>
+      <div class="nombre">Hueso</div><div class="hex">#F2F0EB</div></div>
+    <div class="tarjeta"><div class="muestra" style="background:#6B6B70"></div>
+      <div class="nombre">Gris</div><div class="hex">#6B6B70</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Fondo</h2>
+  <div class="caja" style="padding:0;overflow:hidden">
+    <img src="wallpaper-oscuro.png" alt="fondo DatherX 1920x1080">
+  </div>
+</section>
+
+<section>
+  <h2>Uso</h2>
+  <ul>
+    <li>Fondo ónix por defecto; la versión clara es para papelería y documentos.</li>
+    <li>La <strong>X</strong> siempre en oro; nunca se separa del resto del nombre.</li>
+    <li>Área libre mínima alrededor del logo: el alto de la X.</li>
+    <li>No deformar, no poner sombras, no cambiar la paleta.</li>
+    <li>Tipografía: <code>Space Grotesk</code> en títulos, <code>Inter</code> en texto.</li>
+  </ul>
+</section>
+
+<footer>DatherX · DatherX OS · 2026-12-05</footer>
+
+</body>
+</html>

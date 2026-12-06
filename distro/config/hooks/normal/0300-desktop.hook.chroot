@@ -1,0 +1,60 @@
+#!/bin/sh
+# DatherX OS — sesión viva: autologin y escritorio con la marca
+set -e
+
+# --- LightDM (edición XFCE) ---
+if [ -d /etc/lightdm ]; then
+  mkdir -p /etc/lightdm/lightdm.conf.d
+  SESSION=xfce
+  [ -f /usr/share/xsessions/plasma.desktop ] && SESSION=plasma
+  cat > /etc/lightdm/lightdm.conf.d/50-datherx.conf <<EOF
+[Seat:*]
+autologin-user=datherx
+autologin-user-timeout=0
+greeter-session=lightdm-gtk-greeter
+user-session=$SESSION
+EOF
+  cat > /etc/lightdm/lightdm-gtk-greeter.conf <<'EOF'
+[greeter]
+background=/usr/share/backgrounds/datherx/datherx-oscuro.png
+theme-name=Adwaita-dark
+icon-theme-name=Adwaita
+font-name=Inter 11
+xft-antialias=true
+xft-hintstyle=hintslight
+indicators=~host;~spacer;~clock;~spacer;~session;~power
+EOF
+fi
+
+# --- SDDM (edición KDE) ---
+if [ -d /etc/sddm.conf.d ] || [ -x /usr/bin/sddm ]; then
+  mkdir -p /etc/sddm.conf.d
+  cat > /etc/sddm.conf.d/50-datherx.conf <<'EOF'
+[Autologin]
+User=datherx
+Session=plasma
+
+[Theme]
+Current=breeze
+EOF
+fi
+
+# --- Fondo de XFCE para el usuario de la sesión viva ---
+mkdir -p /etc/xdg/xfce4/xfconf/xfce-perchannel-xml /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
+cat > /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="screen0" type="empty">
+      <property name="monitor0" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/datherx/datherx-oscuro.png"/>
+          <property name="image-style" type="int" value="5"/>
+        </property>
+      </property>
+    </property>
+  </property>
+</channel>
+EOF
+cp /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml \
+   /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml

@@ -1,0 +1,15 @@
+# build del kernel
+kernel/build/
+
+# artefactos de ISO (ver distro/.gitignore)
+distro/cache/
+distro/binary/
+distro/chroot/
+distro/bootstrap/
+distro/*.iso
+distro/*.sha256
+
+# temporales
+*.o
+*.elf
+*.tmp

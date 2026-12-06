@@ -1,0 +1,45 @@
+#!/bin/sh
+# DatherX OS — identidad del sistema
+set -e
+
+# os-release (el /etc/os-release de Debian es un symlink a /usr/lib/os-release)
+cat > /usr/lib/os-release <<'EOF'
+PRETTY_NAME="DatherX OS 0.1.0 (alpha)"
+NAME="DatherX OS"
+VERSION_ID="0.1.0"
+VERSION="0.1.0 (alpha)"
+VERSION_CODENAME=datherx
+ID=datherx
+ID_LIKE=debian
+HOME_URL="https://datherx.mx"
+SUPPORT_URL="https://datherx.mx/soporte"
+BUG_REPORT_URL="https://github.com/datherx/datherx-os/issues"
+PRIVACY_POLICY_URL="https://datherx.mx/privacidad"
+EOF
+[ -e /etc/os-release ] || ln -s ../usr/lib/os-release /etc/os-release
+
+cat > /etc/lsb-release <<'EOF'
+DISTRIB_ID=DatherX
+DISTRIB_RELEASE=0.1.0
+DISTRIB_CODENAME=datherx
+DISTRIB_DESCRIPTION="DatherX OS 0.1.0 (alpha)"
+EOF
+
+cat > /etc/datherx-release <<'EOF'
+DatherX OS 0.1.0 "incienso" (alpha)
+Base: Debian 13 (trixie)
+https://datherx.mx
+EOF
+
+cat > /etc/issue <<'EOF'
+
+  DatherX OS 0.1.0 (alpha)  ·  https://datherx.mx
+
+EOF
+
+cat > /etc/issue.net <<'EOF'
+DatherX OS 0.1.0 (alpha)
+EOF
+
+# Plymouth: usa el tema por defecto de Debian.
+# TODO (0.2): tema propio con el isotipo; requiere generar throbber-*.png.

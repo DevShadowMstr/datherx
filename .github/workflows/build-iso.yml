@@ -1,0 +1,59 @@
+name: build-iso
+
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "Edición del escritorio"
+        type: choice
+        options: [xfce, kde]
+        default: xfce
+  push:
+    paths:
+      - "distro/**"
+      - ".github/workflows/build-iso.yml"
+
+jobs:
+  iso:
+    # Runner completo (VM) para poder usar un contenedor privilegiado:
+    # debootstrap necesita montar /proc, /sys y /dev dentro del chroot.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      EDITION: ${{ inputs.edition || 'xfce' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir ISO en contenedor Debian 13
+        run: |
+          set -eu
+          docker run --privileged --rm \
+            -e LB_EDITION="$EDITION" \
+            -e LB_EDUCACION=1 \
+            -v "$PWD/distro:/build" -w /build \
+            debian:trixie bash -ec '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update
+              apt-get install -y --no-install-recommends \
+                live-build debootstrap xorriso squashfs-tools dosfstools mtools \
+                grub-efi-amd64-bin syslinux-common isolinux ca-certificates \
+                fdisk file
+              lb config
+              lb build
+            '
+
+      - name: Resumen
+        run: |
+          set -eu
+          cd distro
+          ls -lh ./*.iso
+          sha256sum ./*.iso | tee SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: datherx-os-${{ env.EDITION }}
+          path: |
+            distro/*.iso
+            distro/SHA256SUMS.txt
+          retention-days: 14

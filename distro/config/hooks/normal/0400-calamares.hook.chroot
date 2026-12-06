@@ -1,0 +1,21 @@
+#!/bin/sh
+# DatherX OS — instalador Calamares con marca propia
+set -e
+
+BRAND=/etc/calamares/branding/datherx
+if [ -d "$BRAND" ]; then
+  if [ -f /etc/calamares/settings.conf ]; then
+    if grep -q '^branding:' /etc/calamares/settings.conf; then
+      sed -i 's/^branding:.*/branding: datherx/' /etc/calamares/settings.conf
+    else
+      printf '\nbranding: datherx\n' >> /etc/calamares/settings.conf
+    fi
+    # En Debian el branding vive en /etc/calamares/branding; nos aseguramos.
+    sed -i 's#^brandingDirectory:.*#brandingDirectory: /etc/calamares/branding#' /etc/calamares/settings.conf || true
+  fi
+fi
+
+# Limpieza para que la ISO no herede un machine-id fijo
+: > /etc/machine-id
+rm -f /var/lib/dbus/machine-id
+ln -sf /etc/machine-id /var/lib/dbus/machine-id
