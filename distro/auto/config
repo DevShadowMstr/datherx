@@ -34,6 +34,21 @@ if [ "${LB_EDUCACION:-1}" = "1" ]; then
   APP_PKGS="$APP_PKGS gcompris-qt tuxpaint"
 fi
 
+# live-build no tiene opción --packages: la lista de escritorio se genera
+# aquí como un archivo .list.chroot (se reescribe en cada configuración para
+# que cambiar de edición no arrastre los paquetes de la anterior).
+LISTA_DESKTOP="config/package-lists/desktop.list.chroot"
+mkdir -p config/package-lists
+{
+  echo "# Generado por auto/config — edición $LB_EDITION — no editar a mano"
+  for p in $DESKTOP_PKGS $APP_PKGS; do
+    printf '%s\n' "$p"
+  done
+} > "$LISTA_DESKTOP"
+
+# Nota: las tareas de Debian (task-xfce-desktop, task-kde-desktop) declaran casi
+# todo su contenido como Recommends. Con --apt-recommends false el escritorio
+# llega casi vacío, así que se dejan activadas y la ISO crece a cambio.
 lb config noauto \
   --mode debian \
   --system live \
@@ -43,7 +58,7 @@ lb config noauto \
   --binary-images iso-hybrid \
   --bootloaders "syslinux,grub-efi" \
   --memtest none \
-  --apt-recommends false \
+  --apt-recommends true \
   --firmware-binary true \
   --firmware-chroot true \
   --checksums sha256 \
@@ -61,7 +76,6 @@ lb config noauto \
   --linux-flavours amd64 \
   --linux-packages "linux-image" \
   --bootappend-live "boot=live components username=datherx hostname=datherx locales=es_MX.UTF-8 keyboard-layouts=latam keyboard-model=pc105 timezone=America/Mexico_City" \
-  --packages "$(echo "$DESKTOP_PKGS $APP_PKGS" | tr '\n' ' ' | tr -s ' ')" \
   "${@}"
 
 echo "auto/config: edición=$LB_EDITION versión=$LB_VERSION listo"

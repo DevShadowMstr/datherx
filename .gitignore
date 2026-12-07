@@ -13,3 +13,6 @@ distro/*.sha256
 *.o
 *.elf
 *.tmp
+
+# lista de escritorio generada por auto/config
+distro/config/package-lists/desktop.list.chroot

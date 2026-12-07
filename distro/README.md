@@ -21,7 +21,8 @@ software. El sistema base se arma con los repos de Debian.
 
 ```
 auto/config                      parámetros de lb config
-config/package-lists/            paquetes base
+config/package-lists/            paquetes base; `desktop.list.chroot` lo
+                                 genera auto/config (edición activa)
 config/hooks/normal/             scripts que corren dentro del chroot
 config/includes.chroot/          archivos que se copian tal cual al sistema
   etc/calamares/branding/datherx/  logo, fondo y branding.desc
@@ -69,9 +70,10 @@ sudo dd if=datherx-os-*.iso of=/dev/sdX bs=4M status=progress oflag=sync
 
 ## Pendientes reales (en orden)
 
-1. **Primera compilación.** Ningún nombre de paquete de esta lista se ha
-   validado contra trixie todavía; `lb build` es quien lo dice. Si un paquete
-   no existe, el build aborta y hay que quitarlo o cambiarlo.
+1. **Primera compilación.** `auto/config` ya se probó con un `lb` simulado y
+   los 86 paquetes existen en trixie (verificado en packages.debian.org),
+   pero el perfil completo nunca se ha construido. `lb build` es quien lo
+   dice: si algo falla, el log nombra el paquete o el hook exacto.
 2. Sustituir `calamares-settings-debian` por `settings.conf` propio, cuando
    el branding ya esté probado en la ISO.
 3. Tema de Plymouth con el isotipo.
