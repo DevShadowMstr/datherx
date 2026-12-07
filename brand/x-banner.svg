@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" width="1500" height="500">
+  <defs>
+    <radialGradient id="g" cx="0.78" cy="0.8" r="0.8">
+      <stop offset="0%" stop-color="#C9A227" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#C9A227" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#0B0B0C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0BC48"/><stop offset="100%" stop-color="#A8831A"/>
+    </linearGradient>
+    <linearGradient id="hueso" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F0EB"/><stop offset="100%" stop-color="#B9B6AF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1500" height="500" fill="#0B0B0C"/>
+  <rect width="1500" height="500" fill="url(#g)"/>
+
+  <!-- marca de agua a la derecha -->
+  <g opacity="0.12" transform="translate(1220 250)">
+    <path d="M-150 -150 L150 150" stroke="url(#oro)" stroke-width="22"/>
+    <path d="M150 -150 L50 -50" stroke="url(#hueso)" stroke-width="22"/>
+    <path d="M-50 50 L-150 150" stroke="url(#hueso)" stroke-width="22"/>
+  </g>
+
+  <g transform="translate(96 176)">
+    <path d="M0 0 L64 64" stroke="url(#oro)" stroke-width="11"/>
+    <path d="M64 0 L46 18" stroke="url(#hueso)" stroke-width="11"/>
+    <path d="M18 46 L0 64" stroke="url(#hueso)" stroke-width="11"/>
+    <text x="96" y="44" font-family="Inter, Helvetica Neue, Arial, sans-serif"
+          font-size="58" font-weight="600" letter-spacing="-1" fill="#F2F0EB">Dather<tspan fill="#C9A227">X</tspan></text>
+    <text x="100" y="96" font-family="Inter, Helvetica Neue, Arial, sans-serif"
+          font-size="19" fill="#6B6B70">Sistemas operativos hechos en México</text>
+    <text x="100" y="140" font-family="Inter, Helvetica Neue, Arial, sans-serif"
+          font-size="15" letter-spacing="4" fill="#C9A227">LINUX HOY · KERNEL PROPIO MAÑANA</text>
+  </g>
+</svg>
