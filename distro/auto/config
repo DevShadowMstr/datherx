@@ -4,7 +4,7 @@
 set -eu
 
 LB_EDITION="${LB_EDITION:-xfce}"
-LB_VERSION="${LB_VERSION:-0.1.0}"
+LB_VERSION="${LB_VERSION:-0.2.0}"
 
 case "$LB_EDITION" in
   xfce)
@@ -27,7 +27,7 @@ esac
 # Aplicaciones comunes a toda edición.
 APP_PKGS="firefox-esr libreoffice libreoffice-l10n-es libreoffice-gtk3
   vlc poppler-utils fonts-inter fonts-noto-core fonts-noto-color-emoji
-  fonts-liberation2 fonts-dejavu-core plymouth plymouth-themes
+  fonts-liberation2 fonts-dejavu-core plymouth plymouth-themes arc-theme
   calamares calamares-settings-debian"
 
 if [ "${LB_EDUCACION:-1}" = "1" ]; then
@@ -75,7 +75,7 @@ lb config noauto \
   --keyring-packages debian-archive-keyring \
   --linux-flavours amd64 \
   --linux-packages "linux-image" \
-  --bootappend-live "boot=live components username=datherx hostname=datherx locales=es_MX.UTF-8 keyboard-layouts=latam keyboard-model=pc105 timezone=America/Mexico_City" \
+  --bootappend-live "boot=live components username=datherx hostname=datherx locales=es_MX.UTF-8 keyboard-layouts=latam keyboard-model=pc105 timezone=America/Mexico_City quiet splash plymouth.ignore-serial-consoles" \
   "${@}"
 
 echo "auto/config: edición=$LB_EDITION versión=$LB_VERSION listo"

@@ -2,13 +2,16 @@
 # DatherX OS — identidad del sistema
 set -e
 
+VERSION="0.2.0"
+CODENAME="Incienso"
+
 # os-release (el /etc/os-release de Debian es un symlink a /usr/lib/os-release)
-cat > /usr/lib/os-release <<'EOF'
-PRETTY_NAME="DatherX OS 0.1.0 (alpha)"
+cat > /usr/lib/os-release <<EOF
+PRETTY_NAME="DatherX OS $VERSION ($CODENAME)"
 NAME="DatherX OS"
-VERSION_ID="0.1.0"
-VERSION="0.1.0 (alpha)"
-VERSION_CODENAME=datherx
+VERSION_ID="$VERSION"
+VERSION="$VERSION ($CODENAME)"
+VERSION_CODENAME=incienso
 ID=datherx
 ID_LIKE=debian
 HOME_URL="https://datherx.mx"
@@ -18,28 +21,43 @@ PRIVACY_POLICY_URL="https://datherx.mx/privacidad"
 EOF
 [ -e /etc/os-release ] || ln -s ../usr/lib/os-release /etc/os-release
 
-cat > /etc/lsb-release <<'EOF'
+cat > /etc/lsb-release <<EOF
 DISTRIB_ID=DatherX
-DISTRIB_RELEASE=0.1.0
-DISTRIB_CODENAME=datherx
-DISTRIB_DESCRIPTION="DatherX OS 0.1.0 (alpha)"
+DISTRIB_RELEASE=$VERSION
+DISTRIB_CODENAME=incienso
+DISTRIB_DESCRIPTION="DatherX OS $VERSION ($CODENAME)"
 EOF
 
-cat > /etc/datherx-release <<'EOF'
-DatherX OS 0.1.0 "incienso" (alpha)
+cat > /etc/datherx-release <<EOF
+DatherX OS $VERSION "$CODENAME"
 Base: Debian 13 (trixie)
 https://datherx.mx
 EOF
 
-cat > /etc/issue <<'EOF'
+cat > /etc/issue <<EOF
 
-  DatherX OS 0.1.0 (alpha)  ·  https://datherx.mx
+  DatherX OS $VERSION ($CODENAME)  ·  https://datherx.mx
 
 EOF
 
-cat > /etc/issue.net <<'EOF'
-DatherX OS 0.1.0 (alpha)
+cat > /etc/issue.net <<EOF
+DatherX OS $VERSION ($CODENAME)
 EOF
 
-# Plymouth: usa el tema por defecto de Debian.
-# TODO (0.2): tema propio con el isotipo; requiere generar throbber-*.png.
+# --- Plymouth: splash propio con el isotipo y el logotipo de DatherX ---
+if [ -d /usr/share/plymouth/themes/datherx ]; then
+  mkdir -p /etc/plymouth
+  cat > /etc/plymouth/plymouthd.conf <<'EOF'
+[Daemon]
+Theme=datherx
+ShowDelay=0
+DeviceTimeout=8
+EOF
+
+  if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+    plymouth-set-default-theme datherx || true
+  fi
+
+  # El initramfs se regenera después de los hooks (chroot_hacks de live-build),
+  # así que para entonces el tema ya está seleccionado y entra en la imagen.
+fi

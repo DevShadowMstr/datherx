@@ -1,0 +1,61 @@
+[Plymouth Theme]
+Name=DatherX
+Description=DatherX OS — arranque y apagado
+ModuleName=two-step
+
+[two-step]
+Font=DejaVu Sans 11
+TitleFont=DejaVu Sans Bold 28
+ImageDir=/usr/share/plymouth/themes/datherx
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.5
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.42
+HorizontalAlignment=.5
+VerticalAlignment=.76
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.93
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x0B0B0C
+BackgroundEndColor=0x0B0B0C
+ProgressBarBackgroundColor=0x2A2A2D
+ProgressBarForegroundColor=0xC9A227
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+
+[shutdown]
+UseEndAnimation=false
+
+[reboot]
+UseEndAnimation=false
+
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Actualizando DatherX OS...
+SubTitle=No apagues el equipo
+
+[system-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Actualizando el sistema...
+SubTitle=No apagues el equipo
+
+[firmware-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Actualizando el firmware...
+SubTitle=No apagues el equipo
+
+[system-reset]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Restableciendo el sistema...
+SubTitle=No apagues el equipo

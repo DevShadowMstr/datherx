@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DatherX OS — decoración de ventanas: tema propio DatherX (basado en Arc-Dark,
+     recoloreado a ónix con el título en oro) -->
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <property name="theme" type="string" value="DatherX"/>
+    <property name="title_font" type="string" value="Inter Bold 10"/>
+    <property name="title_alignment" type="string" value="center"/>
+    <property name="button_layout" type="string" value="O|HMC"/>
+    <property name="use_compositing" type="bool" value="true"/>
+    <property name="snap_to_border" type="bool" value="true"/>
+    <property name="snap_to_window" type="bool" value="true"/>
+    <property name="double_click_action" type="string" value="maximize"/>
+    <property name="workspace_count" type="int" value="2"/>
+  </property>
+</channel>

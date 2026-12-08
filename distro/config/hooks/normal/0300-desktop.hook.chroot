@@ -46,6 +46,11 @@ fi
 # real del monitor (monitoreDP-1, monitorLVDS-1...) no se puede saber al
 # construir la ISO.
 
+# El usuario vivo puede usar sudo sin contraseña (Calamares lo necesita).
+mkdir -p /etc/sudoers.d
+echo 'datherx ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/010-datherx-nopasswd
+chmod 0440 /etc/sudoers.d/010-datherx-nopasswd
+
 # Que xfdesktop no pida confirmación al abrir los lanzadores del escritorio.
 mkdir -p /etc/xdg/xfce4
 cat > /etc/xdg/xfce4/helpers.rc <<'EOF'

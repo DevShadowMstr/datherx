@@ -1,33 +1,45 @@
 # DatherX OS — distro
 
 Perfil de `live-build` sobre **Debian 13 (trixie)**. No hay código de distro
-propio aquí todavía: lo que hay es la capa de marca, idioma y selección de
-software. El sistema base se arma con los repos de Debian.
+propio aquí todavía: lo que hay es la capa de marca, idioma, apariencia y
+selección de software. El sistema base se arma con los repos de Debian.
 
 ## Estado
 
 | Pieza | Estado |
 |---|---|
 | Configuración de live-build (`auto/config`) | lista |
-| Lista de paquetes base | lista, **sin compilar todavía** |
-| Escritorio XFCE / KDE | listo para elegir con `LB_EDITION` |
-| Marca (os-release, tema Calamares, fondo) | lista |
-| Idioma `es_MX`, teclado `latam`, TZ `America/Mexico_City` | listo |
+| Lista de paquetes base | lista y compilada |
+| Escritorio XFCE / KDE | XFCE probado en hardware real; KDE sin probar |
+| Marca (os-release, tema Calamares, fondos) | lista, versión 0.2.0 «Incienso» |
+| Idioma `es_MX`, teclado `latam`, TZ `America/Mexico_City` | probado (arranca en español) |
+| Autologin de la sesión viva | probado |
+| Panel, tema oscuro, tipografía y fondo propios | listo para la ISO 0.2.0 |
+| Splash Plymouth con isotipo y menú de arranque propio | listo para la ISO 0.2.0 |
 | Instalador Calamares | usa el de Debian, con branding propio |
-| ISO construida | **pendiente**: faltan herramientas en esta máquina |
+| ISO construida | sí: 0.1.0 compilada y probada; 0.2.0 en curso |
 | Repo propio de paquetes / updates | pendiente (fase 2) |
 
 ## Estructura
 
 ```
-auto/config                      parámetros de lb config
-config/package-lists/            paquetes base; `desktop.list.chroot` lo
-                                 genera auto/config (edición activa)
-config/hooks/normal/             scripts que corren dentro del chroot
-config/includes.chroot/          archivos que se copian tal cual al sistema
-  etc/calamares/branding/datherx/  logo, fondo y branding.desc
+auto/config                       parámetros de lb config
+config/package-lists/             paquetes base; `desktop.list.chroot` lo
+                                  genera auto/config (edición activa)
+config/hooks/normal/              scripts que corren dentro del chroot
+config/includes.chroot/           archivos que se copian tal cual al sistema
+  etc/calamares/branding/datherx/   logo, fondo y branding.desc
+  etc/xdg/xfce4/                    panel, fondo, tema GTK y xfwm4
+  etc/skel/                         home inicial (carpetas en español, iconos)
   usr/share/backgrounds/datherx/   fondos
-build.sh                         construir / limpiar / verificar
+  usr/share/plymouth/themes/datherx/  splash de arranque
+  usr/share/themes/DatherX/        decoración de ventanas propia
+  usr/share/icons/hicolor/         icono datherx en todos los tamaños
+config/bootloaders/               menú de arranque
+  splash.svg                        fondo del menú (syslinux y GRUB)
+  syslinux_common/                  textos y colores del menú BIOS
+  grub-pc/                          menú y tema de GRUB (UEFI)
+build.sh                          construir / limpiar / verificar
 ```
 
 ## Construir
@@ -68,16 +80,15 @@ O con `dd` a un USB (destruye su contenido):
 sudo dd if=datherx-os-*.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
+Con **Ventoy** el menú que se ve es el de Ventoy, no el de DatherX; el splash
+de Plymouth y el escritorio sí son los de la distro.
+
 ## Pendientes reales (en orden)
 
-1. **Primera compilación.** `auto/config` ya se probó con un `lb` simulado y
-   los 86 paquetes existen en trixie (verificado en packages.debian.org),
-   pero el perfil completo nunca se ha construido. `lb build` es quien lo
-   dice: si algo falla, el log nombra el paquete o el hook exacto.
+1. **Probar la ISO 0.2.0** en hardware real: fondo, panel, tema, splash.
 2. Sustituir `calamares-settings-debian` por `settings.conf` propio, cuando
    el branding ya esté probado en la ISO.
-3. Tema de Plymouth con el isotipo.
-4. Layout de panel de XFCE (el fondo ya va por `xfconf`, el panel aún es el
-   default de Debian).
+3. Publicar la ISO (Archive.org o Release por partes) con su SHA-256.
+4. Tema propio de iconos (hoy Adwaita) y cursores de marca.
 5. Repo propio (`reprepro`/`aptly`) y actualizaciones automáticas con
    rollback: eso ya no es live-build, es infraestructura.
