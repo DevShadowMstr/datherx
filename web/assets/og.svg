@@ -29,7 +29,7 @@
 
   <line x1="96" y1="530" x2="1104" y2="530" stroke="#242428" stroke-width="1"/>
   <text x="96" y="576" font-family="Inter, Helvetica Neue, Arial, sans-serif"
-        font-size="20" letter-spacing=".4" fill="#C9A227">0.2.0 · Incienso</text>
+        font-size="20" letter-spacing=".4" fill="#C9A227">0.3.0 · Incienso</text>
   <text x="1104" y="576" text-anchor="end" font-family="Inter, Helvetica Neue, Arial, sans-serif"
         font-size="19" fill="#6B6B70">datherx.github.io/datherx</text>
 </svg>
