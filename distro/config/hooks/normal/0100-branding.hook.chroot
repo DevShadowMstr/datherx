@@ -2,7 +2,7 @@
 # DatherX OS — identidad del sistema
 set -e
 
-VERSION="0.2.0"
+VERSION="0.3.0"
 CODENAME="Incienso"
 
 # os-release (el /etc/os-release de Debian es un symlink a /usr/lib/os-release)

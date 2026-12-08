@@ -7,4 +7,3 @@ Terminal=false
 NoDisplay=true
 OnlyShowIn=XFCE;
 X-GNOME-Autostart-enabled=true
-X-GNOME-Autostart-Delay=2

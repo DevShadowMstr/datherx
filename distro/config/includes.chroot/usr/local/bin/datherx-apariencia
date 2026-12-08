@@ -7,9 +7,13 @@ set -u
 IMG=/usr/share/backgrounds/datherx/datherx-oscuro.png
 [ -f "$IMG" ] || exit 0
 
+# Fallback por si xfdesktop no crea las propiedades de monitor reales.
+xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image --create -t string -s "$IMG" 2>/dev/null || true
+xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/image-style --create -t int -s 5 2>/dev/null || true
+
 aplicado=0
 i=0
-while [ "$i" -lt 20 ]; do
+while [ "$i" -lt 60 ]; do
   monitores=$(xfconf-query -c xfce4-desktop -l 2>/dev/null \
     | sed -n 's|^/backdrop/screen\([0-9][0-9]*\)/monitor\([^/][^/]*\)/workspace.*|\1:\2|p' \
     | sort -u)
@@ -26,7 +30,7 @@ while [ "$i" -lt 20 ]; do
 
   [ "$aplicado" -gt 0 ] && break
   i=$((i + 1))
-  sleep 1
+  sleep 0.5
 done
 
 # Último recurso: si xfdesktop aún no publicó monitores, se deja el clásico.

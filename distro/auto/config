@@ -4,7 +4,7 @@
 set -eu
 
 LB_EDITION="${LB_EDITION:-xfce}"
-LB_VERSION="${LB_VERSION:-0.2.0}"
+LB_VERSION="${LB_VERSION:-0.3.0}"
 
 case "$LB_EDITION" in
   xfce)

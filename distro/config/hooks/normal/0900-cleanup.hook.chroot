@@ -9,6 +9,12 @@ rm -f /etc/ssh/ssh_host_*
 rm -f /root/.bash_history
 find /var/log -type f -exec truncate -s 0 {} + 2>/dev/null || true
 
+# Quitar residuos de Debian live que no pertenecen a DatherX
+# (lanzador "Install Debian", iconos y entradas sobrantes).
+rm -f /usr/share/applications/*debian*install*.desktop 2>/dev/null || true
+rm -f /usr/share/applications/*install-debian*.desktop 2>/dev/null || true
+rm -f /usr/share/xfce4/panel/plugins/*debian* 2>/dev/null || true
+
 # Nota de bienvenida para el usuario de la sesión viva
 cat > /etc/skel/.datherx-bienvenida <<'EOF'
 Bienvenido a DatherX OS.
