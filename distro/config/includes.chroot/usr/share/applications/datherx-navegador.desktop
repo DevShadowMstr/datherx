@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Navegador
+Comment=Navegar por internet
+Exec=firefox-esr %u
+Icon=firefox-esr
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=internet;web;firefox;

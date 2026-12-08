@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar DatherX OS
+Comment=Instalar el sistema en este equipo
+Exec=sudo -E calamares
+Icon=system-software-install
+Terminal=false
+Categories=System;
+Keywords=instalar;instalador;calamares;

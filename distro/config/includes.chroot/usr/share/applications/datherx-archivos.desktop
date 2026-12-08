@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Archivos
+Comment=Explorar tus documentos
+Exec=thunar %U
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileManager;FileTools;
+Keywords=carpetas;documentos;explorador;

@@ -1,0 +1,36 @@
+#!/bin/sh
+# DatherX OS — aplica el fondo de marca a todos los monitores.
+# El nombre del monitor en XFCE no es fijo (monitoreDP-1, monitorLVDS-1...),
+# así que se enumeran las propiedades reales en vez de suponer "monitor0".
+set -u
+
+IMG=/usr/share/backgrounds/datherx/datherx-oscuro.png
+[ -f "$IMG" ] || exit 0
+
+aplicado=0
+i=0
+while [ "$i" -lt 20 ]; do
+  monitores=$(xfconf-query -c xfce4-desktop -l 2>/dev/null \
+    | sed -n 's|^/backdrop/screen\([0-9][0-9]*\)/monitor\([^/][^/]*\)/workspace.*|\1:\2|p' \
+    | sort -u)
+
+  for m in $monitores; do
+    s=${m%%:*}
+    mon=${m#*:}
+    base="/backdrop/screen$s/monitor$mon/workspace0"
+    if xfconf-query -c xfce4-desktop -p "$base/last-image" --create -t string -s "$IMG" 2>/dev/null \
+       && xfconf-query -c xfce4-desktop -p "$base/image-style" --create -t int -s 5 2>/dev/null; then
+      aplicado=$((aplicado + 1))
+    fi
+  done
+
+  [ "$aplicado" -gt 0 ] && break
+  i=$((i + 1))
+  sleep 1
+done
+
+# Último recurso: si xfdesktop aún no publicó monitores, se deja el clásico.
+if [ "$aplicado" -eq 0 ]; then
+  xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image \
+    --create -t string -s "$IMG" 2>/dev/null || true
+fi

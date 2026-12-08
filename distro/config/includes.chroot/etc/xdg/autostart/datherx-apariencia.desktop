@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=DatherX: apariencia
+Comment=Aplica el fondo de marca y ajustes de escritorio
+Exec=/usr/local/bin/datherx-apariencia
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=2

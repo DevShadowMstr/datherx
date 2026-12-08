@@ -39,22 +39,18 @@ Current=breeze
 EOF
 fi
 
-# --- Fondo de XFCE para el usuario de la sesión viva ---
-mkdir -p /etc/xdg/xfce4/xfconf/xfce-perchannel-xml /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
-cat > /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml <<'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<channel name="xfce4-desktop" version="1.0">
-  <property name="backdrop" type="empty">
-    <property name="screen0" type="empty">
-      <property name="monitor0" type="empty">
-        <property name="workspace0" type="empty">
-          <property name="last-image" type="string" value="/usr/share/backgrounds/datherx/datherx-oscuro.png"/>
-          <property name="image-style" type="int" value="5"/>
-        </property>
-      </property>
-    </property>
-  </property>
-</channel>
+# --- Escritorio XFCE ---
+# El fondo, el panel, el tema y las carpetas en español vienen de
+# config/includes.chroot (etc/xdg/xfce4/... y /etc/skel). El fondo se aplica
+# al iniciar sesión con /usr/local/bin/datherx-apariencia, porque el nombre
+# real del monitor (monitoreDP-1, monitorLVDS-1...) no se puede saber al
+# construir la ISO.
+
+# Que xfdesktop no pida confirmación al abrir los lanzadores del escritorio.
+mkdir -p /etc/xdg/xfce4
+cat > /etc/xdg/xfce4/helpers.rc <<'EOF'
+FileManager=Thunar
+TerminalEmulator=xfce4-terminal
+WebBrowser=firefox
 EOF
-cp /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml \
-   /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+chmod 644 /etc/xdg/xfce4/helpers.rc
