@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DatherX — el sistema que aún no existe</title>
+<title>DatherX — sistema operativo hecho en México</title>
 <meta name="description" content="DatherX OS: distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian 13; mañana, con kernel propio.">
 <meta name="author" content="DatherX">
 <meta name="theme-color" content="#0B0B0C">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DatherX">
 <meta property="og:url" content="https://datherx.github.io/datherx/">
-<meta property="og:title" content="DatherX — el sistema que aún no existe">
+<meta property="og:title" content="DatherX — sistema operativo hecho en México">
 <meta property="og:description" content="Distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian; mañana, kernel propio.">
 <meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,10 +22,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@DatherX_MX">
 <meta name="twitter:creator" content="@DatherX_MX">
-<meta name="twitter:title" content="DatherX — el sistema que aún no existe">
+<meta name="twitter:title" content="DatherX — sistema operativo hecho en México">
 <meta name="twitter:description" content="Distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian; mañana, kernel propio.">
 <meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
-<meta name="twitter:image:alt" content="Logotipo de DatherX con el lema «El sistema que aún no existe»">
 
 <link rel="icon" href="assets/isotipo.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -65,7 +64,7 @@
     --hueso:#F2F0EB;
     --gris:#6B6B70;
     --texto:#CFCDC7;
-    --radio:18px;
+    --radio:16px;
     --max:1120px;
   }
   *{box-sizing:border-box}
@@ -73,7 +72,7 @@
   body{
     margin:0;background:var(--onix);color:var(--hueso);
     font-family:Inter,"Google Sans",Helvetica,Arial,sans-serif;
-    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;
   }
   a{color:var(--hueso);text-decoration:none}
   a:hover{color:var(--oro-claro)}
@@ -88,14 +87,14 @@
   /* barra */
   header.barra{
     position:sticky;top:0;z-index:20;
-    background:rgba(11,11,12,.82);backdrop-filter:blur(14px);
+    background:rgba(11,11,12,.85);backdrop-filter:blur(14px);
     border-bottom:1px solid var(--linea);
   }
   .barra .env{display:flex;align-items:center;justify-content:space-between;height:70px}
   .marca{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-.2px}
   .marca img{width:28px;height:28px}
   .marca b{color:var(--oro);font-weight:600}
-  nav{display:flex;gap:24px;align-items:center;font-size:14.5px;color:var(--gris)}
+  nav{display:flex;gap:22px;align-items:center;font-size:14.5px;color:var(--gris)}
   nav a{color:var(--gris)}
   nav a:hover{color:var(--hueso)}
   .etiqueta{
@@ -117,30 +116,42 @@
   .boton[aria-disabled="true"]{background:#191919;border-color:#191919;color:#4a4a4f;pointer-events:none}
 
   /* hero */
-  .hero{position:relative;overflow:hidden;padding:96px 0 84px;border-bottom:1px solid var(--linea)}
+  .hero{position:relative;overflow:hidden;padding:110px 0 90px;border-bottom:1px solid var(--linea)}
   .hero::before{
-    content:"";position:absolute;inset:-20% -10% auto auto;width:820px;height:820px;
-    background:radial-gradient(circle,rgba(201,162,39,.16),rgba(201,162,39,.04) 45%,transparent 70%);
+    content:"";position:absolute;inset:-25% -10% auto auto;width:900px;height:900px;
+    background:radial-gradient(circle,rgba(201,162,39,.14),rgba(201,162,39,.03) 45%,transparent 70%);
     pointer-events:none;
   }
-  .hero .env{position:relative}
-  .kicker{color:var(--oro);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:20px}
+  .hero .env{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:46px;align-items:center}
+  @media(max-width:900px){.hero .env{grid-template-columns:1fr}}
+  .kicker{color:var(--oro);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:16px}
   h1{
-    font-size:clamp(42px,6.6vw,76px);line-height:1.02;letter-spacing:-.03em;
-    margin:0 0 22px;font-weight:600;max-width:16ch;
+    font-size:clamp(40px,6vw,80px);line-height:1.02;letter-spacing:-.03em;
+    margin:0 0 20px;font-weight:600;max-width:none;
   }
   h1 em{font-style:normal;color:var(--gris)}
-  .entrada{color:var(--texto);font-size:clamp(17px,2vw,20px);max-width:56ch;margin:0 0 34px}
+  .entrada{color:var(--texto);font-size:clamp(17px,2vw,21px);max-width:54ch;margin:0 0 28px}
   .acciones{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .nota{color:var(--gris);font-size:13.5px;margin-top:18px}
+  .nota{color:var(--gris);font-size:13.5px;margin-top:20px}
+
+  /* preview hero */
+  .preview{background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;position:relative}
+  .preview::after{
+    content:"Pantalla de DatherX OS 0.3.0 · próximamente";
+    position:absolute;inset:0;display:grid;place-items:center;
+    background:linear-gradient(180deg,rgba(11,11,12,.6),rgba(11,11,12,.9));
+    color:var(--gris);font-size:15px;z-index:2;
+  }
+  .preview img{width:100%;height:auto;display:block;opacity:.45;transition:opacity .4s ease}
+  .preview:hover img{opacity:.7}
 
   /* secciones */
-  section{padding:82px 0;border-bottom:1px solid var(--linea)}
-  .titulo{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gris);margin:0 0 26px}
-  h2{font-size:clamp(27px,3.4vw,38px);line-height:1.15;letter-spacing:-.02em;margin:0 0 16px;font-weight:600;max-width:24ch}
-  .parrafo{color:var(--texto);max-width:62ch;margin:0 0 34px}
+  section{padding:86px 0;border-bottom:1px solid var(--linea)}
+  .titulo{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gris);margin:0 0 24px}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.02em;margin:0 0 18px;font-weight:600;max-width:none}
+  .parrafo{color:var(--texto);max-width:66ch;margin:0 0 30px}
 
-  .rejilla{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .rejilla{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
   .tarjeta{
     background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);
     padding:24px;transition:border-color .15s ease,transform .15s ease;
@@ -154,7 +165,7 @@
   }
 
   /* dos columnas */
-  .dos{display:grid;gap:22px;grid-template-columns:1fr 1fr}
+  .dos{display:grid;gap:26px;grid-template-columns:1fr 1fr}
   @media(max-width:820px){.dos{grid-template-columns:1fr}}
   .bloque{border:1px solid var(--linea);border-radius:var(--radio);padding:28px;background:var(--panel)}
   .bloque.oro{border-color:rgba(201,162,39,.35);background:linear-gradient(160deg,rgba(201,162,39,.08),rgba(201,162,39,.01) 60%)}
@@ -176,7 +187,7 @@
   .enlace{color:var(--oro-claro);border-bottom:1px solid rgba(201,162,39,.4)}
   .enlace:hover{color:var(--hueso);border-bottom-color:var(--hueso)}
 
-  /* hoja de ruta y bitácora */
+  /* hoja de ruta */
   .fases{display:grid;gap:0;border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden}
   .fase{display:grid;grid-template-columns:74px 1fr auto;gap:20px;padding:22px 24px;align-items:center;border-bottom:1px solid var(--linea);background:var(--panel)}
   .fase:last-child{border-bottom:0}
@@ -192,19 +203,34 @@
     .fase .num{grid-column:1 / -1;font-size:11.5px}
   }
 
+  /* acerca */
+  .mision{background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+  @media(max-width:820px){.mision{grid-template-columns:1fr}}
+  .mision .texto{max-width:56ch}
+  .mision h3{font-size:24px;margin:0 0 12px;letter-spacing:-.01em}
+  .mision p{margin:0 0 14px;color:var(--texto);font-size:16px}
+  .mision ul{margin:0;padding-left:18px;color:var(--gris);font-size:15px;line-height:1.8}
+
   /* cierre */
-  .cierre{text-align:center;padding:96px 0;border-bottom:1px solid var(--linea)}
-  .cierre h2{margin:0 auto 16px;max-width:22ch}
-  .cierre .parrafo{margin:0 auto 30px}
+  .cierre{text-align:center;padding:100px 0;border-bottom:1px solid var(--linea)}
+  .cierre h2{margin:0 auto 18px;max-width:24ch}
+  .cierre .parrafo{margin:0 auto 32px}
   .cierre .acciones{justify-content:center}
 
-  footer{padding:44px 0 60px;color:var(--gris);font-size:13.5px}
-  footer .env{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;align-items:center}
-  footer .firma{display:flex;align-items:center;gap:9px;color:var(--hueso);font-weight:600}
-  footer .firma img{width:20px;height:20px}
+  footer{padding:52px 0 64px;color:var(--gris);font-size:13.5px}
+  footer .env{display:grid;grid-template-columns:2fr 1fr 1fr;gap:34px}
+  @media(max-width:820px){footer .env{grid-template-columns:1fr}}
+  footer .firma{display:flex;align-items:center;gap:10px;color:var(--hueso);font-weight:600}
+  footer .firma img{width:24px;height:24px}
   footer .firma b{color:var(--oro);font-weight:600}
-  footer nav{gap:18px;font-size:13.5px;flex-wrap:wrap}
-  footer .legal{width:100%;padding-top:18px;border-top:1px solid var(--linea);color:var(--gris);font-size:12.5px}
+  footer nav{gap:16px;font-size:13.5px;flex-wrap:wrap}
+  footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--linea);color:var(--gris);font-size:12.5px;line-height:1.7}
+  footer h4{color:var(--hueso);font-size:13px;margin:0 0 12px;letter-spacing:.1em;text-transform:uppercase}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin:0 0 8px}
+  footer a{color:var(--texto);font-size:13.5px}
+  footer a:hover{color:var(--oro-claro)}
+  .stats{font-variant-numeric:tabular-nums}
 
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -224,7 +250,7 @@
       <a href="#descarga">Descarga</a>
       <a href="#ruta">Ruta</a>
       <a href="#escuelas">Escuelas</a>
-      <a href="#bitacora">Bitácora</a>
+      <a href="#acerca">Sobre nosotros</a>
       <a class="etiqueta" href="#estado">0.3.0</a>
       <a class="boton" href="#descarga">Probar</a>
     </nav>
@@ -234,18 +260,23 @@
 <main id="inicio">
   <div class="hero">
     <div class="env">
-      <div class="kicker">Hecho en México · Código abierto</div>
-      <h1>El sistema que <em>aún no existe.</em></h1>
-      <p class="entrada">
-        DatherX construye un sistema operativo de escritorio en español.
-        Hoy es una distro sobre Debian que ya se puede instalar; mañana es un
-        kernel propio, sin Windows y sin Linux debajo.
-      </p>
-      <div class="acciones">
-        <span class="boton" aria-disabled="true">Beta 0.3.0 en pruebas</span>
-        <a class="boton secundario" href="#descarga">Cómo probarla</a>
+      <div class="env">
+        <div class="kicker">Hecho en México · Código abierto</div>
+        <h1>El sistema que <em>aún no existe.</em></h1>
+        <p class="entrada">
+          DatherX construye un sistema operativo de escritorio en español.
+          Hoy es una distro sobre Debian que ya se puede instalar; mañana es un
+          kernel propio, sin Windows y sin Linux debajo.
+        </p>
+        <div class="acciones">
+          <span class="boton" aria-disabled="true">Beta 0.3.0 en pruebas</span>
+          <a class="boton secundario" href="#descarga">Cómo probarla</a>
+        </div>
+        <p class="nota">Sin licencias, sin telemetría, sin letras chiquitas. Instalación en menos de 15 minutos.</p>
       </div>
-      <p class="nota">Sin licencias, sin telemetría, sin letras chiquitas. Instalación en menos de 15 minutos.</p>
+      <div class="preview">
+        <img src="assets/isotipo.svg" alt="Vista previa del escritorio">
+      </div>
     </div>
   </div>
 
@@ -402,6 +433,51 @@
     </div>
   </section>
 
+  <section id="acerca">
+    <div class="env">
+      <div class="mision">
+        <div class="texto">
+          <p class="titulo">Sobre DatherX</p>
+          <h2>Un proyecto serio, desde México para el mundo.</h2>
+          <p>
+            DatherX no es un proyecto de fin de semana. Es una distro Linux
+            construida con propósito: ofrecer un sistema operativo en español
+            de México, sin licencias por equipo y sin telemetría, pensado
+            primero para escuelas y después para cualquier usuario que quiera
+            salir de las licencias propietarias.
+          </p>
+          <ul>
+            <li><strong>Transparencia:</strong> todo el código está en GitHub. Cualquiera puede revisarlo, auditarlo y contribuir.</li>
+            <li><strong>Independencia:</strong> sin inversión de capital de riesgo, sin intereses publicitarios, sin datos de usuarios.</li>
+            <li><strong>Largo plazo:</strong> el kernel propio es la meta, pero solo llegará cuando la distro ya se sostenga sola.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="fichas" style="margin-bottom:0">
+            <div class="ficha">
+              <div class="rotulo">Fundado</div>
+              <strong>2026</strong>
+              <span class="gris">México</span>
+            </div>
+            <div class="ficha">
+              <div class="rotulo">Base actual</div>
+              <strong>Debian 13</strong>
+              <span class="gris">trixie</span>
+            </div>
+            <div class="ficha">
+              <div class="rotulo">Versión</div>
+              <strong>0.3.0</strong>
+              <span class="gris">«Incienso»</span>
+            </div>
+          </div>
+          <div class="acciones" style="margin-top:26px">
+            <a class="boton secundario" href="https://github.com/datherx/datherx">Ver código en GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="bitacora">
     <div class="env">
       <p class="titulo">Bitácora</p>
@@ -487,16 +563,28 @@
 <footer>
   <div class="env">
     <div class="firma"><img src="assets/isotipo.svg" alt="">Dather<b>X</b></div>
-    <span>© 2026 DatherX · México · DatherX OS 0.3.0 «Incienso»</span>
-    <nav aria-label="Pie">
-      <a href="#producto">Producto</a>
-      <a href="#descarga">Descarga</a>
-      <a href="#ruta">Ruta</a>
-      <a href="https://github.com/datherx/datherx">GitHub</a>
-      <a href="https://x.com/DatherX_MX" rel="me">X</a>
-      <a href="https://youtube.com/@DatherX" rel="me">YouTube</a>
+    <nav>
+      <h4>Producto</h4>
+      <ul>
+        <li><a href="#producto">Producto</a></li>
+        <li><a href="#descarga">Descarga</a></li>
+        <li><a href="#ruta">Ruta</a></li>
+        <li><a href="#acerca">Sobre nosotros</a></li>
+      </ul>
     </nav>
-    <p class="legal">Sitio sin cookies, sin analítica y sin rastreo. DatherX OS se construye sobre Debian y su código es abierto.</p>
+    <nav>
+      <h4>Comunidad</h4>
+      <ul>
+        <li><a href="https://github.com/datherx/datherx">GitHub</a></li>
+        <li><a href="https://x.com/DatherX_MX" rel="me">X</a></li>
+        <li><a href="https://youtube.com/@DatherX" rel="me">YouTube</a></li>
+      </ul>
+    </nav>
+    <div class="legal">
+      <p>© 2026 DatherX · México · DatherX OS 0.3.0 «Incienso»</p>
+      <p>Sitio sin cookies, sin analítica y sin rastreo. DatherX OS se construye sobre Debian y su código es abierto.</p>
+      <p>Contacto: <a href="mailto:contacto@datherx.mx" class="enlace">contacto@datherx.mx</a></p>
+    </div>
   </div>
 </footer>
 
