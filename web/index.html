@@ -174,6 +174,11 @@
   .bloque p{color:var(--texto);margin:0;font-size:15.5px}
   .bloque ul{margin:14px 0 0;padding-left:18px;color:var(--gris);font-size:15px;line-height:1.8}
 
+  /* hitos / estadísticas */
+  #hitos h2{max-width:none}
+  #hitos .rejilla{max-width:800px;margin:30px auto 0}
+  #hitos .tarjeta{text-align:center}
+
   /* descarga */
   .fichas{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:26px}
   .ficha{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:3px}
@@ -291,24 +296,53 @@
       </p>
       <div class="rejilla">
         <div class="tarjeta">
-          <div class="icono">◈</div>
+          <div class="icono"><img src="assets/icon-instalador.svg" alt=""></div>
           <h3>Listo en 15 minutos</h3>
           <p>Instalador gráfico, detección de hardware y cuenta de usuario en un solo paso.</p>
         </div>
         <div class="tarjeta">
-          <div class="icono">◎</div>
+          <div class="icono"><img src="assets/icon-idioma.svg" alt=""></div>
           <h3>En español de México</h3>
           <p>Idioma, teclado latinoamericano y zona horaria correctos desde la ISO.</p>
         </div>
         <div class="tarjeta">
-          <div class="icono">◇</div>
+          <div class="icono"><img src="assets/icon-debian.svg" alt=""></div>
           <h3>Base Debian, parches al día</h3>
           <p>Seguridad firmada por Debian desde el primer día. El repositorio propio de DatherX llega en la 0.5.</p>
         </div>
         <div class="tarjeta">
-          <div class="icono">✦</div>
+          <div class="icono"><img src="assets/icon-telemetria.svg" alt=""></div>
           <h3>Sin telemetría</h3>
           <p>No medimos qué abres ni cuánto tiempo lo usas. La web tampoco usa cookies ni analítica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hitos">
+    <div class="env">
+      <p class="titulo">En números</p>
+      <h2>Un proyecto con bases sólidas.</h2>
+      <div class="rejilla" style="margin-top:30px">
+        <div class="tarjeta" style="text-align:center">
+          <div class="icono" style="margin:0 auto 12px"><span style="font-size:24px">0.3.0</span></div>
+          <h3 style="margin:0 0 6px">Versión actual</h3>
+          <p style="margin:0">«Incienso» — identidad completa</p>
+        </div>
+        <div class="tarjeta" style="text-align:center">
+          <div class="icono" style="margin:0 auto 12px"><span style="font-size:24px">15</span></div>
+          <h3 style="margin:0 0 6px">Minutos para instalar</h3>
+          <p style="margin:0">Desde el USB hasta el escritorio</p>
+        </div>
+        <div class="tarjeta" style="text-align:center">
+          <div class="icono" style="margin:0 auto 12px"><span style="font-size:24px">4 GB</span></div>
+          <h3 style="margin:0 0 6px">RAM mínima</h3>
+          <p style="margin:0">Corre en laptops de hace 5 años</p>
+        </div>
+        <div class="tarjeta" style="text-align:center">
+          <div class="icono" style="margin:0 auto 12px"><span style="font-size:24px">0</span></div>
+          <h3 style="margin:0 0 6px">Cookies y analítica</h3>
+          <p style="margin:0">La web no rastrea a nadie</p>
         </div>
       </div>
     </div>
