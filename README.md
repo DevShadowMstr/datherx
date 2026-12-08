@@ -1,41 +1,104 @@
 # DatherX
 
-Empresa mexicana de software: **distro Linux hoy, sistema operativo propio
-después**. El kernel propio no es Linux ni Windows.
+**DatherX OS** — distro Linux hecha en México, en español de México y sin licencias por equipo.
 
-Marca y plan:
-`~/Obsidian/Referencias/DatherX.md` ·
-`~/Obsidian/Investigaciones/Plan de negocio — distro y OS propio.md`.
+Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráfico y todo en español. Mañana es un sistema operativo propio con kernel nuevo — sin herencia de Linux ni de Windows. El kernel propio está en pausa hasta que la distro facture.
 
-## Estado
+---
 
-| Fase | Estado |
+## Estado actual: 0.3.0 «Incienso»
+
+| Fase | Qué | Estado |
+|---|---|---|
+| **Empresa y redes** | Marca, paleta, sitio web, X y YouTube | ✅ Cerrado |
+| **Distro Linux** | Debian 13 + perfil `live-build` + marca propia | ✅ ISO 0.3.0 compilada en GitHub Actions |
+| **OS propio (kernel)** | Esqueleto x86_64 para Limine | ⏸️ En pausa |
+
+---
+
+## Qué hay en este repositorio
+
+| Carpeta / Archivo | Contenido |
 |---|---|
-| 0 · Empresa y redes | nombre cerrado (DatherX); dominios y cuentas pendientes |
-| 1 · Distro Linux | base Debian 13 + perfil `live-build` listo; falta compilar la ISO |
-| 3 · OS propio (kernel) | esqueleto hecho, **en pausa** |
+| `distro/` | Perfil de `live-build`: paquetes, hooks, branding, tema de ventanas, fondo, menú de arranque. Ver [`distro/README.md`](distro/README.md). |
+| `brand/` | Isotipo, logotipo, paleta ónix/oro/hueso, fondos y hoja de marca. |
+| `web/` | Sitio público en GitHub Pages. `./serve.sh` levanta `http://127.0.0.1:8080` localmente. |
+| `kernel/` | Esqueleto de kernel x86_64 para Limine. En pausa. |
+| `.github/workflows/build-iso.yml` | Compila la ISO gratis en GitHub Actions (contenedor Debian 13). |
 
-## Estructura
+---
 
-- `distro/` — perfil de `live-build`: paquetes, marca, idioma, instalador.
-  Ver `distro/README.md`.
-- `brand/` — isotipo, logotipo, paleta, fondos y hoja de marca (`hoja-de-marca.html`).
-- `web/` — sitio local: `./serve.sh` levanta `http://127.0.0.1:8080`, `./serve.sh stop` lo baja.
-- `kernel/` — esqueleto de kernel x86_64 para Limine. `make verify` sin QEMU.
-- `.github/workflows/build-iso.yml` — compila la ISO gratis en GitHub Actions,
-  en contenedor Debian, sin instalar nada localmente.
+## Probar la ISO
 
-## Compilar
+La 0.3.0 «Incienso» ya está compilada en GitHub Actions.
 
-La ISO **no se puede construir en esta máquina todavía**: faltan `lb`,
-`debootstrap`, `xorriso` y `mksquashfs`. Dos caminos sin sudo local:
+1. Ve a **Actions → build-iso** en este repositorio.
+2. Descarga el artefacto `datherx-os-xfce` (contiene la ISO y `SHA256SUMS.txt`).
+3. Verifica la descarga:
 
-- GitHub Actions (recomendado, gratis): subir el repo y correr `build-iso`.
-- Contenedor Debian en otra máquina.
+```sh
+sha256sum -c SHA256SUMS.txt
+```
 
-Detalle en `distro/README.md`.
+4. Graba a un USB (destruye su contenido):
 
-## Nombre
+```sh
+sudo dd if=datherx-os-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync
+```
 
-DatherX · producto **DatherX OS** · `datherx.com` / `datherx.mx`
-(libres al 2026-12-05, sin comprar por ahora).
+Cambia `sdX` por tu USB. Verifica con `lsblk` antes de ejecutar `dd` para no borrar el disco equivocado.
+
+Con **Ventoy** el menú que ves es el de Ventoy; el splash de Plymouth y el escritorio sí son los de DatherX.
+
+---
+
+## Construir la ISO tú mismo
+
+### En Debian o Ubuntu
+
+```sh
+sudo apt install live-build debootstrap xorriso squashfs-tools \
+  dosfstools mtools grub-efi-amd64-bin syslinux-common isolinux
+cd distro && ./build.sh --check
+./build.sh
+```
+
+### En Arch Linux (AUR)
+
+```sh
+sudo pacman -S --needed xorriso squashfs-tools dosfstools mtools cdrtools
+yay -S --needed live-build debootstrap
+sudo ./build.sh
+```
+
+### Sin instalar nada localmente
+
+Sube el repo a GitHub y el workflow `.github/workflows/build-iso.yml` compila la ISO en un contenedor Debian 13.
+
+---
+
+## Requisitos del sistema
+
+- Procesador de 64 bits (x86_64)
+- 4 GB de RAM
+- USB de 4 GB o más
+- Arranque UEFI o BIOS; Secure Boot desactivado
+
+---
+
+## Filosofía
+
+- **Sin telemetría**: no medimos qué abres ni cuánto usas el equipo. La web tampoco usa cookies ni analítica.
+- **Código abierto**: todo está en GitHub. Cualquiera puede revisarlo, auditarlo y contribuir.
+- **Español de México**: idioma, teclado latinoamericano y zona horaria correctos desde la ISO.
+- **Independencia**: sin capital de riesgo, sin intereses publicitarios, sin datos de usuarios.
+
+---
+
+## Contacto
+
+¿Encontraste un fallo o tienes una sugerencia? [Abre un issue en GitHub](https://github.com/datherx/datherx/issues).
+
+---
+
+© 2026 DatherX · México · DatherX OS 0.3.0 «Incienso»
