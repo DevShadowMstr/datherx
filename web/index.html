@@ -4,20 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DatherX — el sistema que aún no existe</title>
-<meta name="description" content="DatherX: distro Linux hecha en México con soporte en español. Hoy sobre Debian, mañana con kernel propio.">
+<meta name="description" content="DatherX OS: distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian 13; mañana, con kernel propio.">
+<meta name="author" content="DatherX">
 <meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://datherx.github.io/datherx/">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DatherX">
+<meta property="og:url" content="https://datherx.github.io/datherx/">
 <meta property="og:title" content="DatherX — el sistema que aún no existe">
-<meta property="og:description" content="Distro Linux hecha en México, con soporte en español. Hoy sobre Debian; mañana, kernel propio.">
-<meta property="og:image" content="assets/wallpaper-oscuro.png">
+<meta property="og:description" content="Distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian; mañana, kernel propio.">
+<meta property="og:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de DatherX con el lema «El sistema que aún no existe»">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DatherX_MX">
+<meta name="twitter:creator" content="@DatherX_MX">
 <meta name="twitter:title" content="DatherX — el sistema que aún no existe">
-<meta name="twitter:description" content="Distro Linux hecha en México, con soporte en español. Hoy sobre Debian; mañana, kernel propio.">
-<meta name="twitter:image" content="assets/wallpaper-oscuro.png">
+<meta name="twitter:description" content="Distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian; mañana, kernel propio.">
+<meta name="twitter:image" content="https://datherx.github.io/datherx/assets/og.png">
+<meta name="twitter:image:alt" content="Logotipo de DatherX con el lema «El sistema que aún no existe»">
+
 <link rel="icon" href="assets/isotipo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/isotipo.svg">
+<link rel="apple-touch-icon" href="assets/isotipo-180.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DatherX OS",
+  "alternateName": "DatherX",
+  "applicationCategory": "OperatingSystem",
+  "operatingSystem": "Debian GNU/Linux 13 (x86_64)",
+  "softwareVersion": "0.2.0",
+  "description": "Distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian; mañana, con kernel propio.",
+  "url": "https://datherx.github.io/datherx/",
+  "image": "https://datherx.github.io/datherx/assets/og.png",
+  "inLanguage": "es-MX",
+  "publisher": {
+    "@type": "Organization",
+    "name": "DatherX",
+    "url": "https://datherx.github.io/datherx/",
+    "sameAs": ["https://github.com/datherx", "https://x.com/DatherX_MX", "https://youtube.com/@DatherX"]
+  },
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN"}
+}
+</script>
+
 <style>
   :root{
     --onix:#0B0B0C;
@@ -41,6 +76,12 @@
   a{color:var(--hueso);text-decoration:none}
   a:hover{color:var(--oro-claro)}
   .env{max-width:var(--max);margin:0 auto;padding:0 28px}
+  :focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:6px}
+  .salto{
+    position:absolute;left:-9999px;top:0;z-index:50;
+    background:var(--oro);color:#141208;font-weight:600;padding:10px 18px;border-radius:0 0 12px 0;
+  }
+  .salto:focus{left:0}
 
   /* barra */
   header.barra{
@@ -52,14 +93,14 @@
   .marca{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-.2px}
   .marca img{width:28px;height:28px}
   .marca b{color:var(--oro);font-weight:600}
-  nav{display:flex;gap:26px;align-items:center;font-size:14.5px;color:var(--gris)}
+  nav{display:flex;gap:24px;align-items:center;font-size:14.5px;color:var(--gris)}
   nav a{color:var(--gris)}
   nav a:hover{color:var(--hueso)}
   .etiqueta{
     font-size:11px;letter-spacing:.16em;text-transform:uppercase;
     border:1px solid var(--linea);border-radius:999px;padding:5px 11px;color:var(--gris);
   }
-  @media(max-width:760px){nav a:not(.boton){display:none}}
+  @media(max-width:860px){nav a:not(.boton){display:none}}
 
   /* botones */
   .boton{
@@ -120,7 +161,20 @@
   .bloque p{color:var(--texto);margin:0;font-size:15.5px}
   .bloque ul{margin:14px 0 0;padding-left:18px;color:var(--gris);font-size:15px;line-height:1.8}
 
-  /* hoja de ruta */
+  /* descarga */
+  .fichas{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:26px}
+  .ficha{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:3px}
+  .ficha .rotulo{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-bottom:6px}
+  .ficha strong{font-size:16px;font-weight:600}
+  .ficha .gris,span.gris{color:var(--gris);font-size:13.5px}
+  code{font-family:Iosevka,"DejaVu Sans Mono",ui-monospace,monospace;font-size:.88em;color:var(--oro-claro)}
+  pre{background:#0E0E10;border:1px solid var(--linea);border-radius:12px;padding:15px 18px;overflow:auto;margin:14px 0 10px}
+  pre code{color:var(--texto);font-size:13.5px;line-height:1.65}
+  .pista{color:var(--gris);font-size:13px;margin:6px 0 0}
+  .enlace{color:var(--oro-claro);border-bottom:1px solid rgba(201,162,39,.4)}
+  .enlace:hover{color:var(--hueso);border-bottom-color:var(--hueso)}
+
+  /* hoja de ruta y bitácora */
   .fases{display:grid;gap:0;border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden}
   .fase{display:grid;grid-template-columns:74px 1fr auto;gap:20px;padding:22px 24px;align-items:center;border-bottom:1px solid var(--linea);background:var(--panel)}
   .fase:last-child{border-bottom:0}
@@ -131,6 +185,10 @@
   .estado.hecho{background:rgba(201,162,39,.14);color:var(--oro-claro)}
   .estado.curso{background:rgba(242,240,235,.07);color:var(--hueso)}
   .estado.futuro{background:transparent;border:1px solid var(--linea);color:var(--gris)}
+  @media(max-width:620px){
+    .fase{grid-template-columns:1fr auto;gap:6px 14px;padding:18px 20px}
+    .fase .num{grid-column:1 / -1;font-size:11.5px}
+  }
 
   /* cierre */
   .cierre{text-align:center;padding:96px 0;border-bottom:1px solid var(--linea)}
@@ -143,20 +201,30 @@
   footer .firma{display:flex;align-items:center;gap:9px;color:var(--hueso);font-weight:600}
   footer .firma img{width:20px;height:20px}
   footer .firma b{color:var(--oro);font-weight:600}
-  footer nav{gap:18px;font-size:13.5px}
+  footer nav{gap:18px;font-size:13.5px;flex-wrap:wrap}
+  footer .legal{width:100%;padding-top:18px;border-top:1px solid var(--linea);color:var(--gris);font-size:12.5px}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
 </style>
 </head>
 <body>
 
+<a class="salto" href="#inicio">Ir al contenido</a>
+
 <header class="barra">
   <div class="env">
-    <a class="marca" href="#inicio"><img src="assets/isotipo.svg" alt="">Dather<b>X</b></a>
-    <nav>
+    <a class="marca" href="#inicio"><img src="assets/isotipo.svg" alt="DatherX">Dather<b>X</b></a>
+    <nav aria-label="Principal">
       <a href="#producto">Producto</a>
-      <a href="#ruta">Hoja de ruta</a>
+      <a href="#descarga">Descarga</a>
+      <a href="#ruta">Ruta</a>
       <a href="#escuelas">Escuelas</a>
+      <a href="#bitacora">Bitácora</a>
       <a class="etiqueta" href="#estado">0.2.0</a>
-      <a class="boton" href="#estado">Probar</a>
+      <a class="boton" href="#descarga">Probar</a>
     </nav>
   </div>
 </header>
@@ -173,7 +241,7 @@
       </p>
       <div class="acciones">
         <span class="boton" aria-disabled="true">Beta 0.2.0 en pruebas</span>
-        <a class="boton secundario" href="#ruta">Ver hoja de ruta</a>
+        <a class="boton secundario" href="#descarga">Cómo probarla</a>
       </div>
       <p class="nota">Sin licencias, sin telemetría, sin letras chiquitas. Instalación en menos de 15 minutos.</p>
     </div>
@@ -201,13 +269,67 @@
         </div>
         <div class="tarjeta">
           <div class="icono">◇</div>
-          <h3>Actualizaciones sin sustos</h3>
-          <p>Repositorios firmados y vuelta atrás si una actualización rompe algo.</p>
+          <h3>Base Debian, parches al día</h3>
+          <p>Seguridad firmada por Debian desde el primer día. El repositorio propio de DatherX llega en la 0.5.</p>
         </div>
         <div class="tarjeta">
           <div class="icono">✦</div>
-          <h3>Soporte local</h3>
-          <p>Personas, no formularios. Soporte en español y en horario de México.</p>
+          <h3>Sin telemetría</h3>
+          <p>No medimos qué abres ni cuánto tiempo lo usas. La web tampoco usa cookies ni analítica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="descarga">
+    <div class="env">
+      <p class="titulo">Descarga</p>
+      <h2>Una ISO, un USB y quince minutos.</h2>
+      <p class="parrafo">
+        La 0.2.0 «Incienso» es la primera imagen con la identidad completa:
+        tema de ventanas, splash y menú de arranque propios. Se publica en
+        GitHub en cuanto pase la prueba en hardware, junto con su suma de
+        verificación para que compruebes que la descarga llegó entera.
+      </p>
+      <div class="fichas">
+        <div class="ficha">
+          <div class="rotulo">Versión</div>
+          <strong>0.2.0 «Incienso»</strong>
+          <span class="gris">Beta · x86_64 · 2,4 GB</span>
+        </div>
+        <div class="ficha">
+          <div class="rotulo">SHA-256 de la ISO</div>
+          <code>a61d40ce…32a83c73</code>
+          <span class="gris">Se comprueba al unir los trozos</span>
+        </div>
+        <div class="ficha">
+          <div class="rotulo">Estado</div>
+          <strong>Publicación pendiente</strong>
+          <span class="gris">Después de la prueba en hardware</span>
+        </div>
+      </div>
+      <div class="acciones">
+        <a class="boton" href="https://github.com/datherx/datherx/releases">Releases en GitHub</a>
+        <a class="boton secundario" href="#bitacora">Ver qué cambió</a>
+      </div>
+      <p class="pista">La ISO se publica partida en dos trozos de 1,9 GB porque GitHub no acepta archivos más grandes. Un script los une y verifica la suma.</p>
+
+      <div class="dos" style="margin-top:34px">
+        <div class="bloque">
+          <div class="rotulo">Requisitos</div>
+          <ul>
+            <li>Procesador de 64 bits (x86_64)</li>
+            <li>4 GB de RAM</li>
+            <li>USB de 4 GB o más (se borra su contenido)</li>
+            <li>Arranque UEFI o BIOS; Secure Boot desactivado</li>
+          </ul>
+        </div>
+        <div class="bloque">
+          <div class="rotulo">Grabar el USB</div>
+          <p>Con Ventoy basta copiar la ISO al USB. Para grabarla directo:</p>
+<pre><code>sudo dd if=datherx-os-amd64.hybrid.iso \
+  of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
+          <p class="pista">Cambia <code>sdX</code> por tu USB. Eso borra todo lo que tenga dentro.</p>
         </div>
       </div>
     </div>
@@ -248,7 +370,7 @@
       <h2>Escuelas primero. Después, quien quiera salir de las licencias.</h2>
       <div class="dos">
         <div class="bloque oro">
-          <div class="rotulo">Escuelas privadas</div>
+          <div class="rotulo">Escuelas privadas · programa en preparación</div>
           <h3>Aulas listas, sin renta anual por equipo</h3>
           <p>
             Un solo sistema para el laboratorio, la dirección y la biblioteca.
@@ -256,8 +378,8 @@
             velocidad de la escuela.
           </p>
           <ul>
-            <li>Instalación por lote y clonación del aula</li>
-            <li>Control de usuarios y permisos</li>
+            <li>Instalación desde un solo USB por equipo</li>
+            <li>Cuenta propia para cada alumno y maestro</li>
             <li>Capacitación y soporte en español</li>
           </ul>
         </div>
@@ -269,26 +391,55 @@
             Sin telemetría y sin obligarte a cambiar de equipo para actualizar.
           </p>
           <ul>
-            <li>Ofimática compatible con Office</li>
-            <li>Impresión, escáner y redes corporativas</li>
-            <li>Migración asistida desde Windows</li>
+            <li>Ofimática compatible con archivos de Office</li>
+            <li>Impresión, escáner y redes locales</li>
+            <li>Doble arranque con Windows, sin borrar nada</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="estado">
+  <section id="bitacora">
     <div class="env">
-      <p class="titulo">Estado</p>
+      <p class="titulo">Bitácora</p>
+      <h2>Lo que cambió, sin adornos.</h2>
+      <p class="parrafo">
+        Cada versión queda registrada en el repositorio con su fecha y su
+        commit. Si algo se rompe, se ve aquí antes que en cualquier otro lado.
+      </p>
+      <div class="fases">
+        <div class="fase">
+          <span class="num">0.2.0</span>
+          <div>
+            <h3>Incienso — identidad completa</h3>
+            <p>Tema de ventanas propio, acentos en oro, splash Plymouth, menú de arranque con marca y todo en español. <a class="enlace" href="https://github.com/datherx/datherx/commit/6cf1cb9">Ver commit</a></p>
+          </div>
+          <span class="estado curso">En prueba</span>
+        </div>
+        <div class="fase">
+          <span class="num">0.1.0</span>
+          <div>
+            <h3>Primer arranque en hardware</h3>
+            <p>La ISO arrancó en una laptop real: autologin, español y escritorio funcionando sin tocar nada. <a class="enlace" href="https://github.com/datherx/datherx/commit/659b624">Ver commit</a></p>
+          </div>
+          <span class="estado hecho">Superada</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="estado" class="cierre">
+    <div class="env">
+      <p class="titulo" style="text-align:center">Estado</p>
       <h2>Beta 0.2.0 «Incienso» en pruebas.</h2>
       <p class="parrafo">
-        La primera imagen ya arranca en hardware real, en español y sin
-        contraseña. Estamos cerrando la apariencia y el instalador; en cuanto
-        pase la prueba final publicaremos la ISO y su suma de verificación.
+        El sistema arranca, entra solo a la sesión viva y ya tiene la cara de
+        DatherX. Falta la prueba final en hardware y la publicación de la ISO.
+        El avance diario está en el repositorio.
       </p>
       <div class="acciones">
-        <span class="boton" aria-disabled="true">Descarga próximamente</span>
+        <a class="boton" href="https://github.com/datherx/datherx">Código en GitHub</a>
         <a class="boton secundario" href="https://x.com/DatherX_MX" rel="me">X</a>
         <a class="boton secundario" href="https://youtube.com/@DatherX" rel="me">YouTube</a>
       </div>
@@ -300,7 +451,15 @@
   <div class="env">
     <div class="firma"><img src="assets/isotipo.svg" alt="">Dather<b>X</b></div>
     <span>© 2026 DatherX · México · DatherX OS 0.2.0 «Incienso»</span>
-    <nav><a href="#producto">Producto</a><a href="#ruta">Ruta</a><a href="https://x.com/DatherX_MX" rel="me">X</a><a href="https://youtube.com/@DatherX" rel="me">YouTube</a></nav>
+    <nav aria-label="Pie">
+      <a href="#producto">Producto</a>
+      <a href="#descarga">Descarga</a>
+      <a href="#ruta">Ruta</a>
+      <a href="https://github.com/datherx/datherx">GitHub</a>
+      <a href="https://x.com/DatherX_MX" rel="me">X</a>
+      <a href="https://youtube.com/@DatherX" rel="me">YouTube</a>
+    </nav>
+    <p class="legal">Sitio sin cookies, sin analítica y sin rastreo. DatherX OS se construye sobre Debian y su código es abierto.</p>
   </div>
 </footer>
 
