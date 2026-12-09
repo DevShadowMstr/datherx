@@ -353,35 +353,35 @@
       <h2>Una ISO, un USB y quince minutos.</h2>
       <p class="parrafo">
         La 0.3.0 «Incienso» es la primera imagen con la identidad completa:
-        tema de ventanas, splash y menú de arranque propios. Se publica en
-        GitHub en cuanto pase la prueba en hardware, junto con su suma de
-        verificación para que compruebes que la descarga llegó entera.
+        tema de ventanas, splash y menú de arranque propios. Ya está compilada
+        y lista para pruebas en hardware. Se publicará en Archive.org con su
+        suma de verificación para que compruebes que la descarga llegó entera.
       </p>
 
       <div class="fichas">
         <div class="ficha">
           <div class="rotulo">Versión estable</div>
           <strong>0.3.0 «Incienso»</strong>
-          <span class="gris">Beta · x86_64 · 2,4 GB</span>
+          <span class="gris">Beta · x86_64 · 2,3 GB</span>
+        </div>
+        <div class="ficha">
+          <div class="rotulo">SHA-256 de la ISO</div>
+          <code>beb51e53…7aec6ba</code>
+          <span class="gris">Comprueba al descargar</span>
         </div>
         <div class="ficha">
           <div class="rotulo">Estado</div>
-          <strong>Publicación pendiente</strong>
-          <span class="gris">Después de la prueba en hardware</span>
-        </div>
-        <div class="ficha">
-          <div class="rotulo">SHA-256</div>
-          <code>Publicado en el release</code>
-          <span class="gris">Se verifica tras descargar</span>
+          <strong>Listo para pruebas</strong>
+          <span class="gris">Publicación pendiente en Archive.org</span>
         </div>
       </div>
 
       <div class="acciones">
-        <a class="boton" href="https://github.com/datherx/datherx/releases">Releases en GitHub</a>
-        <a class="boton secundario" href="#bitacora">Ver qué cambió</a>
+        <a class="boton" href="https://github.com/datherx/datherx">Código en GitHub</a>
+        <a class="boton secundario" href="#documentacion">Ver documentación</a>
       </div>
 
-      <p class="pista">La ISO se publica partida en dos trozos de 1,9 GB porque GitHub no acepta archivos más grandes. Un script los une y verifica la suma.</p>
+      <p class="pista">La ISO se publicará en Archive.org como un solo archivo de 2,3 GB (sin partir en trozos). Descarga también el archivo SHA256SUMS.txt para verificar que la descarga llegó entera.</p>
 
       <div class="dos" style="margin-top:34px">
         <div class="bloque">
@@ -398,11 +398,9 @@
           <p>Con Ventoy basta copiar la ISO al USB. Para grabarla directo:</p>
 <pre><code>sudo dd if=datherx-os-amd64.hybrid.iso \
   of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
-          <p class="pista">Cambia <code>sdX</code> por tu USB. Eso borra todo lo que tenga dentro. Verifica con <code>lsblk</code> antes de ejecutar.</p>
-
-          <h4 style="margin-top:18px;margin-bottom:8px">Verificar la descarga</h4>
+          <p class="pista">Descarga también el archivo SHA256SUMS.txt para verificar que la descarga llegó entera:</p>
 <pre><code>sha256sum -c SHA256SUMS.txt</code></pre>
-          <p class="pista">Descarga también el archivo SHA256SUMS.txt del release y ejecuta el comando en la carpeta donde guardaste la ISO.</p>
+          <p class="pista">Cambia <code>sdX</code> por tu USB. Eso borra todo lo que tenga dentro. Verifica con <code>lsblk</code> antes de ejecutar.</p>
         </div>
       </div>
     </div>
@@ -650,7 +648,8 @@
       <h2>Beta 0.3.0 «Incienso» en pruebas.</h2>
       <p class="parrafo">
         El sistema arranca, entra solo a la sesión viva y ya tiene la cara de
-        DatherX. Falta la prueba final en hardware y la publicación de la ISO.
+        DatherX. La ISO 0.3.0 está compilada y lista para pruebas en hardware.
+        Falta publicarla en Archive.org con su suma de verificación.
         El avance diario está en el repositorio.
       </p>
     </div>
