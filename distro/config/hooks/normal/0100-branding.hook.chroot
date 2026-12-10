@@ -2,10 +2,12 @@
 # DatherX OS — identidad del sistema
 set -e
 
-VERSION="0.3.1"
+VERSION="0.3.2"
 CODENAME="Incienso"
 
-# os-release (el /etc/os-release de Debian es un symlink a /usr/lib/os-release)
+# os-release (en esta imagen /etc/os-release es un archivo real de Debian, no
+# un symlink: si solo se escribe /usr/lib/os-release, los programas siguen
+# mostrando "Debian GNU/Linux". Se reemplaza por el symlink estándar).
 cat > /usr/lib/os-release <<EOF
 PRETTY_NAME="DatherX OS $VERSION ($CODENAME)"
 NAME="DatherX OS"
@@ -20,6 +22,13 @@ BUG_REPORT_URL="https://github.com/datherx/datherx-os/issues"
 PRIVACY_POLICY_URL="https://datherx.mx/privacidad"
 EOF
 [ -e /etc/os-release ] || ln -s ../usr/lib/os-release /etc/os-release
+
+# Si Debian dejó su propio /etc/os-release (archivo normal), se sustituye por
+# el symlink para que todo el sistema lea la identidad de DatherX.
+if [ ! -L /etc/os-release ]; then
+  grep -q '^ID=datherx' /etc/os-release 2>/dev/null \
+    || { rm -f /etc/os-release && ln -s ../usr/lib/os-release /etc/os-release; }
+fi
 
 cat > /etc/lsb-release <<EOF
 DISTRIB_ID=DatherX
