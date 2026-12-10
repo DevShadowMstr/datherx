@@ -62,7 +62,7 @@
     --oro:#C9A227;
     --oro-claro:#E0BC48;
     --hueso:#F2F0EB;
-    --gris:#6B6B70;
+    --gris:#7E7E86;
     --texto:#CFCDC7;
     --radio:16px;
     --max:1120px;
@@ -78,6 +78,7 @@
   a:hover{color:var(--oro-claro)}
   .env{max-width:var(--max);margin:0 auto;padding:0 28px}
   :focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:6px}
+  ::selection{background:rgba(201,162,39,.28);color:var(--hueso)}
   .salto{
     position:absolute;left:-9999px;top:0;z-index:50;
     background:var(--oro);color:#141208;font-weight:600;padding:10px 18px;border-radius:0 0 12px 0;
@@ -90,7 +91,8 @@
     background:rgba(11,11,12,.85);backdrop-filter:blur(14px);
     border-bottom:1px solid var(--linea);
   }
-  .barra .env{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .barra .env{display:flex;align-items:center;justify-content:space-between;height:70px;position:relative}
+  .menu-btn{display:none}
   .marca{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-.2px}
   .marca img{width:28px;height:28px}
   .marca b{color:var(--oro);font-weight:600}
@@ -101,7 +103,25 @@
     font-size:11px;letter-spacing:.16em;text-transform:uppercase;
     border:1px solid var(--linea);border-radius:999px;padding:5px 11px;color:var(--gris);
   }
-  @media(max-width:860px){nav{gap:12px} nav a:not(.etiqueta){display:none}}
+  @media(max-width:860px){
+    .menu-btn{
+      display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+      background:transparent;border:1px solid var(--linea);border-radius:10px;
+      padding:10px 11px;cursor:pointer;
+    }
+    .menu-btn span{display:block;width:18px;height:2px;background:var(--hueso);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+    .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    nav{
+      display:none;position:absolute;top:70px;left:0;right:0;z-index:30;
+      background:rgba(11,11,12,.98);border-bottom:1px solid var(--linea);
+      flex-direction:column;align-items:flex-start;gap:0;padding:8px 28px 22px;
+    }
+    nav.abierto{display:flex}
+    nav a{padding:13px 0;width:100%;font-size:16px;color:var(--texto)}
+    nav .etiqueta{margin-top:12px}
+  }
 
   /* botones */
   .boton{
@@ -253,9 +273,9 @@
   footer .firma{display:flex;align-items:center;gap:10px;color:var(--hueso);font-weight:600}
   footer .firma img{width:24px;height:24px}
   footer .firma b{color:var(--oro);font-weight:600}
-  footer nav{gap:16px;font-size:13.5px;flex-wrap:wrap}
+  footer nav{gap:0;font-size:13.5px;flex-wrap:wrap;flex-direction:column;align-items:flex-start}
   footer .legal{width:100%;padding-top:26px;border-top:1px solid var(--linea);color:var(--gris);font-size:12.5px;line-height:1.7}
-  footer h4{color:var(--hueso);font-size:13px;margin:0 0 12px;letter-spacing:.1em;text-transform:uppercase}
+  footer h3{color:var(--hueso);font-size:13px;margin:0 0 12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
   footer ul{list-style:none;margin:0;padding:0}
   footer li{margin:0 0 8px}
   footer a{color:var(--texto);font-size:13.5px}
@@ -275,7 +295,10 @@
 <header class="barra">
   <div class="env">
     <a class="marca" href="#inicio"><img src="assets/isotipo.svg" alt="DatherX">Dather<b>X</b></a>
-    <nav aria-label="Principal">
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
       <a href="#producto">Producto</a>
       <a href="#descarga">Descarga</a>
       <a href="#ruta">Ruta</a>
@@ -408,10 +431,10 @@
       <div id="pruebas" style="margin-top:46px">
         <h3>Probando la 0.3.2 en tu laptop</h3>
         <p class="parrafo">
-          La 0.3.2 arregla el fondo ónix, el instalador Calamares y añade un
-          diagnóstico integrado. Esta versión es para pruebas en hardware: si
-          algo falla, el menú incluye «Diagnóstico de DatherX» para ver qué
-          pasó sin adivinar.
+          La 0.3.2 es la primera tanda de correcciones después de la prueba en
+          equipo real. Busca arreglar el fondo ónix y el arranque de Calamares, y
+          añade un diagnóstico integrado. Si algo falla, el menú incluye
+          «Diagnóstico de DatherX» para ver qué pasó sin adivinar.
         </p>
 
         <div class="dos" style="margin-top:34px">
@@ -448,7 +471,7 @@
         <div class="bloque">
           <div class="rotulo">Grabar el USB</div>
           <p>Con Ventoy basta copiar la ISO al USB. Para grabarla directo:</p>
-<pre><code>sudo dd if=datherx-os-0.3.2-incenso-amd64.hybrid.iso \
+<pre><code>sudo dd if=datherx-os-0.3.0-incenso-amd64.hybrid.iso \
   of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
           <p class="pista">Descarga también el archivo SHA256SUMS.txt para verificar que la descarga llegó entera:</p>
 <pre><code>sha256sum -c SHA256SUMS.txt</code></pre>
@@ -492,7 +515,7 @@
           <li>Graba la ISO a un USB de 4 GB o más con <code>dd</code> o Ventoy.</li>
           <li>Reinicia y abre el menú de arranque (F12 / F8 / Esc según tu equipo).</li>
           <li>Elige el USB y espera a que cargue la sesión viva de DatherX.</li>
-          <li>Haz clic en «Instalar DatherX OS» para abrir Calamares (sin contraseña).</li>
+          <li>Haz clic en «Instalar DatherX OS». Si no abre, abre una terminal (<code>SUPER + T</code>) y ejecuta <code>sudo -E calamares</code>.</li>
         </ol>
       </div>
 
@@ -627,8 +650,6 @@
               <span class="gris">hardware real</span>
             </div>
           </div>
-          <div class="acciones" style="margin-top:26px">
-          </div>
         </div>
       </div>
     </div>
@@ -657,7 +678,7 @@
           <h3>0.3.0 · Incienso</h3>
           <p>Identidad completa: tema de ventanas propio, acentos en oro, splash Plymouth y menú de arranque con marca. Primera ISO publicada en Archive.org.</p>
           <ul style="margin-top:8px;color:var(--gris);font-size:14px;line-height:1.7;padding-left:20px">
-            <li>Fondo ónix aplicado a todos los monitores reales</li>
+            <li>Fondo ónix incluido en el esqueleto del sistema</li>
             <li>Menú de arranque con marca (syslinux + GRUB)</li>
             <li>Todo en español de México, teclado latam</li>
             <li>Autologin en sesión viva</li>
@@ -732,7 +753,7 @@
   <div class="env">
     <div class="firma"><img src="assets/isotipo.svg" alt="">Dather<b>X</b></div>
     <nav>
-      <h4>Comunidad</h4>
+      <h3>Comunidad</h3>
       <ul>
         <li><a href="https://github.com/datherx/datherx">GitHub</a></li>
         <li><a href="https://archive.org/details/datherx-os-0.3.0-incenso-amd64.hybrid">Archive.org</a></li>
@@ -747,6 +768,52 @@
     </div>
   </div>
 </footer>
+
+<script>
+  // Menú móvil: abrir/cerrar y cerrar al elegir una sección.
+  (function () {
+    var btn = document.querySelector('.menu-btn');
+    var nav = document.getElementById('menu-principal');
+    if (!btn || !nav) return;
+
+    function cerrar() {
+      nav.classList.remove('abierto');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Abrir menú');
+    }
+
+    btn.addEventListener('click', function () {
+      var abierto = nav.classList.toggle('abierto');
+      btn.setAttribute('aria-expanded', String(abierto));
+      btn.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    });
+
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) cerrar();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') cerrar();
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 860) cerrar();
+    });
+  })();
+
+  // Sombra sutil en la barra cuando la página se desplaza.
+  (function () {
+    var barra = document.querySelector('header.barra');
+    if (!barra) return;
+    function pintar() {
+      barra.style.boxShadow = window.scrollY > 8
+        ? '0 10px 30px rgba(0,0,0,.35)'
+        : 'none';
+    }
+    window.addEventListener('scroll', pintar, { passive: true });
+    pintar();
+  })();
+</script>
 
 </body>
 </html>
