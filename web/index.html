@@ -40,6 +40,8 @@
   "applicationCategory": "OperatingSystem",
   "operatingSystem": "Debian GNU/Linux 13 (x86_64)",
   "softwareVersion": "0.3.0",
+  "downloadUrl": "https://archive.org/download/datherx-os-0.3.0-incenso-amd64.hybrid/datherx-os-0.3.0-incenso-amd64.hybrid.iso",
+  "fileSize": "2465449796",
   "description": "Distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian; mañana, con kernel propio. Descarga estable en Archive.org; 0.3.2 en pruebas de hardware.",
   "url": "https://datherx.github.io/datherx/",
   "image": "https://datherx.github.io/datherx/assets/og.png",
@@ -51,6 +53,63 @@
     "sameAs": ["https://github.com/datherx", "https://x.com/DatherX_MX", "https://youtube.com/@DatherX"]
   },
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN"}
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es DatherX?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es una distro Linux hecha en México, basada en Debian 13, con escritorio en español de México y sin licencias por equipo. Se instala en 15 minutos desde un USB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dónde descargo la ISO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La 0.3.0 «Incienso» está publicada en Archive.org con su SHA-256. La 0.3.2 está en pruebas de hardware y se publicará cuando pase la prueba."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué Debian y no desde cero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Empezar desde cero es la meta a largo plazo con un kernel propio. Hoy usamos Debian estable para que funcione desde el primer día."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Funciona en mi laptop vieja?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Pide un procesador de 64 bits, 4 GB de RAM, 20 GB de disco y un USB de 4 GB. Secure Boot debe estar desactivado. Para trabajar cómodo se recomiendan 8 GB de RAM y 40 GB de disco."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Tiene telemetría?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. No mide qué abres ni cuánto usas el equipo. La web tampoco usa cookies ni analítica."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dónde está el código?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Todo está en GitHub, en github.com/datherx/datherx. Cualquiera puede revisarlo, sugerir cambios o reportar fallos."
+      }
+    }
+  ]
 }
 </script>
 
@@ -233,6 +292,20 @@
   code{font-family:Iosevka,"DejaVu Sans Mono",ui-monospace,monospace;font-size:.88em;color:var(--oro-claro)}
   pre{background:#0E0E10;border:1px solid var(--linea);border-radius:12px;padding:15px 18px;overflow:auto;margin:14px 0 10px}
   pre code{color:var(--texto);font-size:13.5px;line-height:1.65}
+  .codigo{position:relative;margin:14px 0 6px}
+  .codigo pre{margin:0}
+  .copiar{
+    display:block;margin:6px 0 0 auto;background:transparent;
+    border:1px solid var(--linea);border-radius:999px;color:var(--gris);
+    font:inherit;font-size:12px;letter-spacing:.06em;padding:5px 13px;cursor:pointer;
+  }
+  .copiar:hover{border-color:var(--oro);color:var(--oro-claro)}
+  .hash{
+    font-family:Iosevka,"DejaVu Sans Mono",ui-monospace,monospace;
+    font-size:12.5px;color:var(--oro-claro);word-break:break-all;
+    background:#0E0E10;border:1px solid var(--linea);border-radius:10px;
+    padding:10px 14px;margin:8px 0 4px;
+  }
   .pista{color:var(--gris);font-size:13px;margin:6px 0 0}
   .enlace{color:var(--oro-claro);border-bottom:1px solid rgba(201,162,39,.4)}
   .enlace:hover{color:var(--hueso);border-bottom-color:var(--hueso)}
@@ -412,12 +485,14 @@
         <div class="ficha">
           <div class="rotulo">Versión estable</div>
           <strong>0.3.0 «Incienso»</strong>
-          <span class="gris">Beta · x86_64 · 2,3 GB · Archive.org</span>
+          <span class="gris">Beta · x86_64 · 2 465 449 796 bytes</span>
+          <span class="gris">Publicada en Archive.org</span>
         </div>
         <div class="ficha">
           <div class="rotulo">Próxima (en pruebas)</div>
           <strong>0.3.2 «Incienso»</strong>
           <span class="gris">SHA-256: 8e66aafe…a03e · 2,3 GB</span>
+          <span class="gris">Aún sin publicar</span>
         </div>
       </div>
 
@@ -426,7 +501,9 @@
         <a class="boton secundario" href="#pruebas">0.3.2 · pruebas en hardware</a>
       </div>
 
-      <p class="pista">ISO publicada en Archive.org como un solo archivo de 2,3 GB (sin partir en trozos). Descarga también el archivo SHA256SUMS.txt para verificar que la descarga llegó entera.</p>
+      <p class="pista">La ISO se publica en Archive.org como un solo archivo (sin partir en trozos). Su suma oficial está en <a class="enlace" href="SHA256SUMS-0.3.0.txt" download>SHA256SUMS-0.3.0.txt</a>:</p>
+      <p class="hash">beb51e5387d3f244718c82f5a7e61e0ff89bc6ac4db6300dd613c1e7d7aec6ba</p>
+      <p class="pista">Ese es el SHA-256 del archivo <code>datherx-os-0.3.0-incenso-amd64.hybrid.iso</code>. Si el tuyo coincide, la descarga llegó completa.</p>
 
       <div id="pruebas" style="margin-top:46px">
         <h3>Probando la 0.3.2 en tu laptop</h3>
@@ -484,8 +561,8 @@
           <p>Con Ventoy basta copiar la ISO al USB. Para grabarla directo:</p>
 <pre><code>sudo dd if=datherx-os-0.3.0-incenso-amd64.hybrid.iso \
   of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
-          <p class="pista">Descarga también el archivo SHA256SUMS.txt para verificar que la descarga llegó entera:</p>
-<pre><code>sha256sum -c SHA256SUMS.txt</code></pre>
+          <p class="pista">El archivo de sumas se descarga aparte: <a class="enlace" href="SHA256SUMS-0.3.0.txt" download>SHA256SUMS-0.3.0.txt</a>. Luego, en la misma carpeta:</p>
+<pre><code>sha256sum -c SHA256SUMS-0.3.0.txt</code></pre>
           <p class="pista">Cambia <code>sdX</code> por tu USB. Eso borra todo lo que tenga dentro. Verifica con <code>lsblk</code> antes de ejecutar.</p>
         </div>
       </div>
@@ -522,7 +599,7 @@
         <h3>1. Guía de instalación rápida</h3>
         <ol style="margin-top:14px;color:var(--texto);line-height:1.8;padding-left:22px">
           <li>Descarga la ISO y el archivo de suma desde <a class="enlace" href="https://archive.org/details/datherx-os-0.3.0-incenso-amd64.hybrid">Archive.org</a>.</li>
-          <li>Verifica la integridad: <code>sha256sum -c SHA256SUMS.txt</code>.</li>
+          <li>Verifica la integridad: <code>sha256sum -c SHA256SUMS-0.3.0.txt</code>.</li>
           <li>Graba la ISO a un USB de 4 GB o más con <code>dd</code> o Ventoy.</li>
           <li>Reinicia y abre el menú de arranque (F12 / F8 / Esc según tu equipo).</li>
           <li>Elige el USB y espera a que cargue la sesión viva de DatherX.</li>
@@ -546,7 +623,7 @@
         <ul style="margin-top:14px;color:var(--texto);line-height:1.8;padding-left:22px">
           <li><strong>El USB no arranca:</strong> verifica que Secure Boot esté desactivado y que el USB sea el primer dispositivo de arranque.</li>
           <li><strong>Pantalla negra tras elegir el USB:</strong> prueba con el modo seguro del menú de arranque.</li>
-          <li><strong>SHA-256 no coincide:</strong> descarga de nuevo la ISO y el archivo SHA256SUMS.txt; puede haberse corrompido la descarga.</li>
+          <li><strong>SHA-256 no coincide:</strong> descarga de nuevo la ISO y el archivo <a class="enlace" href="SHA256SUMS-0.3.0.txt" download>SHA256SUMS-0.3.0.txt</a>; puede haberse corrompido la descarga.</li>
           <li><strong>Calamares no abre:</strong> abre una terminal con <code>SUPER + T</code> y ejecuta <code>datherx-diagnostico</code>; ahí se ve si el instalador está, si sudo funciona sin contraseña y qué dijo el último intento (<code>/tmp/datherx-instalar.log</code>).</li>
           <li><strong>El fondo sigue azul:</strong> ejecuta <code>/usr/local/bin/datherx-apariencia</code> en la terminal; si cambia, el problema era el autostart, y queda anotado para la siguiente versión.</li>
         </ul>
@@ -756,6 +833,10 @@
         <a class="boton" href="https://archive.org/details/datherx-os-0.3.0-incenso-amd64.hybrid">Descargar 0.3.0</a>
         <a class="boton secundario" href="https://github.com/datherx/datherx">Ver el código</a>
       </div>
+      <p class="pista" style="text-align:center;margin-top:26px">
+        Última compilación de la ISO: correcta · 9 dic 2026 ·
+        <a class="enlace" href="https://github.com/datherx/datherx/actions/runs/48445904372">ver el registro</a>
+      </p>
     </div>
   </section>
 </main>
@@ -823,6 +904,50 @@
     }
     window.addEventListener('scroll', pintar, { passive: true });
     pintar();
+  })();
+
+  // Botón «Copiar» en cada bloque de comandos.
+  (function () {
+    function copiar(texto, btn) {
+      function listo() {
+        var antes = btn.textContent;
+        btn.textContent = 'Copiado';
+        setTimeout(function () { btn.textContent = antes; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(listo, function () { respaldo(texto, listo); });
+      } else {
+        respaldo(texto, listo);
+      }
+    }
+    function respaldo(texto, listo) {
+      var ta = document.createElement('textarea');
+      ta.value = texto;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); listo(); } catch (e) {}
+      ta.remove();
+    }
+
+    document.querySelectorAll('pre').forEach(function (pre) {
+      var code = pre.querySelector('code');
+      var texto = (code || pre).textContent.replace(/\s+$/, '');
+      var caja = document.createElement('div');
+      caja.className = 'codigo';
+      pre.parentNode.insertBefore(caja, pre);
+      caja.appendChild(pre);
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copiar';
+      btn.textContent = 'Copiar comando';
+      btn.setAttribute('aria-label', 'Copiar el comando al portapapeles');
+      btn.addEventListener('click', function () { copiar(texto, btn); });
+      caja.appendChild(btn);
+    });
   })();
 </script>
 

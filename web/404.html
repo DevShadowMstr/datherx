@@ -5,34 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página no encontrada — DatherX</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="assets/isotipo.svg" type="image/svg+xml">
+<link rel="icon" href="/datherx/assets/isotipo.svg" type="image/svg+xml">
 <style>
   body{
     margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;
     background:#0B0B0C;color:#F2F0EB;padding:32px;
     font-family:Inter,"Google Sans",Helvetica,Arial,sans-serif;
   }
-  .caja{max-width:520px}
-  .marca{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:20px;margin-bottom:34px}
+  .caja{max-width:560px}
+  .marca{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:20px;margin-bottom:34px;color:#F2F0EB;text-decoration:none}
   .marca img{width:28px;height:28px}
   .marca b{color:#C9A227}
   .codigo{font-size:clamp(64px,16vw,120px);line-height:1;font-weight:600;letter-spacing:-.05em;color:#242428}
   h1{font-size:clamp(22px,3vw,30px);margin:18px 0 12px;letter-spacing:-.02em}
-  p{color:#6B6B70;margin:0 0 30px;line-height:1.65}
+  p{color:#7E7E86;margin:0 0 28px;line-height:1.65}
+  .botones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
   a.boton{
     display:inline-block;background:#C9A227;color:#141208;font-weight:600;font-size:15px;
     padding:12px 22px;border-radius:999px;text-decoration:none;
   }
   a.boton:hover{background:#E0BC48}
+  a.secundario{background:transparent;color:#F2F0EB;border:1px solid #242428}
+  a.secundario:hover{border-color:#C9A227;background:transparent}
+  .enlaces{font-size:13.5px;color:#7E7E86}
+  .enlaces a{color:#E0BC48;text-decoration:none;border-bottom:1px solid rgba(201,162,39,.4)}
+  .enlaces a:hover{color:#F2F0EB;border-bottom-color:#F2F0EB}
 </style>
 </head>
 <body>
   <div class="caja">
-    <div class="marca"><img src="assets/isotipo.svg" alt="">Dather<b>X</b></div>
+    <a class="marca" href="/datherx/"><img src="/datherx/assets/isotipo.svg" alt="">Dather<b>X</b></a>
     <div class="codigo">404</div>
     <h1>Esta página todavía no existe.</h1>
     <p>Como el resto del sistema. Vuelve al inicio, que ahí sí hay algo que leer.</p>
-    <a class="boton" href="/">Volver al inicio</a>
+    <div class="botones">
+      <a class="boton" href="/datherx/">Volver al inicio</a>
+      <a class="boton secundario" href="/datherx/#descarga">Descargar la ISO</a>
+    </div>
+    <p class="enlaces">
+      <a href="/datherx/#documentacion">Documentación</a> ·
+      <a href="/datherx/#pruebas">Pruebas 0.3.2</a> ·
+      <a href="https://github.com/datherx/datherx">GitHub</a>
+    </p>
   </div>
 </body>
 </html>
