@@ -37,10 +37,17 @@ LOGD=/tmp/datherx-diagnostico.txt
   echo
 
   echo "--- Apariencia ---"
+  echo "monitores (xrandr):"
+  xrandr --listmonitors 2>/dev/null | tail -n +2 | sed 's/^/  /' || echo "  xrandr no disponible"
+  echo "xfdesktop: $(pgrep -a xfdesktop 2>/dev/null || echo 'NO está corriendo')"
   echo "imagen configurada:"
-  xfconf-query -c xfce4-desktop -l 2>/dev/null | grep last-image | while read -r p; do
-    printf '  %s = %s\n' "$p" "$(xfconf-query -c xfce4-desktop -p "$p" 2>/dev/null)"
-  done
+  xfconf-query -c xfce4-desktop -l 2>/dev/null \
+    | grep -E '/(image-path|last-image|image-style)$' \
+    | while read -r p; do
+        printf '  %s = %s\n' "$p" "$(xfconf-query -c xfce4-desktop -p "$p" 2>/dev/null | head -1)"
+      done
+  echo "la clave debe llevar el nombre real del monitor (monitorVirtual-1,"
+  echo "monitoreDP-1…); si solo aparece monitor0, falta datherx-apariencia."
   ls -l /usr/share/backgrounds/datherx/ 2>/dev/null
   echo "tema de ventanas: $(xfconf-query -c xfwm4 -p /general/theme 2>/dev/null)"
   echo

@@ -10,6 +10,10 @@ IMG=/usr/share/backgrounds/datherx/datherx-oscuro.png
 [ -f "$IMG" ] || echo "aviso: falta $IMG"
 
 # 1) Configuración del sistema (la que lee xfconf cuando no hay nada en $HOME).
+#    Ojo: este XML usa "monitor0", que en xfdesktop 4.20 solo sirve como
+#    respaldo. El nombre real del monitor (monitorVirtual-1, monitoreDP-1…)
+#    lo escribe datherx-apariencia al iniciar la sesión; si solo quedara este
+#    archivo, xfdesktop seguiría pintando el fondo azul de Debian.
 DEST=/etc/xdg/xfce4/xfconf/xfce-perchannel-xml
 mkdir -p "$DEST"
 cat > "$DEST/xfce4-desktop.xml" <<'EOF'
@@ -19,6 +23,11 @@ cat > "$DEST/xfce4-desktop.xml" <<'EOF'
   <property name="backdrop" type="empty">
     <property name="screen0" type="empty">
       <property name="monitor0" type="empty">
+        <property name="image-path" type="string" value="/usr/share/backgrounds/datherx/datherx-oscuro.png"/>
+        <property name="last-image" type="string" value="/usr/share/backgrounds/datherx/datherx-oscuro.png"/>
+        <property name="last-single-image" type="string" value="/usr/share/backgrounds/datherx/datherx-oscuro.png"/>
+        <property name="image-show" type="bool" value="true"/>
+        <property name="image-style" type="int" value="5"/>
         <property name="workspace0" type="empty">
           <property name="last-image" type="string" value="/usr/share/backgrounds/datherx/datherx-oscuro.png"/>
           <property name="image-style" type="int" value="5"/>

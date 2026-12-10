@@ -67,17 +67,21 @@ lanzar_pkexec() {
     calamares
 }
 
-if lanzar_sudo; then
+lanzar_sudo
+estado=$?
+if [ "$estado" -eq 0 ]; then
   echo "Calamares terminó correctamente."
   exit 0
 fi
 
-echo "sudo -n falló con estado $?"
-if lanzar_pkexec; then
+echo "sudo -n falló con estado $estado"
+lanzar_pkexec
+estado=$?
+if [ "$estado" -eq 0 ]; then
   echo "Calamares terminó correctamente (pkexec)."
   exit 0
 fi
-echo "pkexec falló con estado $?"
+echo "pkexec falló con estado $estado"
 
 echo
 echo "No se pudo iniciar el instalador. Revisa el mensaje de arriba;"

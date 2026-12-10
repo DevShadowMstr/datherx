@@ -1,31 +1,52 @@
 #!/bin/sh
-# DatherX OS — aplica el fondo de marca a todos los monitores.
-# El nombre del monitor en XFCE no es fijo (monitoreDP-1, monitorLVDS-1...),
-# así que se enumeran las propiedades reales en vez de suponer "monitor0".
+# DatherX OS — aplica el fondo de marca a los monitores reales.
+#
+# xfdesktop 4.20 (XFCE 4.20) guarda el fondo por NOMBRE REAL del monitor
+# (monitorVirtual-1, monitoreDP-1, monitorHDMI-1…) y no por "monitor0".
+# Con el XML viejo, el sistema solo tenía claves de "monitor0": xfdesktop no
+# las leía y seguía pintando el fondo azul de Debian. Aquí se pregunta a
+# xrandr qué monitores existen y se escribe la configuración en cada uno.
 set -u
 
 IMG=/usr/share/backgrounds/datherx/datherx-oscuro.png
 [ -f "$IMG" ] || exit 0
 
-# Fallback por si xfdesktop no crea las propiedades de monitor reales.
-xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image --create -t string -s "$IMG" 2>/dev/null || true
-xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/image-style --create -t int -s 5 2>/dev/null || true
+aplica() {
+  base=$1
+  ok=0
+  for k in image-path last-image last-single-image; do
+    xfconf-query -c xfce4-desktop -p "$base/$k" --create -t string -s "$IMG" \
+      >/dev/null 2>&1 && ok=1
+  done
+  xfconf-query -c xfce4-desktop -p "$base/image-show" -s true >/dev/null 2>&1 || true
+  xfconf-query -c xfce4-desktop -p "$base/image-style" --create -t int -s 5 \
+    >/dev/null 2>&1 || true
+  xfconf-query -c xfce4-desktop -p "$base/workspace0/last-image" \
+    --create -t string -s "$IMG" >/dev/null 2>&1 || true
+  xfconf-query -c xfce4-desktop -p "$base/workspace0/image-style" \
+    --create -t int -s 5 >/dev/null 2>&1 || true
+  return $ok
+}
+
+# Se espera un poco a que xfdesktop cree el canal y xrandr reporte los monitores.
+sleep 1
 
 aplicado=0
 i=0
-while [ "$i" -lt 60 ]; do
-  monitores=$(xfconf-query -c xfce4-desktop -l 2>/dev/null \
-    | sed -n 's|^/backdrop/screen\([0-9][0-9]*\)/monitor\([^/][^/]*\)/workspace.*|\1:\2|p' \
-    | sort -u)
+while [ "$i" -lt 40 ]; do
+  # 1) Monitores reales según xrandr (el nombre que usa xfdesktop).
+  for mon in $(xrandr --listmonitors 2>/dev/null \
+      | sed -n 's/^ *[0-9][0-9]*: *+\{0,1\}\([^ ]*\) .*/\1/p'); do
+    [ -n "$mon" ] || continue
+    aplica "/backdrop/screen0/monitor$mon" && aplicado=$((aplicado + 1))
+  done
 
-  for m in $monitores; do
-    s=${m%%:*}
-    mon=${m#*:}
-    base="/backdrop/screen$s/monitor$mon/workspace0"
-    if xfconf-query -c xfce4-desktop -p "$base/last-image" --create -t string -s "$IMG" 2>/dev/null \
-       && xfconf-query -c xfce4-desktop -p "$base/image-style" --create -t int -s 5 2>/dev/null; then
-      aplicado=$((aplicado + 1))
-    fi
+  # 2) Nombres que ya existan en xfconf (por si xrandr no está disponible).
+  for mon in $(xfconf-query -c xfce4-desktop -l 2>/dev/null \
+      | sed -n 's|^/backdrop/screen[0-9][0-9]*/monitor\([^/]*\)/.*|\1|p' \
+      | sort -u); do
+    [ -n "$mon" ] || continue
+    aplica "/backdrop/screen0/monitor$mon" && aplicado=$((aplicado + 1))
   done
 
   [ "$aplicado" -gt 0 ] && break
@@ -33,15 +54,13 @@ while [ "$i" -lt 60 ]; do
   sleep 0.5
 done
 
-# Último recurso: si xfdesktop aún no publicó monitores, se deja el clásico.
+# Último recurso: el nombre genérico que trae el XML de /etc/xdg.
 if [ "$aplicado" -eq 0 ]; then
-  xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image \
-    --create -t string -s "$IMG" 2>/dev/null || true
+  aplica /backdrop/screen0/monitor0
 fi
 
-# xfdesktop puede haber leído la configuración antes de que existieran estas
-# propiedades: se le fuerza a repintar el fondo en vez de esperar a que note
-# el cambio por su cuenta (era la causa del fondo azul de Debian).
+# xfdesktop ya puede haber dibujado antes de que existieran las claves: se le
+# pide repintar en vez de esperar a que note el cambio por su cuenta.
 if command -v xfdesktop >/dev/null 2>&1; then
-  xfdesktop --reload 2>/dev/null || true
+  xfdesktop --reload >/dev/null 2>&1 || true
 fi
