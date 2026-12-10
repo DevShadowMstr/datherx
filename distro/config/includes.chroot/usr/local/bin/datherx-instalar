@@ -1,0 +1,86 @@
+#!/bin/sh
+# DatherX OS — lanza el instalador (Calamares) con diagnóstico visible.
+#
+# Antes el lanzador hacía "sudo -E calamares": si sudo rechazaba -E, o si
+# Calamares fallaba al arrancar, la ventana nunca aparecía y no había ni un
+# mensaje. Ahora:
+#   · todo lo que ocurre queda en /tmp/datherx-instalar.log
+#   · no se usa "sudo -E" (sudo puede negarse a conservar el entorno): se
+#     pasan a mano solo las variables que Calamares necesita para dibujar.
+#   · si nada funciona, se abre una terminal mostrando el motivo.
+LOG=/tmp/datherx-instalar.log
+: >"$LOG"
+exec >>"$LOG" 2>&1
+
+echo "== DatherX · instalador · $(date) =="
+echo "usuario: $(id -un)   DISPLAY=${DISPLAY:-<vacío>}"
+
+mostrar_log() {
+  if command -v xfce4-terminal >/dev/null 2>&1; then
+    xfce4-terminal --title="Instalar DatherX OS" \
+      -x sh -c "cat $LOG; echo; echo 'Pulsa Enter para cerrar.'; read -r _" \
+      >/dev/null 2>&1 &
+  fi
+}
+
+if ! command -v calamares >/dev/null 2>&1; then
+  echo "ERROR: calamares no está instalado en esta imagen."
+  mostrar_log
+  exit 1
+fi
+
+# live-build deja un /etc/fstab de relleno que estorba al particionar.
+# Debian hace lo mismo en su propio lanzador.
+if grep -q "UNCONFIGURED FSTAB" /etc/fstab 2>/dev/null; then
+  sudo -n mv -f /etc/fstab /etc/fstab.orig.calamares 2>/dev/null \
+    && echo "fstab de relleno apartado"
+fi
+
+# Calamares corre como root pero dibuja en la pantalla del usuario.
+[ -n "${XAUTHORITY:-}" ] || XAUTHORITY="$HOME/.Xauthority"
+[ -n "${XDG_RUNTIME_DIR:-}" ] || XDG_RUNTIME_DIR="/run/user/$(id -u)"
+export XAUTHORITY XDG_RUNTIME_DIR
+
+# Root necesita permiso para usar el X del usuario (lo mismo que hace Debian).
+command -v xhost >/dev/null 2>&1 && xhost +si:localuser:root >/dev/null 2>&1
+
+lanzar_sudo() {
+  echo "--> intento 1: sudo -n (sin contraseña)"
+  sudo -n env \
+    DISPLAY="${DISPLAY:-:0}" \
+    XAUTHORITY="$XAUTHORITY" \
+    XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
+    HOME=/root \
+    QT_QPA_PLATFORM=xcb \
+    QT_AUTO_SCREEN_SCALE_FACTOR=1 \
+    calamares
+}
+
+lanzar_pkexec() {
+  echo "--> intento 2: pkexec"
+  pkexec env \
+    DISPLAY="${DISPLAY:-:0}" \
+    XAUTHORITY="$XAUTHORITY" \
+    XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
+    QT_QPA_PLATFORM=xcb \
+    QT_AUTO_SCREEN_SCALE_FACTOR=1 \
+    calamares
+}
+
+if lanzar_sudo; then
+  echo "Calamares terminó correctamente."
+  exit 0
+fi
+
+echo "sudo -n falló con estado $?"
+if lanzar_pkexec; then
+  echo "Calamares terminó correctamente (pkexec)."
+  exit 0
+fi
+echo "pkexec falló con estado $?"
+
+echo
+echo "No se pudo iniciar el instalador. Revisa el mensaje de arriba;"
+echo "también quedó guardado en $LOG"
+mostrar_log
+exit 1

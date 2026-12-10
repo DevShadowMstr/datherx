@@ -1,0 +1,54 @@
+#!/bin/sh
+# DatherX OS — reafirma la marca del escritorio DESPUÉS de instalar paquetes.
+# desktop-base (paquete de Debian) deja su propio xfce4-desktop.xml con el
+# fondo azul; si gana ese archivo, la sesión viva arranca con la imagen de
+# Debian en vez del fondo ónix. Este hook se ejecuta al final y vuelve a
+# escribir la configuración de DatherX en /etc/xdg y en /etc/skel.
+set -e
+
+IMG=/usr/share/backgrounds/datherx/datherx-oscuro.png
+[ -f "$IMG" ] || echo "aviso: falta $IMG"
+
+# 1) Configuración del sistema (la que lee xfconf cuando no hay nada en $HOME).
+DEST=/etc/xdg/xfce4/xfconf/xfce-perchannel-xml
+mkdir -p "$DEST"
+cat > "$DEST/xfce4-desktop.xml" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="screen0" type="empty">
+      <property name="monitor0" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/datherx/datherx-oscuro.png"/>
+          <property name="image-style" type="int" value="5"/>
+        </property>
+      </property>
+    </property>
+  </property>
+  <property name="desktop-icons" type="empty">
+    <property name="style" type="int" value="2"/>
+    <property name="file-icons" type="empty">
+      <property name="show-filesystem" type="bool" value="false"/>
+      <property name="show-home" type="bool" value="false"/>
+      <property name="show-removable" type="bool" value="true"/>
+      <property name="show-trash" type="bool" value="true"/>
+    </property>
+  </property>
+</channel>
+EOF
+chmod 644 "$DEST/xfce4-desktop.xml"
+
+# 2) La misma configuración en el esqueleto del usuario nuevo, para que la
+#    sesión viva nazca con el fondo puesto aunque el script de autostart falle.
+SKEL=/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
+mkdir -p "$SKEL"
+cp -f "$DEST/xfce4-desktop.xml" "$SKEL/xfce4-desktop.xml"
+chown -R 1000:1000 /etc/skel 2>/dev/null || true
+
+# 3) Unidades y permisos del lanzador del instalador.
+chmod 0755 /usr/local/bin/datherx-instalar 2>/dev/null || true
+chmod 0755 /usr/local/bin/datherx-diagnostico 2>/dev/null || true
+chmod 0755 "/etc/skel/Escritorio/Instalar DatherX OS.desktop" 2>/dev/null || true
+
+echo "DatherX: marca del escritorio reafirmada"

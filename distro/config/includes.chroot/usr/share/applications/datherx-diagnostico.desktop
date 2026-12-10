@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Diagnóstico de DatherX
+Comment=Muestra por qué algo no funciona (instalador, fondo, sesión)
+Exec=xfce4-terminal --title="Diagnóstico de DatherX" -x /usr/local/bin/datherx-diagnostico
+Icon=utilities-terminal
+Terminal=false
+Categories=System;Utility;
+Keywords=diagnostico;ayuda;soporte;

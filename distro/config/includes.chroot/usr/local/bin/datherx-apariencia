@@ -38,3 +38,10 @@ if [ "$aplicado" -eq 0 ]; then
   xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image \
     --create -t string -s "$IMG" 2>/dev/null || true
 fi
+
+# xfdesktop puede haber leído la configuración antes de que existieran estas
+# propiedades: se le fuerza a repintar el fondo en vez de esperar a que note
+# el cambio por su cuenta (era la causa del fondo azul de Debian).
+if command -v xfdesktop >/dev/null 2>&1; then
+  xfdesktop --reload 2>/dev/null || true
+fi
