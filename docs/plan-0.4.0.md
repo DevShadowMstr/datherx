@@ -37,6 +37,7 @@ Nada de funciones nuevas grandes; lo que ya funciona se queda estable.
 | `usr/local/bin/datherx-bienvenida` y `datherx-acerca` | Ventana de bienvenida (instalar, ayuda, actualizaciones, sitio) y un «Acerca de DatherX» propio. |
 | `usr/share/doc/datherx-os/ayuda.html` | Guía rápida en español dentro del sistema, abierta en el navegador. |
 | `hooks/normal/0990-verifica` (nuevo) | Gate automático: el build falla si falta licencia, tema, iconos, bloqueador, versión o si quedó autologin estático. |
+| `datherx-bloqueo` (corregido) | Deja Ctrl+Alt+L en `commands/custom` al iniciar sesión. Un archivo propio de atajos borraba TODOS los de Xfce. |
 | `datherx-bloquear` (nuevo) | Ctrl+Alt+L: bloquea solo en el sistema instalado; en la viva avisa que está desactivado. |
 | `base.list` + `hooks/normal/0700-bloqueo` | Bloqueador propio: `xfce4-screensaver` en lugar de `light-locker`, con Ctrl+Alt+L y bloqueo por inactividad solo en el sistema instalado. |
 | `hooks/normal/0300-desktop` | El login usa tema, iconos y fondo propios en vez de Adwaita. |

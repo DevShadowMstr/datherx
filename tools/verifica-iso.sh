@@ -48,7 +48,8 @@ mkdir -p "$RAIZ"
 echo
 echo "-- extrayendo del squashfs (solo lo necesario) --"
 unsquashfs -q -d "$RAIZ" "$MNT/live/filesystem.squashfs" \
-  etc/os-release etc/lsb-release etc/issue etc/lightdm \
+  etc/os-release usr/lib/os-release etc/lsb-release etc/datherx-release \
+  etc/issue etc/lightdm \
   etc/xdg/autostart etc/xdg/xfce4/xfconf/xfce-perchannel-xml \
   usr/share/doc/datherx-os usr/share/themes/DatherX usr/share/icons/DatherX \
   usr/share/backgrounds/datherx usr/share/applications usr/share/xsessions \

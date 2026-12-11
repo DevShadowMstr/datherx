@@ -45,6 +45,10 @@ requiere /usr/share/applications/datherx-ayuda.desktop "lanzador de la ayuda"
 contiene /etc/os-release "VERSION_ID=\"$VERSION_ESPERADA\"" "os-release en la versión $VERSION_ESPERADA"
 contiene /etc/os-release "^ID=datherx" "os-release identifica a DatherX"
 contiene /etc/issue "github.io/datherx" "/etc/issue con la URL real"
+# Si alguien vuelve a reemplazar el archivo de atajos de Xfce, se pierden
+# Ctrl+Alt+T, Alt+F2 y todos los demás. Este chequeo lo impide.
+contiene /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml \
+  "TerminalEmulator" "atajos de Xfce intactos"
 
 if command -v zenity >/dev/null 2>&1; then
   echo "  ok    zenity instalado (bienvenida y Acerca de)"

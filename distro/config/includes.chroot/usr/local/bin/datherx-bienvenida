@@ -32,7 +32,7 @@ Gracias por instalar DatherX. Esto es lo que puedes hacer ahora."
   fi
   set -- "$@" "Ayuda de DatherX" "Buscar actualizaciones" "Acerca de DatherX" "Visitar el sitio"
 
-  ELEGIDO=$(zenity --list --title="DatherX OS" --width=480 --height=340 \
+  ELEGIDO=$(zenity --list --title="DatherX OS" --width=500 --height=440 \
                    --column="¿Qué quieres hacer?" --print-column=1 \
                    --ok-label="Abrir" --cancel-label="Cerrar" --text="$TEXTO" \
                    "$@") || exit 0

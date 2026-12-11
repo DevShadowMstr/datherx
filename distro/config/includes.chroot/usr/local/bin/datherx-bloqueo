@@ -1,23 +1,32 @@
 #!/bin/sh
 # DatherX OS — bloqueo de pantalla al iniciar sesión.
-# En la sesión viva NO se activa ningún bloqueo (ni por inactividad ni el
-# manual): el usuario vivo no tiene una contraseña que conozca y se quedaría
-# fuera de su propia sesión. En el sistema instalado se activa el bloqueo por
-# inactividad a los 10 minutos.
+#
+# Hace dos cosas:
+#   1. Deja Ctrl+Alt+L apuntando a /usr/local/bin/datherx-bloquear. Se hace
+#      aquí, al iniciar sesión, y no con un archivo de configuración propio:
+#      el archivo de atajos de Xfce trae TODOS los atajos por defecto
+#      (Ctrl+Alt+T, Alt+F2, Impr Pant…) y reemplazarlo los borraba.
+#   2. En el sistema instalado activa el bloqueo por inactividad a los 10 min.
+#      En la sesión viva no activa nada: el usuario vivo no tiene una
+#      contraseña que conozca y se quedaría fuera de su propia sesión.
 set -e
 
 cambia() {
-  # $1 = propiedad, $2 = tipo, $3 = valor
-  xfconf-query -c xfce4-screensaver -p "$1" -n -t "$2" -s "$3" 2>/dev/null ||
-  xfconf-query -c xfce4-screensaver -p "$1" -t "$2" -s "$3" 2>/dev/null || true
+  # $1 = canal, $2 = propiedad, $3 = tipo, $4 = valor
+  xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4" 2>/dev/null ||
+  xfconf-query -c "$1" -p "$2" -t "$3" -s "$4" 2>/dev/null || true
 }
 
+# Atajo propio (manda sobre el /commands/default/<Primary><Alt>l = xflock4).
+cambia xfce4-keyboard-shortcuts '/commands/custom/<Primary><Alt>l' string \
+  '/usr/local/bin/datherx-bloquear'
+
 if [ -e /run/live ]; then
-  cambia /lock/enabled bool false
-  cambia /saver/idle-activation/enabled bool false
+  cambia xfce4-screensaver /lock/enabled bool false
+  cambia xfce4-screensaver /saver/idle-activation/enabled bool false
   exit 0
 fi
 
-cambia /saver/idle-activation/enabled bool true
-cambia /saver/idle-activation/delay uint 10
-cambia /lock/enabled bool true
+cambia xfce4-screensaver /saver/idle-activation/enabled bool true
+cambia xfce4-screensaver /saver/idle-activation/delay uint 10
+cambia xfce4-screensaver /lock/enabled bool true
