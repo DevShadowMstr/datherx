@@ -2,7 +2,7 @@
 # DatherX OS — identidad del sistema
 set -e
 
-VERSION="0.3.3"
+VERSION="0.3.4"
 CODENAME="Incienso"
 
 # os-release (en esta imagen /etc/os-release es un archivo real de Debian, no
@@ -41,6 +41,16 @@ cat > /etc/datherx-release <<EOF
 DatherX OS $VERSION "$CODENAME"
 Base: Debian 13 (trixie)
 https://datherx.mx
+EOF
+
+# --- Nombre completo del usuario de la sesión viva ---
+# live-config crea el usuario al arrancar y por defecto le pone el GECOS
+# "Debian Live user", que el panel y el menú muestran tal cual. Se cambia por
+# "DatherX" para que no aparezca ninguna referencia a Debian. El archivo se lee
+# antes que la línea de arranque, así que vale también para el modo seguro.
+mkdir -p /etc/live/config.conf.d
+cat > /etc/live/config.conf.d/10-datherx.conf <<'EOF'
+LIVE_USER_FULLNAME="DatherX"
 EOF
 
 cat > /etc/issue <<EOF
