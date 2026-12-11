@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- DatherX OS — bloqueo de pantalla.
-     Por defecto: pantalla de bloqueo activa (manual, con Ctrl+Alt+L o desde
-     el menú), pero SIN activación por inactividad: en la sesión viva el
-     usuario no tiene contraseña y bloquearse solo sería un problema.
-     En el sistema instalado, /usr/local/bin/datherx-bloqueo activa el
-     bloqueo por inactividad a los 10 minutos. -->
+     Por defecto: pantalla de bloqueo activa (Ctrl+Alt+L o desde el menú) y
+     SIN activación por inactividad: en la sesión viva el usuario no tiene
+     contraseña que conozca y bloquearse sería un problema.
+     Al iniciar sesión, /usr/local/bin/datherx-bloqueo desactiva todo el
+     bloqueo si existe /run/live (sesión viva) y, en el sistema instalado,
+     activa el bloqueo por inactividad a los 10 minutos.
+     El atajo Ctrl+Alt+L llama a /usr/local/bin/datherx-bloquear, que no hace
+     nada en la sesión viva. -->
 <channel name="xfce4-screensaver" version="1.0">
   <property name="lock" type="empty">
     <property name="enabled" type="bool" value="true"/>

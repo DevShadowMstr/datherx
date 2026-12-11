@@ -6,8 +6,10 @@ set -e
 
 [ -r /etc/os-release ] && . /etc/os-release
 VERSION="${VERSION_ID:-0.4.0}"
-NOMBRE="${VERSION##*(}"
-NOMBRE="${NOMBRE%)}"
+# VERSION es "0.4.0 (Obsidiana)": se queda solo lo que va entre paréntesis.
+# (Con ${VAR##*(} dash no recorta nada, por eso se usa sed.)
+NOMBRE=$(printf '%s' "${VERSION:-}" | sed -n 's/.*(\([^)]*\)).*/\1/p')
+[ -n "$NOMBRE" ] || NOMBRE="${VERSION_CODENAME:-}"
 SITIO="${HOME_URL:-https://datherx.github.io/datherx}"
 
 TEXTO="<b>DatherX OS $VERSION «$NOMBRE»</b>

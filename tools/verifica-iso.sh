@@ -1,0 +1,124 @@
+#!/bin/sh
+# DatherX OS — revisión de una ISO publicada, sin instalarla.
+# Uso: verifica-iso.sh /ruta/a/datherx-os-0.4.0-obsidiana-amd64.hybrid.iso
+#
+# Monta la ISO en solo lectura, saca del squashfs solo lo que importa y
+# comprueba marca, licencia, bloqueador, bienvenida y autologin.
+set -u
+
+ISO="${1:-}"
+if [ -z "$ISO" ] || [ ! -f "$ISO" ]; then
+  echo "uso: $0 /ruta/a/la.iso"
+  exit 2
+fi
+
+VERSION_ESPERADA="${VERSION_ESPERADA:-0.4.0}"
+MNT="${MNT:-/tmp/opencode/isomnt-nueva}"
+RAIZ="${RAIZ:-/tmp/opencode/iso-root}"
+fallos=0
+
+limpiar() {
+  umount "$MNT" 2>/dev/null || true
+  rm -rf "$MNT"
+}
+trap limpiar EXIT INT TERM
+
+echo "== DatherX · verificación de ISO =="
+echo "archivo: $ISO"
+echo "bytes:   $(stat -c %s "$ISO")"
+echo "sha256:  $(sha256sum "$ISO" | cut -d' ' -f1)"
+echo
+
+mkdir -p "$MNT"
+if ! mount -o loop,ro "$ISO" "$MNT" 2>/dev/null; then
+  echo "necesito permisos para montar. Reintenta con:"
+  echo "  printf '%s\\n' 'CLAVE' | sudo -S -p '' $0 $ISO"
+  exit 2
+fi
+
+echo "-- contenido de la ISO --"
+for f in live/filesystem.squashfs live/filesystem.packages live/vmlinuz live/initrd.img; do
+  if [ -e "$MNT/$f" ]; then printf '  ok    %s\n' "$f"; else
+    printf '  FALTA %s\n' "$f"; fallos=$((fallos + 1)); fi
+done
+[ -e "$MNT/.disk/info" ] && sed 's/^/  info: /' "$MNT/.disk/info"
+
+rm -rf "$RAIZ"
+mkdir -p "$RAIZ"
+echo
+echo "-- extrayendo del squashfs (solo lo necesario) --"
+unsquashfs -q -d "$RAIZ" "$MNT/live/filesystem.squashfs" \
+  etc/os-release etc/lsb-release etc/issue etc/lightdm \
+  etc/xdg/autostart etc/xdg/xfce4/xfconf/xfce-perchannel-xml \
+  usr/share/doc/datherx-os usr/share/themes/DatherX usr/share/icons/DatherX \
+  usr/share/backgrounds/datherx usr/share/applications usr/share/xsessions \
+  usr/local/bin >/dev/null 2>&1
+
+ok()   { printf '  ok    %s\n' "$1"; }
+mal()  { printf '  FALLA %s\n' "$1"; fallos=$((fallos + 1)); }
+hay()  { [ -e "$RAIZ/$1" ] && ok "$2" || mal "$2 ($1)"; }
+dice() { grep -q -- "$2" "$RAIZ/$1" 2>/dev/null && ok "$3" || mal "$3"; }
+
+echo
+echo "-- sistema --"
+dice etc/os-release "VERSION_ID=\"$VERSION_ESPERADA\"" "os-release en $VERSION_ESPERADA"
+dice etc/os-release "^ID=datherx" "os-release se identifica como datherx"
+dice etc/os-release "obsidiana\|Obsidiana" "nombre clave Obsidiana"
+dice etc/issue "github.io/datherx" "/etc/issue con la URL real"
+grep -q 'datherx\.mx' "$RAIZ/etc/os-release" "$RAIZ/etc/issue" 2>/dev/null \
+  && mal "quedan referencias a datherx.mx" || ok "sin referencias a datherx.mx"
+
+echo
+echo "-- marca --"
+hay usr/share/themes/DatherX/gtk-3.0/gtk.css "tema GTK propio"
+hay usr/share/themes/DatherX/gtk-4.0/gtk.css "tema GTK4 propio"
+hay usr/share/themes/DatherX/xfwm4 "decoración de ventanas"
+hay usr/share/icons/DatherX/index.theme "juego de iconos propio"
+hay usr/share/backgrounds/datherx/datherx-limpio.png "fondo del login"
+hay usr/share/xsessions/datherx.desktop "sesión llamada DatherX"
+hay usr/share/applications/datherx-bienvenida.desktop "lanzador de bienvenida"
+hay usr/share/applications/datherx-acerca.desktop "lanzador de Acerca de"
+hay usr/share/applications/datherx-ayuda.desktop "lanzador de ayuda"
+if [ -f "$RAIZ/usr/share/xsessions/datherx.desktop" ]; then
+  sed 's/^/  sesión: /' "$RAIZ/usr/share/xsessions/datherx.desktop"
+fi
+
+echo
+echo "-- licencia y documentos --"
+hay usr/share/doc/datherx-os/LICENSE "licencia GPL-3 dentro del sistema"
+hay usr/share/doc/datherx-os/copyright "aviso de copyright"
+hay usr/share/doc/datherx-os/ayuda.html "guía rápida en HTML"
+dice usr/share/doc/datherx-os/LICENSE "GNU GENERAL PUBLIC LICENSE" "la licencia es la GPL"
+
+echo
+echo "-- programas propios --"
+for s in datherx-bienvenida datherx-acerca datherx-actualizaciones \
+         datherx-bloqueo datherx-autologin datherx-instalar datherx-diagnostico \
+         datherx-apariencia; do
+  if [ -x "$RAIZ/usr/local/bin/$s" ]; then ok "$s"; else mal "$s"; fi
+done
+
+echo
+echo "-- arranque de sesión --"
+hay etc/xdg/autostart/datherx-bienvenida.desktop "bienvenida automática"
+hay etc/xdg/autostart/datherx-bloqueo.desktop "bloqueo por inactividad"
+hay etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-screensaver.xml "configuración del bloqueador"
+grep -q 'autologin-user=' "$RAIZ"/etc/lightdm/lightdm.conf.d/*.conf 2>/dev/null \
+  && mal "autologin estático (se heredaría al instalar)" \
+  || ok "sin autologin estático"
+
+echo
+echo "-- paquetes --"
+for p in xfce4-screensaver zenity; do
+  grep -qE "^$p[[:space:]]" "$MNT/live/filesystem.packages" 2>/dev/null \
+    && ok "$p instalado" || mal "$p no está en la ISO"
+done
+grep -qE '^light-locker[[:space:]]' "$MNT/live/filesystem.packages" 2>/dev/null \
+  && mal "light-locker sigue instalado" || ok "light-locker retirado"
+
+echo
+if [ "$fallos" -gt 0 ]; then
+  echo "RESULTADO: $fallos problema(s). NO publicar todavía."
+  exit 1
+fi
+echo "RESULTADO: todo conforme."

@@ -13,5 +13,5 @@ rm -f /etc/xdg/autostart/light-locker.desktop
 if ! command -v xfce4-screensaver >/dev/null 2>&1; then
   echo "aviso: xfce4-screensaver no está instalado; revisa base.list.chroot"
 else
-  chmod 0755 /usr/local/bin/datherx-bloqueo
+  chmod 0755 /usr/local/bin/datherx-bloqueo /usr/local/bin/datherx-bloquear
 fi
