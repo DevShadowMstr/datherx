@@ -1,0 +1,60 @@
+# Plan 0.4.0 — primera versión oficial
+
+Fecha: 11-12-2026 · Base: 0.3.4 (commit `7c3d122`) · Responsable: DatherX
+
+## Objetivo
+
+Que la 0.4.0 sea la primera versión que se pueda recomendar sin asteriscos:
+instala, arranca con la identidad correcta y **se actualiza sin reinstalar**.
+Nada de funciones nuevas grandes; lo que ya funciona se queda estable.
+
+## Criterios de aceptación (gate)
+
+1. Instalación desde USB en hardware real: arranca, panel dice «DatherX»,
+   fondo ónix en el monitor real, Calamares completa sin errores.
+2. En el sistema **instalado**: `apt update && apt upgrade` termina sin errores
+   y no rompe la marca (os-release, fondo, menú).
+3. `datherx-actualizaciones` informa el estado real (0 pendientes tras
+   actualizar; aviso cuando haya paquetes).
+4. `/usr/share/doc/datherx-os/copyright` y `/LICENSE` presentes en la ISO.
+5. `/etc/os-release` dice `VERSION_ID="0.4.0"` y el `iso-publisher` apunta a un
+   dominio que sí resuelve.
+6. SHA-256 publicado y coincide con el archivo subido a Archive.org.
+
+## Cambios concretos
+
+| Archivo | Cambio |
+|---|---|
+| `config/includes.chroot/usr/share/doc/datherx-os/copyright` | Nuevo. Aviso de licencia (ya escrito, sin commit). |
+| `auto/config` | `LB_VERSION=0.4.0`; `--iso-publisher` deja `datherx.mx` (no resuelve) y usa `https://datherx.github.io/datherx`. |
+| `hooks/normal/0100-branding` | Versión 0.4.0 y fecha en `/etc/datherx-release`. |
+| `hooks/normal/0500-actualizaciones` (nuevo) | `unattended-upgrades` (2.14 en trixie) solo para `trixie-security`; `datherx-actualizaciones` en `/usr/local/bin`; lanzador «Buscar actualizaciones» en el menú. |
+| `hooks/normal/0960-licencia` (nuevo) o copia en `includes.chroot` | Deja `LICENSE` dentro de la ISO. |
+| `web/index.html` | Versión, SHA, tamaño, bitácora, botón principal e item nuevo de Archive. |
+
+`unattended-upgrades` viene instalado pero **deshabilitado en la ISO**: se
+activa en el sistema instalado, para no gastar RAM ni red durante la sesión
+viva. En `trixie` ya no existe `update-notifier`, por eso el aviso lo hace un
+script propio con `notify-send` y `apt-get -s upgrade`.
+
+## Riesgos y cómo se cubren
+
+- **Aviso molesto o falso**: el script sale en silencio sin red y solo avisa si
+  hay paquetes pendientes; se puede desactivar con una línea en la config.
+- **Actualización que rompe la marca**: la marca vive en `/etc` y `/usr/share`,
+  no en paquetes de Debian; el gate 2 lo comprueba explícitamente.
+- **Dominio**: `datherx.mx` no existe todavía; se cambia el texto a la URL real
+  hasta que se compre el dominio (fase 0.5).
+
+## Fuera de la 0.4.0
+
+- Repo DXB propio y actualizaciones desde servidor de DatherX (0.5).
+- Kernel propio (sigue en pausa hasta que el proyecto facture).
+- Edición KDE: está en `auto/config` pero nunca se probó; se decide si se
+  mantiene como experimental o se retira.
+- Capturas del escritorio en la web: faltan hasta cerrar la identidad visual.
+
+## Esfuerzo estimado
+
+1 build de ISO (~35-50 min), 1 prueba en QEMU, 1 prueba en hardware, 1 subida a
+Archive. Sin gasto: todo corre en GitHub Actions y Archive.org.
