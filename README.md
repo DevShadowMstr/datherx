@@ -95,10 +95,22 @@ Sube el repo a GitHub y el workflow `.github/workflows/build-iso.yml` compila la
 
 ---
 
+## Licencia
+
+El código propio de DatherX (scripts de build, hooks, marca y sitio) está bajo
+**GNU General Public License v3.0 o posterior**. El texto completo está en
+[`LICENSE`](LICENSE).
+
+La ISO incluye software de Debian y de terceros con sus propias licencias; cada
+paquete conserva su `copyright` en `/usr/share/doc/<paquete>/`. DatherX no
+cambia esas licencias ni las sustituye.
+
+---
+
 ## Contacto
 
 ¿Encontraste un fallo o tienes una sugerencia? [Abre un issue en GitHub](https://github.com/datherx/datherx/issues).
 
 ---
 
-© 2026 DatherX · México · DatherX OS 0.3.0 «Incienso»
+© 2026 DatherX · México · DatherX OS 0.3.4 «Incienso»
