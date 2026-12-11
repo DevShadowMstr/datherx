@@ -42,7 +42,7 @@
   "softwareVersion": "0.3.0",
   "downloadUrl": "https://archive.org/download/datherx-os-0.3.0-incenso-amd64.hybrid/datherx-os-0.3.0-incenso-amd64.hybrid.iso",
   "fileSize": "2465449796",
-  "description": "Distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian; mañana, con kernel propio. Descarga estable en Archive.org; 0.3.2 en pruebas de hardware.",
+  "description": "Distro Linux hecha en México, en español de México y sin licencias por equipo. Hoy sobre Debian; mañana, con kernel propio. Descarga estable en Archive.org; 0.3.4 en pruebas de hardware.",
   "url": "https://datherx.github.io/datherx/",
   "image": "https://datherx.github.io/datherx/assets/og.png",
   "inLanguage": "es-MX",
@@ -74,7 +74,7 @@
       "name": "¿Dónde descargo la ISO?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La 0.3.0 «Incienso» está publicada en Archive.org con su SHA-256. La 0.3.2 está en pruebas de hardware y se publicará cuando pase la prueba."
+        "text": "La 0.3.0 «Incienso» está publicada en Archive.org con su SHA-256. La 0.3.4 está en pruebas de hardware y se publicará cuando pase la prueba."
       }
     },
     {
@@ -378,7 +378,7 @@
       <a href="#escuelas">Escuelas</a>
       <a href="#acerca">Sobre nosotros</a>
       <a href="#documentacion">Documentación</a>
-      <a class="etiqueta" href="#descarga">0.3.2 pruebas</a>
+      <a class="etiqueta" href="#descarga">0.3.4 pruebas</a>
     </nav>
   </div>
 </header>
@@ -396,7 +396,7 @@
         </p>
         <div class="acciones">
           <a class="boton" href="#descarga">Descargar ISO 0.3.0</a>
-          <a class="boton secundario" href="#pruebas">0.3.2 · pruebas en hardware</a>
+          <a class="boton secundario" href="#pruebas">0.3.4 · pruebas en hardware</a>
         </div>
         <p class="nota">Sin licencias, sin telemetría, sin letras chiquitas. Instalación en menos de 15 minutos.</p>
       </div>
@@ -449,7 +449,7 @@
         <div class="dato">
           <span class="numero">0.3.0</span>
           <h3>Versión publicada</h3>
-          <p>«Incienso» — en Archive.org; la 0.3.2 en pruebas</p>
+          <p>«Incienso» — en Archive.org; la 0.3.4 en pruebas</p>
         </div>
         <div class="dato">
           <span class="numero">15</span>
@@ -477,8 +477,9 @@
       <p class="parrafo">
         La 0.3.0 «Incienso» es la primera imagen pública con identidad propia:
         tema de ventanas, splash y menú de arranque de DatherX. Está publicada en
-        Archive.org con su suma SHA-256 para verificar la descarga. La 0.3.2 está
-        en pruebas de hardware para corregir fallos encontrados en la sesión viva.
+        Archive.org con su suma SHA-256 para verificar la descarga. La 0.3.4 está
+        en pruebas de hardware: corrige el fondo ónix, el arranque del instalador
+        y el nombre «Debian Live user» que aparecía en el panel.
       </p>
 
       <div class="fichas">
@@ -490,15 +491,15 @@
         </div>
         <div class="ficha">
           <div class="rotulo">Próxima (en pruebas)</div>
-          <strong>0.3.2 «Incienso»</strong>
-          <span class="gris">SHA-256: 8e66aafe…a03e · 2,3 GB</span>
+          <strong>0.3.4 «Incienso»</strong>
+          <span class="gris">SHA-256: edfca48e…b11772 · 2 475 753 472 bytes</span>
           <span class="gris">Aún sin publicar</span>
         </div>
       </div>
 
       <div class="acciones">
         <a class="boton" href="https://archive.org/details/datherx-os-0.3.0-incenso-amd64.hybrid">Descargar ISO 0.3.0</a>
-        <a class="boton secundario" href="#pruebas">0.3.2 · pruebas en hardware</a>
+        <a class="boton secundario" href="#pruebas">0.3.4 · pruebas en hardware</a>
       </div>
 
       <p class="pista">La ISO se publica en Archive.org como un solo archivo (sin partir en trozos). Su suma oficial está en <a class="enlace" href="SHA256SUMS-0.3.0.txt" download>SHA256SUMS-0.3.0.txt</a>:</p>
@@ -506,21 +507,23 @@
       <p class="pista">Ese es el SHA-256 del archivo <code>datherx-os-0.3.0-incenso-amd64.hybrid.iso</code>. Si el tuyo coincide, la descarga llegó completa.</p>
 
       <div id="pruebas" style="margin-top:46px">
-        <h3>Probando la 0.3.2 en tu laptop</h3>
+        <h3>Probando la 0.3.4 en tu laptop</h3>
         <p class="parrafo">
-          La 0.3.2 es la primera tanda de correcciones después de la prueba en
-          equipo real. Busca arreglar el fondo ónix y el arranque de Calamares, y
-          añade un diagnóstico integrado. Si algo falla, el menú incluye
-          «Diagnóstico de DatherX» para ver qué pasó sin adivinar.
+          La 0.3.4 corrige los fallos que aparecieron en la prueba en equipo
+          real: el fondo ónix que no se aplicaba en la sesión viva, el instalador
+          que no abría y el nombre «Debian Live user» que salía en el panel. Si
+          algo falla, el menú incluye «Diagnóstico de DatherX» para ver qué pasó
+          sin adivinar.
         </p>
 
         <div class="dos" style="margin-top:34px">
           <div class="bloque oro">
             <div class="rotulo">Resultado de la prueba en hardware</div>
             <ul>
-              <li><strong>Identidad:</strong> corregida. El sistema ya se reporta como DatherX OS 0.3.2 y no como Debian.</li>
-              <li><strong>Fondo:</strong> sigue apareciendo el azul de Debian al iniciar la sesión viva. En corrección.</li>
-              <li><strong>Instalador:</strong> el lanzador no abre Calamares todavía; ahora deja el motivo en <code>/tmp/datherx-instalar.log</code>. En corrección.</li>
+              <li><strong>Identidad:</strong> corregida. El sistema se reporta como DatherX OS y no como Debian.</li>
+              <li><strong>Fondo:</strong> corregido. Ahora se aplica al monitor real, no a un nombre genérico.</li>
+              <li><strong>Instalador:</strong> corregido. Calamares abre y deja registro en <code>/tmp/datherx-instalar.log</code>.</li>
+              <li><strong>Panel:</strong> corregido. El usuario ya no aparece como «Debian Live user».</li>
             </ul>
           </div>
           <div class="bloque">
@@ -734,7 +737,7 @@
             </div>
             <div class="ficha">
               <div class="rotulo">En pruebas</div>
-              <strong>0.3.2</strong>
+              <strong>0.3.4</strong>
               <span class="gris">hardware real</span>
             </div>
           </div>
@@ -753,13 +756,32 @@
       </p>
       <div class="bitacora-grid">
         <div class="bitacora-card">
+          <h3>0.3.4 · Incienso</h3>
+          <p>Quita el último resto visible de Debian: el nombre del usuario en el panel.</p>
+          <ul style="margin-top:8px;color:var(--gris);font-size:14px;line-height:1.7;padding-left:20px">
+            <li>El panel ya muestra «DatherX» y no «Debian Live user»</li>
+            <li>Se define con live-config, así que vale también en el modo seguro</li>
+            <li>Versión 0.3.4 en /etc/os-release y en la marca</li>
+          </ul>
+        </div>
+        <div class="bitacora-card">
+          <h3>0.3.3 · Incienso</h3>
+          <p>Corrección de los dos fallos de la sesión viva: el fondo y el instalador ya funcionan.</p>
+          <ul style="margin-top:8px;color:var(--gris);font-size:14px;line-height:1.7;padding-left:20px">
+            <li>Fondo ónix aplicado al monitor real (monitorVirtual-1, eDP-1…)</li>
+            <li>Calamares abre: show.qml propio en vez de slideshow «none»</li>
+            <li>Versión 0.3.3 en /etc/os-release y en la marca</li>
+            <li>Diagnóstico con monitores y estado del fondo</li>
+          </ul>
+        </div>
+        <div class="bitacora-card">
           <h3>0.3.2 · Incienso</h3>
           <p>Primer pase de correcciones tras la prueba en hardware. El sistema ya se identifica como DatherX y el instalador deja registro cuando falla.</p>
           <ul style="margin-top:8px;color:var(--gris);font-size:14px;line-height:1.7;padding-left:20px">
             <li>/etc/os-release apunta a DatherX OS 0.3.2 (corregido)</li>
             <li>Lanzador del instalador con log en /tmp/datherx-instalar.log</li>
             <li>Nuevo «Diagnóstico de DatherX» en el menú</li>
-            <li>Fondo ónix y Calamares: siguen en corrección</li>
+            <li>Fondo ónix y Calamares: en corrección (resuelto en 0.3.3)</li>
           </ul>
         </div>
         <div class="bitacora-card">
@@ -795,7 +817,7 @@
         </div>
         <div class="bloque">
           <div class="rotulo">¿Dónde descargo la ISO?</div>
-          <p>La 0.3.0 «Incienso» ya está publicada en <a class="enlace" href="https://archive.org/details/datherx-os-0.3.0-incenso-amd64.hybrid">Archive.org</a> con su SHA-256. La 0.3.2 está en pruebas de hardware y se publicará cuando pase la prueba.</p>
+          <p>La 0.3.0 «Incienso» ya está publicada en <a class="enlace" href="https://archive.org/details/datherx-os-0.3.0-incenso-amd64.hybrid">Archive.org</a> con su SHA-256. La 0.3.4 está en pruebas de hardware y se publicará cuando pase la prueba.</p>
         </div>
       </div>
       <div class="rejilla" style="margin-top:26px">
@@ -822,20 +844,20 @@
   <section id="estado" class="cierre">
     <div class="env">
       <p class="titulo" style="text-align:center">Estado</p>
-      <h2>0.3.0 publicada · 0.3.2 en pruebas de hardware.</h2>
+      <h2>0.3.0 publicada · 0.3.4 en pruebas de hardware.</h2>
       <p class="parrafo">
-        La 0.3.0 «Incienso» ya se puede descargar desde Archive.org. La 0.3.2 ya
-        se probó en equipo real: la identidad quedó bien, pero el fondo ónix y el
-        arranque de Calamares siguen fallando en la sesión viva. Eso se corrige en
-        la 0.3.3 antes de publicar. El avance diario está en el repositorio.
+        La 0.3.0 «Incienso» ya se puede descargar desde Archive.org. La 0.3.4
+        corrige el fondo ónix, el arranque de Calamares y el nombre del usuario en
+        el panel, que fallaban en la sesión viva de la 0.3.2. Se publica cuando
+        pase la prueba en equipo real. El avance diario está en el repositorio.
       </p>
       <div class="acciones" style="justify-content:center;margin-top:24px">
         <a class="boton" href="https://archive.org/details/datherx-os-0.3.0-incenso-amd64.hybrid">Descargar 0.3.0</a>
         <a class="boton secundario" href="https://github.com/datherx/datherx">Ver el código</a>
       </div>
       <p class="pista" style="text-align:center;margin-top:26px">
-        Última compilación de la ISO: correcta · 9 dic 2026 ·
-        <a class="enlace" href="https://github.com/datherx/datherx/actions/runs/48445904372">ver el registro</a>
+        Última compilación de la ISO: correcta · 10 dic 2026 ·
+        <a class="enlace" href="https://github.com/datherx/datherx/actions/runs/48686732303">ver el registro</a>
       </p>
     </div>
   </section>
