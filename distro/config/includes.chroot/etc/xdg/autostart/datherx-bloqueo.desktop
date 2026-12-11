@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=DatherX · bloqueo
+Comment=Activa el bloqueo de pantalla por inactividad en el sistema instalado
+Exec=datherx-bloqueo
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-XFCE-Autostart-Phase=Application

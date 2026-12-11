@@ -1,0 +1,18 @@
+#!/bin/sh
+# DatherX OS — bloqueo por inactividad.
+# Se ejecuta al iniciar sesión. En la sesión viva no hace nada: el usuario
+# live no tiene contraseña, así que bloquearse solo dejaría la pantalla
+# atorada. En el sistema instalado activa el bloqueo a los 10 minutos.
+set -e
+
+[ -e /run/live ] && exit 0
+
+cambia() {
+  # $1 = propiedad, $2 = tipo, $3 = valor
+  xfconf-query -c xfce4-screensaver -p "$1" -n -t "$2" -s "$3" 2>/dev/null ||
+  xfconf-query -c xfce4-screensaver -p "$1" -t "$2" -s "$3" 2>/dev/null || true
+}
+
+cambia /saver/idle-activation/enabled bool true
+cambia /saver/idle-activation/delay uint 10
+cambia /lock/enabled bool true

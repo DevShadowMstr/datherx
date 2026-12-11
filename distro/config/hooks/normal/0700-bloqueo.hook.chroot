@@ -1,0 +1,17 @@
+#!/bin/sh
+# DatherX OS — cambio de bloqueador de pantalla.
+# light-locker y xfce4-screensaver pelean por el mismo bus (ScreenSaver) y
+# light-locker no permite marca propia. Se queda el de Xfce: usa el tema,
+# los acentos y el fondo de DatherX, y muestra el mensaje de sesión.
+set -e
+
+if dpkg -s light-locker >/dev/null 2>&1; then
+  apt-get purge -y light-locker || true
+fi
+rm -f /etc/xdg/autostart/light-locker.desktop
+
+if ! command -v xfce4-screensaver >/dev/null 2>&1; then
+  echo "aviso: xfce4-screensaver no está instalado; revisa base.list.chroot"
+else
+  chmod 0755 /usr/local/bin/datherx-bloqueo
+fi

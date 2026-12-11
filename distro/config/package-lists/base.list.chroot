@@ -65,6 +65,11 @@ system-config-printer
 sane-utils
 simple-scan
 
+# --- bloqueo de pantalla ---
+# Bloqueador propio de Xfce (light-locker se retira en 0700-bloqueo: pelea
+# por el mismo bus y no se puede marcar).
+xfce4-screensaver
+
 # --- actualizaciones ---
 # Solo parches de seguridad; ver hooks/normal/0500-actualizaciones.
 unattended-upgrades

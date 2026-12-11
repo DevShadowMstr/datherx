@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DatherX OS — atajos propios (se suman a los de Xfce). -->
+<channel name="xfce4-keyboard-shortcuts" version="1.0">
+  <property name="custom" type="empty">
+    <property name="&lt;Primary&gt;&lt;Alt&gt;l" type="string" value="xfce4-screensaver-command -l"/>
+  </property>
+</channel>
