@@ -1,0 +1,72 @@
+#!/bin/sh
+# DatherX OS — quita el nombre del escritorio de los lugares visibles.
+# Xfce sigue ahí (es el escritorio real) y sigue disponible con `xfce4-about`,
+# pero el usuario no lo ve en el menú ni en el selector de sesión.
+set -e
+
+APPS=/usr/share/applications
+
+# --- 1) Sesión: el selector de LightDM decía "Sesión de Xfce" ---
+if [ -f /usr/share/xsessions/xfce.desktop ]; then
+  cat > /usr/share/xsessions/datherx.desktop <<'EOF'
+[Desktop Entry]
+Encoding=UTF-8
+Name=DatherX
+Name[es]=DatherX
+Comment=DatherX OS
+Comment[es]=DatherX OS
+Exec=startxfce4
+Type=Application
+EOF
+  rm -f /usr/share/xsessions/xfce.desktop
+fi
+
+# LightDM apunta a la sesión por nombre.
+for conf in /etc/lightdm/lightdm.conf.d/*.conf /etc/lightdm/lightdm.conf; do
+  [ -f "$conf" ] || continue
+  sed -i 's/^user-session=xfce$/user-session=datherx/' "$conf"
+done
+
+# --- 2) Menú: "Terminal de Xfce" ---
+if [ -f "$APPS/xfce4-terminal.desktop" ]; then
+  sed -i \
+    -e 's/^Name=Xfce Terminal$/Name=Terminal/' \
+    -e 's/^Name\[es\]=Terminal de Xfce$/Name[es]=Terminal/' \
+    "$APPS/xfce4-terminal.desktop"
+fi
+
+if [ -f "$APPS/xfce4-terminal-settings.desktop" ]; then
+  sed -i \
+    -e 's/^Name=Xfce Terminal Settings$/Name=Terminal Preferences/' \
+    -e 's/^Name\[es\]=Configuración del terminal de Xfce$/Name[es]=Preferencias del terminal/' \
+    -e 's/^Comment=Configure Xfce Terminal$/Comment=Configure the terminal emulator/' \
+    -e 's/^Comment\[es\]=Configure el terminal de Xfce$/Comment[es]=Ajustes del emulador de terminal/' \
+    "$APPS/xfce4-terminal-settings.desktop"
+fi
+
+# --- 3) Descripciones que mencionan Xfce al pasar el ratón ---
+if [ -f "$APPS/xfce-settings-manager.desktop" ]; then
+  sed -i \
+    -e 's/^Comment=Graphical Settings Manager for Xfce$/Comment=System settings/' \
+    -e 's/^Comment\[es\]=Gestor de configuración para Xfce$/Comment[es]=Ajustes del sistema/' \
+    "$APPS/xfce-settings-manager.desktop"
+fi
+
+if [ -f "$APPS/xfce4-session-logout.desktop" ]; then
+  sed -i \
+    -e 's/^Comment=Log out of the Xfce Desktop$/Comment=Log out of DatherX/' \
+    -e 's/^Comment\[es\]=Salir del escritorio Xfce$/Comment[es]=Cerrar la sesión de DatherX/' \
+    "$APPS/xfce4-session-logout.desktop"
+fi
+
+if [ -f "$APPS/xfce4-power-manager-settings.desktop" ]; then
+  sed -i \
+    -e 's/^Comment=Settings for the Xfce Power Manager$/Comment=Power settings/' \
+    -e 's/^Comment\[es\]=Configuración del gestor de energía de Xfce$/Comment[es]=Ajustes de energía/' \
+    "$APPS/xfce4-power-manager-settings.desktop"
+fi
+
+# --- 4) "Acerca de Xfce" fuera del menú. Sigue disponible: xfce4-about ---
+if [ -f "$APPS/xfce4-about.desktop" ] && ! grep -q '^NoDisplay=true' "$APPS/xfce4-about.desktop"; then
+  printf 'NoDisplay=true\n' >> "$APPS/xfce4-about.desktop"
+fi

@@ -30,6 +30,7 @@ Nada de funciones nuevas grandes; lo que ya funciona se queda estable.
 | `hooks/normal/0100-branding` | Versión 0.4.0 y fecha en `/etc/datherx-release`. |
 | `hooks/normal/0500-actualizaciones` (nuevo) | `unattended-upgrades` (2.14 en trixie) solo para `trixie-security`; `datherx-actualizaciones` en `/usr/local/bin`; lanzador «Buscar actualizaciones» en el menú. |
 | `hooks/normal/0960-licencia` (nuevo) o copia en `includes.chroot` | Deja `LICENSE` dentro de la ISO. |
+| `hooks/normal/0600-marca-menus` (nuevo) | Quita «Xfce» del menú y del selector de sesión: terminal, preferencias, descripciones, «Acerca de Xfce» oculto y sesión `datherx`. |
 | `web/index.html` | Versión, SHA, tamaño, bitácora, botón principal e item nuevo de Archive. |
 
 `unattended-upgrades` viene instalado pero **deshabilitado en la ISO**: se
