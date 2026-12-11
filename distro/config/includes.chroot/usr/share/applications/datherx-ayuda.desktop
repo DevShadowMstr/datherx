@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Ayuda de DatherX
+Comment=Guía rápida del sistema
+Exec=xdg-open /usr/share/doc/datherx-os/ayuda.html
+Icon=help-browser
+Terminal=false
+Categories=System;Documentation;

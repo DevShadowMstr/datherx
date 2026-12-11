@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda de DatherX OS</title>
+<style>
+  :root { --onix:#0B0B0C; --oro:#C9A227; --hueso:#F2F0EB; --gris:#6B6B70; }
+  body { margin:0; background:var(--onix); color:var(--hueso);
+         font:16px/1.65 "Inter",system-ui,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 24px 64px; }
+  h1 { font-size:30px; margin:0 0 4px; letter-spacing:-.5px; }
+  h1 span { color:var(--oro); }
+  .sub { color:var(--gris); margin:0 0 32px; }
+  h2 { font-size:15px; letter-spacing:1.4px; text-transform:uppercase;
+       color:var(--oro); margin:36px 0 10px; font-weight:600; }
+  p, li { color:#D6D3CB; }
+  ul { padding-left:20px; }
+  code, kbd { font-family:"DejaVu Sans Mono",monospace; font-size:13.5px;
+              background:#17171B; border:1px solid #26262C; border-radius:5px;
+              padding:1px 6px; }
+  .caja { background:#121215; border:1px solid #232329; border-radius:10px;
+          padding:14px 18px; margin:14px 0; }
+  a { color:var(--oro); }
+  table { border-collapse:collapse; width:100%; margin:10px 0; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #232329; }
+  th { color:var(--gris); font-weight:600; font-size:13px; }
+  footer { margin-top:48px; color:var(--gris); font-size:13px;
+           border-top:1px solid #232329; padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Ayuda de <span>DatherX OS</span></h1>
+<p class="sub">Guía rápida · versión 0.4.0 «Obsidiana»</p>
+
+<h2>Qué es DatherX</h2>
+<p>Un sistema operativo mexicano, en español y sin licencias por equipo.
+Está construido sobre Debian 13 (<em>trixie</em>) con escritorio Xfce, pero
+con la identidad, los iconos y los programas de DatherX encima.</p>
+
+<h2>Probar e instalar</h2>
+<p>La sesión viva corre desde la memoria: nada de lo que hagas se guarda al
+apagar. Para quedarte con el sistema:</p>
+<div class="caja">
+  <p><strong>1.</strong> Abre <em>Instalar DatherX OS</em> en el menú.<br>
+     <strong>2.</strong> Elige disco y usuario. El sistema pide contraseña al
+     iniciar (no entra solo).<br>
+     <strong>3.</strong> Al terminar, reinicia sin el USB.</p>
+</div>
+<p>Aviso importante: instalar borra el disco que elijas. Saca tus archivos
+antes.</p>
+
+<h2>Lo primero que conviene revisar</h2>
+<table>
+  <tr><th>Qué</th><th>Dónde</th></tr>
+  <tr><td>Idioma y formato de fecha</td><td>Ajustes → Configuración regional</td></tr>
+  <tr><td>Teclado (viene en latinoamericano)</td><td>Ajustes → Teclado</td></tr>
+  <tr><td>Red Wi-Fi</td><td>Icono de red en el panel</td></tr>
+  <tr><td>Sonido y micrófono</td><td>Ajustes → Sonido</td></tr>
+</table>
+
+<h2>Actualizaciones</h2>
+<p>Los parches de <strong>seguridad</strong> se instalan solos en el sistema
+instalado. Para buscar todo lo demás, abre <em>Buscar actualizaciones</em> en
+el menú: descarga e instala en una terminal, sin reiniciar a tus espaldas.</p>
+
+<h2>Atajos de teclado</h2>
+<table>
+  <tr><th>Atajo</th><th>Qué hace</th></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd></td><td>Bloquear la pantalla</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></td><td>Abrir la terminal</td></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>F2</kbd></td><td>Ejecutar un programa</td></tr>
+  <tr><td><kbd>Impr Pant</kbd></td><td>Captura de pantalla</td></tr>
+</table>
+<p>Los atajos completos están en Ajustes → Teclado → Atajos de aplicación.</p>
+
+<h2>Apariencia</h2>
+<p>El sistema trae tres fondos (oscuro, oro y limpio) en
+<code>/usr/share/backgrounds/datherx/</code>. Se cambian con clic derecho en el
+escritorio → Configuración del escritorio, o desde Ajustes → Apariencia.</p>
+
+<h2>Si algo falla</h2>
+<p>Ejecuta <code>datherx-diagnostico</code> en una terminal o abre
+<em>Diagnóstico de DatherX</em> en el menú: revisa gráficos, red, sonido,
+bloqueador e instalador, y deja el resultado a la vista.</p>
+<div class="caja">
+  <p>El registro del instalador queda en <code>/tmp/datherx-instalar.log</code>.
+  Si Calamares no abre, ese archivo dice por qué.</p>
+</div>
+
+<h2>Licencia y soporte</h2>
+<p>El código propio de DatherX (scripts, marca, web) está bajo
+<strong>GNU GPL v3 o posterior</strong>. Los programas de Debian conservan su
+licencia original. El texto completo está en
+<code>/usr/share/doc/datherx-os/LICENSE</code>.</p>
+<p>Sitio: <a href="https://datherx.github.io/datherx">datherx.github.io/datherx</a><br>
+Dudas y fallos: <a href="https://github.com/datherx/datherx/issues">github.com/datherx/datherx/issues</a></p>
+
+<footer>© 2026 DatherX · México · DatherX OS 0.4.0 «Obsidiana»</footer>
+</main>
+</body>
+</html>

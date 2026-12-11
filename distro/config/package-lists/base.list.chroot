@@ -30,6 +30,7 @@ xz-utils
 file
 lsof
 tree
+zenity
 
 # --- red ---
 network-manager

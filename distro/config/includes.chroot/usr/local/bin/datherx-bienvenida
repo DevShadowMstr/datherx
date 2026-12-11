@@ -1,0 +1,60 @@
+#!/bin/sh
+# DatherX OS — ventana de bienvenida.
+# Sale una vez por usuario (la marca un archivo en ~/.config/datherx) y también
+# se puede abrir del menú con --menu.
+set -e
+
+AYUDA=/usr/share/doc/datherx-os/ayuda.html
+SITIO="https://datherx.github.io/datherx"
+
+command -v zenity >/dev/null 2>&1 || exit 0
+
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/datherx"
+MARCA="$CONF/bienvenida-vista"
+if [ "${1:-}" != "--menu" ] && [ -e "$MARCA" ]; then
+  exit 0
+fi
+mkdir -p "$CONF"
+: >"$MARCA" 2>/dev/null || true
+
+while :; do
+  set --
+  if [ -e /run/live ]; then
+    set -- "$@" "Instalar DatherX OS"
+    TEXTO="<b>Bienvenido a DatherX OS</b>
+
+Estás en la sesión viva: nada se guarda al apagar.
+Puedes probar el sistema o instalarlo en el disco."
+  else
+    TEXTO="<b>Bienvenido a DatherX OS</b>
+
+Gracias por instalar DatherX. Esto es lo que puedes hacer ahora."
+  fi
+  set -- "$@" "Ayuda de DatherX" "Buscar actualizaciones" "Acerca de DatherX" "Visitar el sitio"
+
+  ELEGIDO=$(zenity --list --title="DatherX OS" --width=480 --height=340 \
+                   --column="¿Qué quieres hacer?" --print-column=1 \
+                   --ok-label="Abrir" --cancel-label="Cerrar" --text="$TEXTO" \
+                   "$@") || exit 0
+
+  case "$ELEGIDO" in
+    "Instalar DatherX OS")
+      exec /usr/local/bin/datherx-instalar
+      ;;
+    "Ayuda de DatherX")
+      xdg-open "$AYUDA" >/dev/null 2>&1 &
+      ;;
+    "Buscar actualizaciones")
+      /usr/local/bin/datherx-actualizaciones >/dev/null 2>&1 &
+      ;;
+    "Acerca de DatherX")
+      /usr/local/bin/datherx-acerca
+      ;;
+    "Visitar el sitio")
+      xdg-open "$SITIO" >/dev/null 2>&1 &
+      ;;
+    *)
+      exit 0
+      ;;
+  esac
+done

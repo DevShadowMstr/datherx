@@ -36,10 +36,21 @@ requiere /usr/local/bin/datherx-actualizaciones "lanzador de actualizaciones"
 requiere /usr/local/bin/datherx-bloqueo "script de bloqueo"
 requiere /usr/local/bin/datherx-autologin "autologin solo en la sesión viva"
 requiere /usr/share/xsessions/datherx.desktop "sesión llamada DatherX"
+requiere /usr/local/bin/datherx-bienvenida "ventana de bienvenida"
+requiere /usr/local/bin/datherx-acerca "Acerca de DatherX"
+requiere /usr/share/doc/datherx-os/ayuda.html "ayuda en HTML"
+requiere /usr/share/applications/datherx-ayuda.desktop "lanzador de la ayuda"
 
 contiene /etc/os-release "VERSION_ID=\"$VERSION_ESPERADA\"" "os-release en la versión $VERSION_ESPERADA"
 contiene /etc/os-release "^ID=datherx" "os-release identifica a DatherX"
 contiene /etc/issue "github.io/datherx" "/etc/issue con la URL real"
+
+if command -v zenity >/dev/null 2>&1; then
+  echo "  ok    zenity instalado (bienvenida y Acerca de)"
+else
+  echo "  FALLA falta zenity"
+  fallos=$((fallos + 1))
+fi
 
 if command -v xfce4-screensaver >/dev/null 2>&1; then
   echo "  ok    bloqueador xfce4-screensaver"

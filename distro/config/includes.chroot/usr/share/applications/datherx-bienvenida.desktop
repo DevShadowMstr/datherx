@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Bienvenida a DatherX
+Comment=Guía rápida, actualizaciones y enlaces del sistema
+Exec=/usr/local/bin/datherx-bienvenida --menu
+Icon=datherx
+Terminal=false
+Categories=System;
+Keywords=bienvenida;ayuda;inicio;

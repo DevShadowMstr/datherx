@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Acerca de DatherX
+Comment=Versión, base y licencia del sistema
+Exec=/usr/local/bin/datherx-acerca
+Icon=datherx
+Terminal=false
+Categories=System;Settings;

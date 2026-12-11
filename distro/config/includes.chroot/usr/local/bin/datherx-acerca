@@ -1,0 +1,30 @@
+#!/bin/sh
+# DatherX OS — "Acerca de DatherX".
+# Xfce trae su propio "Acerca de", que se ocultó del menú por marca; este es
+# el nuestro: versión, base, licencia y enlaces reales.
+set -e
+
+[ -r /etc/os-release ] && . /etc/os-release
+VERSION="${VERSION_ID:-0.4.0}"
+NOMBRE="${VERSION##*(}"
+NOMBRE="${NOMBRE%)}"
+SITIO="${HOME_URL:-https://datherx.github.io/datherx}"
+
+TEXTO="<b>DatherX OS $VERSION «$NOMBRE»</b>
+
+Sistema operativo mexicano, en español de México.
+Base: Debian 13 (trixie) · Escritorio: Xfce
+Licencia: GNU GPL v3 o posterior
+
+Hecho en México.
+$SITIO"
+
+if command -v zenity >/dev/null 2>&1; then
+  if zenity --question --title="Acerca de DatherX OS" --icon-name=datherx \
+            --width=420 --ok-label="Abrir el sitio" --cancel-label="Cerrar" \
+            --text="$TEXTO"; then
+    xdg-open "$SITIO" >/dev/null 2>&1 &
+  fi
+else
+  printf '%s\n' "$TEXTO" | sed 's/<[^>]*>//g'
+fi
