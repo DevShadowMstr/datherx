@@ -42,6 +42,7 @@ Nada de funciones nuevas grandes; lo que ya funciona se queda estable.
 | `base.list` + `hooks/normal/0700-bloqueo` | Bloqueador propio: `xfce4-screensaver` en lugar de `light-locker`, con Ctrl+Alt+L y bloqueo por inactividad solo en el sistema instalado. |
 | `hooks/normal/0300-desktop` | El login usa tema, iconos y fondo propios en vez de Adwaita. |
 | `hooks/normal/0600-marca-menus` (nuevo) | Quita «Xfce» del menú y del selector de sesión: terminal, preferencias, descripciones, «Acerca de Xfce» oculto y sesión `datherx`. |
+| `datherx-instalar` (corregido el 11-12) | Pasa `LANG`/`LANGUAGE` explícitos a Calamares: sin ellos el instalador salía en catalán, finés o alemán (Qt elegía una traducción al azar). El gate exige ese `LANG`. |
 | `web/index.html` | Versión, SHA, tamaño, bitácora, botón principal e item nuevo de Archive. |
 
 `unattended-upgrades` viene instalado pero **deshabilitado en la ISO**: se
@@ -70,3 +71,13 @@ script propio con `notify-send` y `apt-get -s upgrade`.
 
 1 build de ISO (~35-50 min), 1 prueba en QEMU, 1 prueba en hardware, 1 subida a
 Archive. Sin gasto: todo corre en GitHub Actions y Archive.org.
+
+## Ajustes del 11-12 (después del primer build)
+
+- **Idioma del instalador**: `datherx-instalar` pasa `LANG`/`LANGUAGE` a
+  Calamares. Sin eso Qt elegía una traducción al azar (catalán, finés,
+  alemán). Probado en la viva: con `LANG=es_MX.UTF-8` la primera pantalla
+  dice «Bienvenido». El gate exige ese `LANG`.
+- **Menú sin «Xfce»**: faltaba `xfce4-screensaver-preferences.desktop`
+  («Salvapantallas de Xfce»). Ahora se llama «Salvapantallas» y el gate
+  falla si cualquier programa visible del menú vuelve a mostrar «Xfce».

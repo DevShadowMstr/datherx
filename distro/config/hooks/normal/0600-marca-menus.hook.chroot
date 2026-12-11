@@ -66,6 +66,15 @@ if [ -f "$APPS/xfce4-power-manager-settings.desktop" ]; then
     "$APPS/xfce4-power-manager-settings.desktop"
 fi
 
+if [ -f "$APPS/xfce4-screensaver-preferences.desktop" ]; then
+  sed -i \
+    -e 's/^Name=Xfce Screensaver$/Name=Screensaver/' \
+    -e 's/^Name\[es\]=Salvapantallas de Xfce$/Name[es]=Salvapantallas/' \
+    -e 's/^Comment=Set your screensaver preferences$/Comment=Screensaver settings/' \
+    -e 's/^Comment\[es\]=Establezca las preferencias del salvapantallas$/Comment[es]=Ajustes del salvapantallas/' \
+    "$APPS/xfce4-screensaver-preferences.desktop"
+fi
+
 # --- 4) "Acerca de Xfce" fuera del menú. Sigue disponible: xfce4-about ---
 if [ -f "$APPS/xfce4-about.desktop" ] && ! grep -q '^NoDisplay=true' "$APPS/xfce4-about.desktop"; then
   printf 'NoDisplay=true\n' >> "$APPS/xfce4-about.desktop"

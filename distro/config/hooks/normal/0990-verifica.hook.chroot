@@ -89,6 +89,21 @@ else
   echo "  ok    sin referencias a datherx.mx"
 fi
 
+# Ningún programa visible del menú debe llamarse "…Xfce". (El escritorio es
+# Xfce, pero el usuario no tiene por qué verlo.) Los ocultos con
+# NoDisplay=true no cuentan, como xfce4-about.
+fugas=$(cd /usr/share/applications 2>/dev/null && for f in *.desktop; do
+  [ -e "$f" ] || continue
+  grep -q '^NoDisplay=true' "$f" && continue
+  grep -qE '^Name(\[es\])?=.*Xfce' "$f" && echo "$f"
+done)
+if [ -n "$fugas" ]; then
+  echo "  FALLA el menú muestra «Xfce» en: $(echo "$fugas" | tr '\n' ' ')"
+  fallos=$((fallos + 1))
+else
+  echo "  ok    el menú no muestra «Xfce»"
+fi
+
 if [ "$fallos" -gt 0 ]; then
   echo "Verificación FALLIDA: $fallos problema(s)."
   exit 1
