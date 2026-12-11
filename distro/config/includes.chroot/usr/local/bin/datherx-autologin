@@ -1,0 +1,15 @@
+#!/bin/sh
+# DatherX OS — autologin SOLO en la sesión viva.
+# lightdm arranca después de este servicio; si existe /run/live (live-boot
+# montó el medio) se escribe la configuración de autologin. En el sistema
+# instalado el script no hace nada y el usuario entra con su contraseña.
+set -e
+
+[ -e /run/live ] || exit 0
+
+mkdir -p /etc/lightdm/lightdm.conf.d
+cat > /etc/lightdm/lightdm.conf.d/60-datherx-vivo.conf <<'EOF'
+[Seat:*]
+autologin-user=datherx
+autologin-user-timeout=0
+EOF

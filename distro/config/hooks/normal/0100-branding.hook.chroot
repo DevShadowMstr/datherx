@@ -55,7 +55,7 @@ EOF
 
 cat > /etc/issue <<EOF
 
-  DatherX OS $VERSION ($CODENAME)  ·  https://datherx.mx
+  DatherX OS $VERSION ($CODENAME)  ·  https://datherx.github.io/datherx
 
 EOF
 

@@ -1,0 +1,13 @@
+[Unit]
+Description=DatherX OS — autologin de la sesión viva
+ConditionPathExists=/run/live
+Before=lightdm.service display-manager.service
+After=live-config.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/datherx-autologin
+
+[Install]
+WantedBy=graphical.target

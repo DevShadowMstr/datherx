@@ -7,10 +7,12 @@ if [ -d /etc/lightdm ]; then
   mkdir -p /etc/lightdm/lightdm.conf.d
   SESSION=xfce
   [ -f /usr/share/xsessions/plasma.desktop ] && SESSION=plasma
+  # Ojo: aquí NO va autologin. Si se escribiera en esta configuración, el
+  # sistema instalado heredaría el autologin del usuario "datherx" (que puede
+  # no existir, o peor: entrar sin contraseña). La sesión viva lo activa con
+  # datherx-autologin.service, que solo corre cuando existe /run/live.
   cat > /etc/lightdm/lightdm.conf.d/50-datherx.conf <<EOF
 [Seat:*]
-autologin-user=datherx
-autologin-user-timeout=0
 greeter-session=lightdm-gtk-greeter
 user-session=$SESSION
 EOF
@@ -38,6 +40,14 @@ Session=plasma
 Current=breeze
 EOF
 fi
+
+# --- Autologin solo en la sesión viva ---
+# El servicio comprueba /run/live antes de escribir la configuración, así el
+# sistema instalado nunca hereda el autologin del usuario live.
+chmod 0755 /usr/local/bin/datherx-autologin
+mkdir -p /etc/systemd/system/graphical.target.wants
+ln -sf /etc/systemd/system/datherx-autologin.service \
+       /etc/systemd/system/graphical.target.wants/datherx-autologin.service
 
 # --- Escritorio XFCE ---
 # El fondo, el panel, el tema y las carpetas en español vienen de

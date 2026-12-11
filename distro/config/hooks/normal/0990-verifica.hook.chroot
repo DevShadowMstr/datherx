@@ -1,0 +1,76 @@
+#!/bin/sh
+# DatherX OS — verificación previa a publicar la ISO.
+# Si falta algo de la marca o de la configuración, el build falla aquí
+# en vez de llegar a la web o a Archive.org.
+set -u
+
+VERSION_ESPERADA="${VERSION_ESPERADA:-0.4.0}"
+fallos=0
+
+requiere() { # $1 = ruta, $2 = qué es
+  if [ -e "$1" ]; then
+    printf '  ok    %s\n' "$2"
+  else
+    printf '  FALTA %s (%s)\n' "$2" "$1"
+    fallos=$((fallos + 1))
+  fi
+}
+
+contiene() { # $1 = archivo, $2 = texto, $3 = qué se comprueba
+  if grep -q -- "$2" "$1" 2>/dev/null; then
+    printf '  ok    %s\n' "$3"
+  else
+    printf '  FALLA %s\n' "$3"
+    fallos=$((fallos + 1))
+  fi
+}
+
+echo "DatherX OS — verificación de la ISO"
+
+requiere /usr/share/doc/datherx-os/LICENSE "licencia GPL-3 dentro del sistema"
+requiere /usr/share/doc/datherx-os/copyright "aviso de copyright"
+requiere /usr/share/themes/DatherX/gtk-3.0/gtk.css "tema GTK propio"
+requiere /usr/share/icons/DatherX/index.theme "juego de iconos propio"
+requiere /usr/share/backgrounds/datherx/datherx-limpio.png "fondo del login"
+requiere /usr/local/bin/datherx-actualizaciones "lanzador de actualizaciones"
+requiere /usr/local/bin/datherx-bloqueo "script de bloqueo"
+requiere /usr/local/bin/datherx-autologin "autologin solo en la sesión viva"
+requiere /usr/share/xsessions/datherx.desktop "sesión llamada DatherX"
+
+contiene /etc/os-release "VERSION_ID=\"$VERSION_ESPERADA\"" "os-release en la versión $VERSION_ESPERADA"
+contiene /etc/os-release "^ID=datherx" "os-release identifica a DatherX"
+contiene /etc/issue "github.io/datherx" "/etc/issue con la URL real"
+
+if command -v xfce4-screensaver >/dev/null 2>&1; then
+  echo "  ok    bloqueador xfce4-screensaver"
+else
+  echo "  FALLA falta el bloqueador xfce4-screensaver"
+  fallos=$((fallos + 1))
+fi
+
+if dpkg -s light-locker >/dev/null 2>&1; then
+  echo "  FALLA light-locker sigue instalado"
+  fallos=$((fallos + 1))
+else
+  echo "  ok    light-locker retirado"
+fi
+
+if grep -q '^autologin-user=' /etc/lightdm/lightdm.conf.d/*.conf 2>/dev/null; then
+  echo "  FALLA autologin estático en la ISO (se heredaría al instalar)"
+  fallos=$((fallos + 1))
+else
+  echo "  ok    sin autologin estático"
+fi
+
+if grep -q 'datherx\.mx' /etc/os-release /etc/issue 2>/dev/null; then
+  echo "  FALLA quedan referencias a datherx.mx"
+  fallos=$((fallos + 1))
+else
+  echo "  ok    sin referencias a datherx.mx"
+fi
+
+if [ "$fallos" -gt 0 ]; then
+  echo "Verificación FALLIDA: $fallos problema(s)."
+  exit 1
+fi
+echo "Verificación OK."

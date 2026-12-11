@@ -33,6 +33,8 @@ Nada de funciones nuevas grandes; lo que ya funciona se queda estable.
 | `includes.chroot/usr/share/themes/DatherX/gtk-3.0` y `gtk-4.0` | Tema GTK propio: base Arc-Dark con acentos oro (lo usan el escritorio, el login y el bloqueo). |
 | `includes.chroot/usr/share/icons/DatherX` | Juego de iconos propio (13 nombres x 9 tamaños): terminal, archivos, navegador, instalar, actualizaciones, buscador y ajustes. |
 | `includes.chroot/usr/share/backgrounds/datherx` | Tres fondos: oscuro, oro y limpio (este último para el login). |
+| `hooks/normal/0300-desktop` + `datherx-autologin.service` | El autologin ya no se hereda al instalar: un servicio lo activa solo cuando existe `/run/live`. |
+| `hooks/normal/0990-verifica` (nuevo) | Gate automático: el build falla si falta licencia, tema, iconos, bloqueador, versión o si quedó autologin estático. |
 | `base.list` + `hooks/normal/0700-bloqueo` | Bloqueador propio: `xfce4-screensaver` en lugar de `light-locker`, con Ctrl+Alt+L y bloqueo por inactividad solo en el sistema instalado. |
 | `hooks/normal/0300-desktop` | El login usa tema, iconos y fondo propios en vez de Adwaita. |
 | `hooks/normal/0600-marca-menus` (nuevo) | Quita «Xfce» del menú y del selector de sesión: terminal, preferencias, descripciones, «Acerca de Xfce» oculto y sesión `datherx`. |
