@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DatherX OS — tema oscuro, iconos Adwaita, tipografía Inter -->
+<!-- DatherX OS — tema e iconos propios, tipografía Inter -->
 <channel name="xsettings" version="1.0">
   <property name="Net" type="empty">
-    <property name="ThemeName" type="string" value="Arc-Dark"/>
-    <property name="IconThemeName" type="string" value="Adwaita"/>
+    <property name="ThemeName" type="string" value="DatherX"/>
+    <property name="IconThemeName" type="string" value="DatherX"/>
     <property name="CursorThemeName" type="string" value="Adwaita"/>
     <property name="CursorThemeSize" type="int" value="24"/>
     <property name="EnableEventSounds" type="bool" value="false"/>

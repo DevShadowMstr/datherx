@@ -1,0 +1,7 @@
+@import url("resource:///org/gnome/arc-theme/gtk-main-dark.css");
+
+/* DatherX OS — acentos propios (GTK4). */
+*:selected,
+*:selected:focus { background-color: #C9A227; color: #0B0B0C; }
+link { color: #C9A227; }
+progressbar > trough > progress { background-color: #C9A227; }
