@@ -4,21 +4,21 @@ Perfil de `live-build` sobre **Debian 13 (trixie)**. No hay código de distro
 propio aquí todavía: lo que hay es la capa de marca, idioma, apariencia y
 selección de software. El sistema base se arma con los repos de Debian.
 
-## Estado (versión 0.3.0 «Incienso»)
+## Estado (versión 0.4.0 «Obsidiana»)
 
 | Pieza | Estado |
 |---|---|
 | Configuración de live-build (`auto/config`) | lista |
 | Lista de paquetes base | lista y compilada |
 | Escritorio XFCE | probado en hardware real |
-| Escritorio KDE | sin probar |
-| Marca (os-release, tema Calamares, fondos) | lista, versión 0.3.0 «Incienso» |
+| Escritorio KDE | experimental, no se publica |
+| Marca (os-release, tema Calamares, fondos) | lista, versión 0.4.0 «Obsidiana» |
 | Idioma `es_MX`, teclado `latam`, TZ `America/Mexico_City` | probado (arranca en español) |
 | Autologin de la sesión viva | probado |
-| Panel, tema oscuro, tipografía y fondo propios | listo para la ISO 0.3.0 |
-| Splash Plymouth con isotipo y menú de arranque propio | listo para la ISO 0.3.0 |
+| Panel, tema oscuro, tipografía y fondo propios | listo desde la 0.2.0 |
+| Splash Plymouth con isotipo y menú de arranque propio | listo desde la 0.2.0 |
 | Instalador Calamares | usa el de Debian, con branding propio |
-| ISO construida | sí: 0.1.0, 0.2.0 y 0.3.0 compiladas en GitHub Actions |
+| ISO construida | sí: 0.1.0 a 0.3.4; 0.3.4 publicada en Archive.org |
 | Repo propio de paquetes / updates | pendiente (fase 2) |
 
 ## Estructura
@@ -107,7 +107,7 @@ de Plymouth y el escritorio sí son los de la distro.
 
 ## Pendientes reales (en orden)
 
-1. **Probar la ISO 0.3.0** en hardware real: fondo, panel, tema, splash.
+1. **Probar la ISO 0.4.0** en hardware real: fondo, panel, tema, splash y actualizaciones.
 2. Sustituir `calamares-settings-debian` por `settings.conf` propio, cuando
    el branding ya esté probado en la ISO.
 3. Publicar la ISO (GitHub Release por partes) con su SHA-256.

@@ -2,8 +2,8 @@
 # DatherX OS — identidad del sistema
 set -e
 
-VERSION="0.3.4"
-CODENAME="Incienso"
+VERSION="0.4.0"
+CODENAME="Obsidiana"
 
 # os-release (en esta imagen /etc/os-release es un archivo real de Debian, no
 # un symlink: si solo se escribe /usr/lib/os-release, los programas siguen
@@ -13,13 +13,13 @@ PRETTY_NAME="DatherX OS $VERSION ($CODENAME)"
 NAME="DatherX OS"
 VERSION_ID="$VERSION"
 VERSION="$VERSION ($CODENAME)"
-VERSION_CODENAME=incienso
+VERSION_CODENAME=obsidiana
 ID=datherx
 ID_LIKE=debian
-HOME_URL="https://datherx.mx"
-SUPPORT_URL="https://datherx.mx/soporte"
-BUG_REPORT_URL="https://github.com/datherx/datherx-os/issues"
-PRIVACY_POLICY_URL="https://datherx.mx/privacidad"
+HOME_URL="https://datherx.github.io/datherx"
+SUPPORT_URL="https://github.com/datherx/datherx/issues"
+BUG_REPORT_URL="https://github.com/datherx/datherx/issues"
+PRIVACY_POLICY_URL="https://datherx.github.io/datherx/#faq"
 EOF
 [ -e /etc/os-release ] || ln -s ../usr/lib/os-release /etc/os-release
 
@@ -33,14 +33,14 @@ fi
 cat > /etc/lsb-release <<EOF
 DISTRIB_ID=DatherX
 DISTRIB_RELEASE=$VERSION
-DISTRIB_CODENAME=incienso
+DISTRIB_CODENAME=obsidiana
 DISTRIB_DESCRIPTION="DatherX OS $VERSION ($CODENAME)"
 EOF
 
 cat > /etc/datherx-release <<EOF
 DatherX OS $VERSION "$CODENAME"
 Base: Debian 13 (trixie)
-https://datherx.mx
+https://datherx.github.io/datherx
 EOF
 
 # --- Nombre completo del usuario de la sesión viva ---

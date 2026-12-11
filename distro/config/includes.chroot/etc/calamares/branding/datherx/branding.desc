@@ -5,15 +5,15 @@ componentName: datherx
 strings:
     productName:         "DatherX OS"
     shortProductName:    "DatherX"
-    version:             "0.3.4"
-    shortVersion:        "0.3.4"
-    versionedName:       "DatherX OS 0.3.4 Incienso"
-    shortVersionedName:  "DatherX 0.3.4"
+    version:             "0.4.0"
+    shortVersion:        "0.4.0"
+    versionedName:       "DatherX OS 0.4.0 Obsidiana"
+    shortVersionedName:  "DatherX 0.4.0"
     bootloaderEntryName: "DatherX OS"
-    productUrl:          "https://datherx.mx"
-    supportUrl:          "https://datherx.mx/soporte"
-    releaseNotesUrl:     "https://datherx.mx/notas"
-    knownIssuesUrl:      "https://github.com/datherx/datherx-os/issues"
+    productUrl:          "https://datherx.github.io/datherx"
+    supportUrl:          "https://github.com/datherx/datherx/issues"
+    releaseNotesUrl:     "https://datherx.github.io/datherx/#bitacora"
+    knownIssuesUrl:      "https://github.com/datherx/datherx/issues"
     donateUrl:           ""
 
 images:

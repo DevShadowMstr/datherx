@@ -1,0 +1,18 @@
+DatherX OS — aviso de licencia
+==============================
+
+DatherX OS es una distribución Linux basada en Debian GNU/Linux 13 (trixie).
+
+1. La capa propia de DatherX (scripts de compilación, hooks de live-build,
+   archivos de marca, configuración del escritorio y el sitio web) está bajo la
+   GNU General Public License, versión 3 o posterior (GPL-3.0-or-later).
+   Texto completo: https://www.gnu.org/licenses/gpl-3.0.html
+
+2. El resto del sistema son paquetes de Debian y de terceros, cada uno con su
+   propia licencia. Esas licencias no se modifican ni se sustituyen. El aviso
+   de cada paquete está en /usr/share/doc/<paquete>/copyright.
+
+3. DatherX OS se distribuye sin garantía, según los términos de la GPL-3.0.
+
+Código fuente: https://github.com/datherx/datherx
+Sitio:        https://datherx.github.io/datherx

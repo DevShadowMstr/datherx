@@ -6,12 +6,12 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 
 ---
 
-## Estado actual: 0.3.0 «Incienso»
+## Estado actual: 0.4.0 «Obsidiana» (en construcción)
 
 | Fase | Qué | Estado |
 |---|---|---|
 | **Empresa y redes** | Marca, paleta, sitio web, X y YouTube | ✅ Cerrado |
-| **Distro Linux** | Debian 13 + perfil `live-build` + marca propia | ✅ ISO 0.3.0 compilada en GitHub Actions |
+| **Distro Linux** | Debian 13 + perfil `live-build` + marca propia | ✅ 0.3.4 publicada en Archive.org · 0.4.0 en construcción |
 | **OS propio (kernel)** | Esqueleto x86_64 para Limine | ⏸️ En pausa |
 
 ---
@@ -30,7 +30,7 @@ Hoy es una distro sobre Debian 13 (trixie) con escritorio XFCE, instalador gráf
 
 ## Probar la ISO
 
-La 0.3.0 «Incienso» ya está compilada en GitHub Actions.
+La 0.3.4 «Incienso» ya está publicada en [Archive.org](https://archive.org/details/datherx-os-0.3.4-incenso-amd64.hybrid). La 0.4.0 «Obsidiana» se está construyendo en GitHub Actions.
 
 1. Ve a **Actions → build-iso** en este repositorio.
 2. Descarga el artefacto `datherx-os-xfce` (contiene la ISO y `SHA256SUMS.txt`).
@@ -113,4 +113,4 @@ cambia esas licencias ni las sustituye.
 
 ---
 
-© 2026 DatherX · México · DatherX OS 0.3.4 «Incienso»
+© 2026 DatherX · México · DatherX OS 0.4.0 «Obsidiana»

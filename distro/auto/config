@@ -4,7 +4,7 @@
 set -eu
 
 LB_EDITION="${LB_EDITION:-xfce}"
-LB_VERSION="${LB_VERSION:-0.3.4}"
+LB_VERSION="${LB_VERSION:-0.4.0}"
 
 case "$LB_EDITION" in
   xfce)
@@ -14,7 +14,8 @@ case "$LB_EDITION" in
       file-roller evince"
     ;;
   kde)
-    # Edición escritorio: más pulida y con mejor HiDPI.
+    # Edición escritorio: EXPERIMENTAL, nunca probada. No se publica ni se
+    # compila por defecto; se conserva el código para retomarla más adelante.
     DESKTOP_PKGS="task-kde-desktop sddm
       dolphin ark okular"
     ;;
@@ -65,7 +66,7 @@ lb config noauto \
   --image-name "datherx-os" \
   --iso-application "DatherX OS" \
   --iso-preparer "DatherX" \
-  --iso-publisher "DatherX · https://datherx.mx" \
+  --iso-publisher "DatherX · https://datherx.github.io/datherx" \
   --iso-volume "DATHERX_OS" \
   --mirror-bootstrap "http://deb.debian.org/debian/" \
   --mirror-chroot "http://deb.debian.org/debian/" \

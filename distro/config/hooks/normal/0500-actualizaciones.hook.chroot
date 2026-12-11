@@ -1,0 +1,80 @@
+#!/bin/sh
+# DatherX OS — actualizaciones: parches de seguridad y lanzador manual
+set -e
+
+# 1) Parches de seguridad automáticos.
+#    Debian ya trae los timers apt-daily / apt-daily-upgrade; aquí solo se
+#    configura qué hacen: listas frescas, sin descargar de más y aplicando
+#    únicamente lo que venga de trixie-security. Nada de reinicios solos.
+if command -v unattended-upgrade >/dev/null 2>&1; then
+  cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOF'
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Download-Upgradeable-Packages "0";
+APT::Periodic::Unattended-Upgrade "1";
+APT::Periodic::AutocleanInterval "7";
+EOF
+
+  mkdir -p /etc/apt/apt.conf.d
+  cat > /etc/apt/apt.conf.d/52datherx-security <<'EOF'
+// DatherX OS: solo parches de seguridad, sin reinicios automáticos.
+Unattended-Upgrade::Origins-Pattern {
+  "origin=Debian,codename=${distro_codename}-security";
+};
+Unattended-Upgrade::Remove-Unused-Dependencies "false";
+Unattended-Upgrade::Automatic-Reboot "false";
+Unattended-Upgrade::Mail "";
+EOF
+else
+  echo "aviso: unattended-upgrades no está instalado; se omite su configuración"
+fi
+
+# 2) En la sesión viva no corren los timers: no tiene sentido descargar a la
+#    RAM ni tocar un sistema que se borra al apagar. Se condicionan a que NO
+#    exista /run/live (live-boot monta ahí el medio).
+for unidad in apt-daily.service apt-daily-upgrade.service unattended-upgrades.service; do
+  mkdir -p "/etc/systemd/system/$unidad.d"
+  cat > "/etc/systemd/system/$unidad.d/50-datherx-live.conf" <<'EOF'
+[Unit]
+ConditionPathExists=!/run/live
+EOF
+done
+
+# 3) Lanzador manual: abre una terminal, actualiza todo y deja leer el
+#    resultado. En la sesión viva sudo no pide contraseña; en el sistema
+#    instalado la pide, como debe ser.
+cat > /usr/local/bin/datherx-actualizaciones <<'EOF'
+#!/bin/sh
+# DatherX OS — buscar e instalar actualizaciones (manual).
+
+if [ "$(id -u)" = "0" ]; then
+  apt-get update && apt-get -y upgrade
+  exit $?
+fi
+
+GUION='sudo apt-get update && sudo apt-get -y upgrade; printf "\nListo. Pulsa Enter para cerrar.\n"; read _'
+
+if command -v xfce4-terminal >/dev/null 2>&1; then
+  exec xfce4-terminal --title="Actualizaciones de DatherX" -x sh -c "$GUION"
+elif command -v x-terminal-emulator >/dev/null 2>&1; then
+  exec x-terminal-emulator -e sh -c "$GUION"
+else
+  notify-send "DatherX" "Abre una terminal y ejecuta: sudo apt update && sudo apt upgrade"
+  exit 1
+fi
+EOF
+chmod 0755 /usr/local/bin/datherx-actualizaciones
+
+mkdir -p /usr/share/applications
+cat > /usr/share/applications/datherx-actualizaciones.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Buscar actualizaciones
+Comment=Busca e instala actualizaciones de seguridad y del sistema
+Exec=datherx-actualizaciones
+Icon=system-software-update
+Terminal=false
+Categories=System;Settings;
+Keywords=update;upgrade;actualizar;
+EOF
+chmod 0644 /usr/share/applications/datherx-actualizaciones.desktop
