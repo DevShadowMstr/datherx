@@ -44,9 +44,21 @@ export XAUTHORITY XDG_RUNTIME_DIR
 # Root necesita permiso para usar el X del usuario (lo mismo que hace Debian).
 command -v xhost >/dev/null 2>&1 && xhost +si:localuser:root >/dev/null 2>&1
 
+# El idioma del instalador.
+# sudo borra el entorno y Calamares, sin LANG, no sabe qué traducción cargar:
+# en las pruebas salió catalán, finés y alemán en arranques distintos. Se pasa
+# explícito, tomando el del sistema cuando es UTF-8 válido.
+case "${LANG:-}" in
+  *UTF-8*|*utf8*|*UTF8*) IDIOMA_LANG="$LANG" ;;
+  *)                     IDIOMA_LANG="es_MX.UTF-8" ;;
+esac
+IDIOMA_LANGUAGE="${LANGUAGE:-es_MX}"
+
 lanzar_sudo() {
   echo "--> intento 1: sudo -n (sin contraseña)"
   sudo -n env \
+    LANG="$IDIOMA_LANG" \
+    LANGUAGE="$IDIOMA_LANGUAGE" \
     DISPLAY="${DISPLAY:-:0}" \
     XAUTHORITY="$XAUTHORITY" \
     XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
@@ -59,6 +71,8 @@ lanzar_sudo() {
 lanzar_pkexec() {
   echo "--> intento 2: pkexec"
   pkexec env \
+    LANG="$IDIOMA_LANG" \
+    LANGUAGE="$IDIOMA_LANGUAGE" \
     DISPLAY="${DISPLAY:-:0}" \
     XAUTHORITY="$XAUTHORITY" \
     XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \

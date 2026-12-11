@@ -49,6 +49,10 @@ contiene /etc/issue "github.io/datherx" "/etc/issue con la URL real"
 # Ctrl+Alt+T, Alt+F2 y todos los demás. Este chequeo lo impide.
 contiene /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml \
   "TerminalEmulator" "atajos de Xfce intactos"
+# Sin LANG, Calamares arranca con una traducción al azar (salió catalán,
+# finés y alemán en pruebas distintas). El lanzador debe pasarlo siempre.
+contiene /usr/local/bin/datherx-instalar 'LANG="$IDIOMA_LANG"' \
+  "el instalador arranca en español"
 
 if command -v zenity >/dev/null 2>&1; then
   echo "  ok    zenity instalado (bienvenida y Acerca de)"
