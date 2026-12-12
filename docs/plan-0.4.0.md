@@ -81,3 +81,6 @@ Archive. Sin gasto: todo corre en GitHub Actions y Archive.org.
 - **Menú sin «Xfce»**: faltaba `xfce4-screensaver-preferences.desktop`
   («Salvapantallas de Xfce»). Ahora se llama «Salvapantallas» y el gate
   falla si cualquier programa visible del menú vuelve a mostrar «Xfce».
+- **«Acerca de» con el nombre clave bien**: leía `VERSION_ID` (sin paréntesis)
+  y caía al codename en minúsculas («obsidiana»). Ahora saca «Obsidiana» de
+  `VERSION` y, si faltara, capitaliza el codename.
