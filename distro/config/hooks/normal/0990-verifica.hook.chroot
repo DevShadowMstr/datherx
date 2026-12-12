@@ -48,6 +48,8 @@ requiere /usr/sbin/grub-install "grub-install (instalador de arranque)"
 requiere /usr/lib/grub/x86_64-efi "GRUB para equipos UEFI"
 requiere /usr/lib/grub/i386-pc "GRUB para equipos BIOS"
 requiere /usr/bin/efibootmgr "efibootmgr (entrada de arranque UEFI)"
+contiene /etc/default/grub 'GRUB_DISABLE_OS_PROBER=false' \
+  "el GRUB instalado incluirá a los otros sistemas (Arch, Windows)"
 
 contiene /etc/os-release "VERSION_ID=\"$VERSION_ESPERADA\"" "os-release en la versión $VERSION_ESPERADA"
 contiene /etc/os-release "^ID=datherx" "os-release identifica a DatherX"

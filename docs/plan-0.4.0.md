@@ -95,3 +95,6 @@ Archive. Sin gasto: todo corre en GitHub Actions y Archive.org.
   arranque). Se añaden los tres a `auto/config`; el gate exige `grub-install`,
   los dos directorios de GRUB y `efibootmgr`, y `tools/verifica-iso.sh` los
   busca en `filesystem.packages`.
+- **Doble arranque visible**: `/etc/default/grub` lleva
+  `GRUB_DISABLE_OS_PROBER=false` (Debian lo apaga desde GRUB 2.06). Al instalar
+  junto a Arch o Windows, el menú del sistema instalado ya los lista.

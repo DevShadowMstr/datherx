@@ -15,6 +15,14 @@ if [ -d "$BRAND" ]; then
   fi
 fi
 
+# Que el GRUB del sistema instalado vea a los otros sistemas (Arch, Windows).
+# Debian desactiva os-prober desde GRUB 2.06; sin esto, al instalar junto a
+# otro sistema el menú no lo muestra.
+if [ -f /etc/default/grub ]; then
+  grep -q '^GRUB_DISABLE_OS_PROBER=' /etc/default/grub \
+    || printf '\n# DatherX: incluir los otros sistemas en el menú de arranque.\nGRUB_DISABLE_OS_PROBER=false\n' >> /etc/default/grub
+fi
+
 # Limpieza para que la ISO no herede un machine-id fijo
 : > /etc/machine-id
 rm -f /var/lib/dbus/machine-id
