@@ -92,7 +92,9 @@ Archive. Sin gasto: todo corre en GitHub Actions y Archive.org.
   partición). Calamares sólo arrastra `grub-common`: faltaban `grub-efi-amd64`,
   `grub-pc` y `efibootmgr`, así que `grub-install` moría con «/usr/lib/grub/
   x86_64-efi/modinfo.sh doesn't exist» al final (el sistema ya copiado, sin
-  arranque). Se añaden los tres a `auto/config`; el gate exige `grub-install`,
+  arranque). Se añaden a `auto/config` como `grub-efi-amd64-bin`, `grub-pc-bin`,
+  `efibootmgr` y `mtools` (los paquetes sin `-bin` se declaran en conflicto
+  entre sí, y el primer intento de build lo demostró); el gate exige `grub-install`,
   los dos directorios de GRUB y `efibootmgr`, y `tools/verifica-iso.sh` los
   busca en `filesystem.packages`.
 - **Doble arranque visible**: `/etc/default/grub` lleva

@@ -25,12 +25,16 @@ case "$LB_EDITION" in
     ;;
 esac
 
+# Ojo: "grub-efi-amd64" y "grub-pc" se declaran en conflicto en Debian y no
+# pueden convivir. Se piden los "-bin", que sólo traen los módulos: son los que
+# necesita grub-install para instalar el arranque en UEFI o en BIOS. Sin ellos
+# el instalador copiaba el sistema y fallaba al final (12-12).
 # Aplicaciones comunes a toda edición.
 APP_PKGS="firefox-esr libreoffice libreoffice-l10n-es libreoffice-gtk3
   vlc poppler-utils fonts-inter fonts-noto-core fonts-noto-color-emoji
   fonts-liberation2 fonts-dejavu-core plymouth plymouth-themes arc-theme
   calamares calamares-settings-debian
-  grub-efi-amd64 grub-pc efibootmgr"
+  grub-efi-amd64-bin grub-pc-bin efibootmgr mtools"
 
 if [ "${LB_EDUCACION:-1}" = "1" ]; then
   APP_PKGS="$APP_PKGS gcompris-qt tuxpaint"

@@ -110,7 +110,7 @@ grep -q 'autologin-user=' "$RAIZ"/etc/lightdm/lightdm.conf.d/*.conf 2>/dev/null 
 
 echo
 echo "-- paquetes --"
-for p in xfce4-screensaver zenity grub-efi-amd64 grub-pc efibootmgr; do
+for p in xfce4-screensaver zenity grub-efi-amd64-bin grub-pc-bin efibootmgr; do
   grep -qE "^$p[[:space:]]" "$MNT/live/filesystem.packages" 2>/dev/null \
     && ok "$p instalado" || mal "$p no está en la ISO"
 done
