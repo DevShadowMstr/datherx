@@ -41,6 +41,7 @@ requiere /usr/local/bin/datherx-bienvenida "ventana de bienvenida"
 requiere /usr/local/bin/datherx-acerca "Acerca de DatherX"
 requiere /usr/share/doc/datherx-os/ayuda.html "ayuda en HTML"
 requiere /usr/share/applications/datherx-ayuda.desktop "lanzador de la ayuda"
+requiere /etc/X11/xorg.conf.d/40-datherx-touchpad.conf "touchpad: tocar = clic"
 
 contiene /etc/os-release "VERSION_ID=\"$VERSION_ESPERADA\"" "os-release en la versión $VERSION_ESPERADA"
 contiene /etc/os-release "^ID=datherx" "os-release identifica a DatherX"
@@ -53,6 +54,8 @@ contiene /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml 
 # finés y alemán en pruebas distintas). El lanzador debe pasarlo siempre.
 contiene /usr/local/bin/datherx-instalar 'LANG="$IDIOMA_LANG"' \
   "el instalador arranca en español"
+contiene /etc/X11/xorg.conf.d/40-datherx-touchpad.conf 'Option "Tapping" "on"' \
+  "el touchpad responde a un toque"
 
 if command -v zenity >/dev/null 2>&1; then
   echo "  ok    zenity instalado (bienvenida y Acerca de)"

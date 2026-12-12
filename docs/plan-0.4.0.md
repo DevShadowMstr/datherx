@@ -85,3 +85,6 @@ Archive. Sin gasto: todo corre en GitHub Actions y Archive.org.
 - **«Acerca de» con el nombre clave bien**: leía `VERSION_ID` (sin paréntesis)
   y caía al codename en minúsculas («obsidiana»). Ahora saca «Obsidiana» de
   `VERSION` y, si faltara, capitaliza el codename.
+- **Touchpad: tocar = clic** (pedido del 12-12). `40-datherx-touchpad.conf`
+  activa `Tapping` y `TappingDrag` de libinput; sin eso hay que presionar el
+  touchpad hasta oír el clic. El gate exige el archivo y la opción.
