@@ -54,7 +54,7 @@ requiere /usr/lib/grub/x86_64-efi "GRUB para equipos UEFI"
 requiere /usr/lib/grub/i386-pc "GRUB para equipos BIOS"
 requiere /usr/bin/efibootmgr "efibootmgr (entrada de arranque UEFI)"
 contiene /etc/default/grub 'GRUB_DISABLE_OS_PROBER=false' \
-  "el GRUB instalado incluirá a los otros sistemas (Arch, Windows)"
+  "el GRUB instalado incluirá a los otros sistemas"
 # Sin /boot/grub, update-grub falla en plena instalación.
 requiere /boot/grub "directorio /boot/grub (update-grub durante la instalación)"
 contiene /etc/timezone 'America/Mexico_City' "zona horaria por defecto: Ciudad de México"
@@ -72,6 +72,13 @@ contiene /usr/local/bin/datherx-instalar 'LANG="$IDIOMA_LANG"' \
   "el instalador arranca en español"
 contiene /etc/X11/xorg.conf.d/40-datherx-touchpad.conf 'Option "Tapping" "on"' \
   "el touchpad responde a un toque"
+
+# Convivencia con otro sistema: carpeta propia en la partición de arranque y
+# sin pisar EFI/BOOT/BOOTX64.EFI, que ya es del otro sistema.
+contiene /etc/calamares/modules/bootloader.conf 'installEFIFallback: false' \
+  "no se toca el arranque de respaldo del otro sistema"
+contiene /etc/calamares/modules/bootloader.conf 'efiBootloaderId: "DatherX_OS"' \
+  "DatherX usa su propia carpeta de arranque"
 
 # Idioma y teclado del sistema instalado: todo en español de México.
 contiene /etc/locale.conf 'LANG=es_MX.UTF-8' "idioma del sistema en español de México"

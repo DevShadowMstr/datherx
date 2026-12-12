@@ -15,7 +15,7 @@ if [ -d "$BRAND" ]; then
   fi
 fi
 
-# Que el GRUB del sistema instalado vea a los otros sistemas (Arch, Windows).
+# Que el GRUB del sistema instalado vea a los otros sistemas.
 # Debian desactiva os-prober desde GRUB 2.06; sin esto, al instalar junto a
 # otro sistema el menú no lo muestra. Los paquetes "-bin" no traen
 # /etc/default/grub, así que se crea cuando falta.
@@ -27,11 +27,30 @@ GRUB_TIMEOUT=5
 GRUB_DISTRIBUTOR="DatherX OS"
 GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
 GRUB_CMDLINE_LINUX=""
-# Incluir los otros sistemas instalados (Arch, Windows) en el menú.
+# Incluir los otros sistemas instalados en el menú.
 GRUB_DISABLE_OS_PROBER=false
 GRUBEOF
 elif ! grep -q '^GRUB_DISABLE_OS_PROBER=' /etc/default/grub; then
   printf '\n# DatherX: incluir los otros sistemas en el menú de arranque.\nGRUB_DISABLE_OS_PROBER=false\n' >> /etc/default/grub
+fi
+
+# No pisar el cargador de respaldo del otro sistema. La partición de arranque
+# es compartida y EFI/BOOT/BOOTX64.EFI ya es de Windows o del otro Linux;
+# Calamares, por omisión, copia ahí el GRUB de DatherX (installEFIFallback).
+# Con esto desactivado, DatherX usa solo su propia carpeta EFI/DatherX_OS y
+# el otro sistema queda como estaba.
+BOOTLOADER=/etc/calamares/modules/bootloader.conf
+if [ -f "$BOOTLOADER" ]; then
+  if grep -q '^installEFIFallback:' "$BOOTLOADER"; then
+    sed -i 's/^installEFIFallback:.*/installEFIFallback: false/' "$BOOTLOADER"
+  else
+    printf '\ninstallEFIFallback: false\n' >> "$BOOTLOADER"
+  fi
+  if grep -q '^#*[[:space:]]*efiBootloaderId:' "$BOOTLOADER"; then
+    sed -i 's/^#*[[:space:]]*efiBootloaderId:.*/efiBootloaderId: "DatherX_OS"/' "$BOOTLOADER"
+  else
+    printf 'efiBootloaderId: "DatherX_OS"\n' >> "$BOOTLOADER"
+  fi
 fi
 
 # /boot/grub TIENE que existir antes de instalar. El ayudante
