@@ -15,7 +15,7 @@ SITIO="${HOME_URL:-https://datherx.github.io/datherx}"
 TEXTO="<b>DatherX OS $VER «$NOMBRE»</b>
 
 Sistema operativo mexicano, en español de México.
-Base: Debian 13 (trixie) · Escritorio: Xfce
+Base: Debian 13 (trixie) · Escritorio propio DatherX
 Licencia: GNU GPL v3 o posterior
 
 Hecho en México.

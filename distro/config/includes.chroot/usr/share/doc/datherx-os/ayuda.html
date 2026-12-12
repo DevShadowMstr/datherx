@@ -37,7 +37,7 @@
 
 <h2>Qué es DatherX</h2>
 <p>Un sistema operativo mexicano, en español y sin licencias por equipo.
-Está construido sobre Debian 13 (<em>trixie</em>) con escritorio Xfce, pero
+Está construido sobre Debian 13 (<em>trixie</em>) con su propio escritorio, pero
 con la identidad, los iconos y los programas de DatherX encima.</p>
 
 <h2>Probar e instalar</h2>
@@ -49,8 +49,21 @@ apagar. Para quedarte con el sistema:</p>
      iniciar (no entra solo).<br>
      <strong>3.</strong> Al terminar, reinicia sin el USB.</p>
 </div>
-<p>Aviso importante: instalar borra el disco que elijas. Saca tus archivos
-antes.</p>
+<p>Aviso importante: la partición que marques como <code>/</code> se borra
+al instalar. Saca tus archivos antes.</p>
+
+<h2>Instalar junto a otro sistema</h2>
+<p>DatherX puede convivir con Arch, Windows u otro sistema ya instalado. En la
+pantalla de particionado elige <em>Particionado manual</em> y:</p>
+<div class="caja">
+  <p><strong>1.</strong> La partición donde vivirá DatherX: punto de montaje
+     <code>/</code>, sistema <em>ext4</em> y contenido <em>Formato</em>.<br>
+     <strong>2.</strong> La partición de arranque que ya usa el otro sistema:
+     punto de montaje <code>/boot/efi</code> y contenido <em>Conservar</em>
+     (no se formatea).<br>
+     <strong>3.</strong> No toques las particiones del otro sistema.</p>
+</div>
+<p>Al terminar, el menú de arranque muestra DatherX y también el otro sistema.</p>
 
 <h2>Lo primero que conviene revisar</h2>
 <table>
@@ -86,7 +99,8 @@ escritorio → Configuración del escritorio, o desde Ajustes → Apariencia.</p
 <em>Diagnóstico de DatherX</em> en el menú: revisa gráficos, red, sonido,
 bloqueador e instalador, y deja el resultado a la vista.</p>
 <div class="caja">
-  <p>El registro del instalador queda en <code>/tmp/datherx-instalar.log</code>.
+  <p>El registro del instalador queda en <code>/tmp/datherx-instalar.log</code>
+y, si la instalación falla, en <code>/tmp/datherx-instalacion.log</code>.
   Si Calamares no abre, ese archivo dice por qué.</p>
 </div>
 
