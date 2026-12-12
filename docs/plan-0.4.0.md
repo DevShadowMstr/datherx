@@ -61,7 +61,8 @@ script propio con `notify-send` y `apt-get -s upgrade`.
 
 ## Fuera de la 0.4.0
 
-- Repo DXB propio y actualizaciones desde servidor de DatherX (0.5).
+- Repo DXB propio y actualizaciones desde servidor de DatherX (0.5 «Ámbar»,
+  nombre acordado el 12-12).
 - Kernel propio (sigue en pausa hasta que el proyecto facture).
 - Edición KDE: está en `auto/config` pero nunca se probó; se decide si se
   mantiene como experimental o se retira.
