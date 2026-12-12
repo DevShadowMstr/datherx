@@ -29,7 +29,8 @@ esac
 APP_PKGS="firefox-esr libreoffice libreoffice-l10n-es libreoffice-gtk3
   vlc poppler-utils fonts-inter fonts-noto-core fonts-noto-color-emoji
   fonts-liberation2 fonts-dejavu-core plymouth plymouth-themes arc-theme
-  calamares calamares-settings-debian"
+  calamares calamares-settings-debian
+  grub-efi-amd64 grub-pc efibootmgr"
 
 if [ "${LB_EDUCACION:-1}" = "1" ]; then
   APP_PKGS="$APP_PKGS gcompris-qt tuxpaint"

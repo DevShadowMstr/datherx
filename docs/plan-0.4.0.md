@@ -88,3 +88,10 @@ Archive. Sin gasto: todo corre en GitHub Actions y Archive.org.
 - **Touchpad: tocar = clic** (pedido del 12-12). `40-datherx-touchpad.conf`
   activa `Tapping` y `TappingDrag` de libinput; sin eso hay que presionar el
   touchpad hasta oír el clic. El gate exige el archivo y la opción.
+- **El instalador no podía instalar el arranque** (fallo real del 12-12 en una
+  partición). Calamares sólo arrastra `grub-common`: faltaban `grub-efi-amd64`,
+  `grub-pc` y `efibootmgr`, así que `grub-install` moría con «/usr/lib/grub/
+  x86_64-efi/modinfo.sh doesn't exist» al final (el sistema ya copiado, sin
+  arranque). Se añaden los tres a `auto/config`; el gate exige `grub-install`,
+  los dos directorios de GRUB y `efibootmgr`, y `tools/verifica-iso.sh` los
+  busca en `filesystem.packages`.

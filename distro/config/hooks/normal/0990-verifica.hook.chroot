@@ -42,6 +42,12 @@ requiere /usr/local/bin/datherx-acerca "Acerca de DatherX"
 requiere /usr/share/doc/datherx-os/ayuda.html "ayuda en HTML"
 requiere /usr/share/applications/datherx-ayuda.desktop "lanzador de la ayuda"
 requiere /etc/X11/xorg.conf.d/40-datherx-touchpad.conf "touchpad: tocar = clic"
+# Sin esto el instalador copia el sistema y falla al final: Calamares sólo
+# arrastra grub-common, no los binarios para instalar el arranque.
+requiere /usr/sbin/grub-install "grub-install (instalador de arranque)"
+requiere /usr/lib/grub/x86_64-efi "GRUB para equipos UEFI"
+requiere /usr/lib/grub/i386-pc "GRUB para equipos BIOS"
+requiere /usr/bin/efibootmgr "efibootmgr (entrada de arranque UEFI)"
 
 contiene /etc/os-release "VERSION_ID=\"$VERSION_ESPERADA\"" "os-release en la versión $VERSION_ESPERADA"
 contiene /etc/os-release "^ID=datherx" "os-release identifica a DatherX"
