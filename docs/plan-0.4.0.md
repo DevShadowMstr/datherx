@@ -100,3 +100,5 @@ Archive. Sin gasto: todo corre en GitHub Actions y Archive.org.
 - **Doble arranque visible**: `/etc/default/grub` lleva
   `GRUB_DISABLE_OS_PROBER=false` (Debian lo apaga desde GRUB 2.06). Al instalar
   junto a Arch o Windows, el menú del sistema instalado ya los lista.
+- `grub-*-bin` no trae `/etc/default/grub`: el hook lo crea si falta (con
+  `GRUB_DISABLE_OS_PROBER=false`), y el gate lo exige.

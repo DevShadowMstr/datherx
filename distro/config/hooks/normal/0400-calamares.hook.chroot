@@ -17,10 +17,21 @@ fi
 
 # Que el GRUB del sistema instalado vea a los otros sistemas (Arch, Windows).
 # Debian desactiva os-prober desde GRUB 2.06; sin esto, al instalar junto a
-# otro sistema el menú no lo muestra.
-if [ -f /etc/default/grub ]; then
-  grep -q '^GRUB_DISABLE_OS_PROBER=' /etc/default/grub \
-    || printf '\n# DatherX: incluir los otros sistemas en el menú de arranque.\nGRUB_DISABLE_OS_PROBER=false\n' >> /etc/default/grub
+# otro sistema el menú no lo muestra. Los paquetes "-bin" no traen
+# /etc/default/grub, así que se crea cuando falta.
+if [ ! -f /etc/default/grub ]; then
+  cat > /etc/default/grub <<'GRUBEOF'
+# DatherX OS — configuración de GRUB.
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=5
+GRUB_DISTRIBUTOR="DatherX OS"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+GRUB_CMDLINE_LINUX=""
+# Incluir los otros sistemas instalados (Arch, Windows) en el menú.
+GRUB_DISABLE_OS_PROBER=false
+GRUBEOF
+elif ! grep -q '^GRUB_DISABLE_OS_PROBER=' /etc/default/grub; then
+  printf '\n# DatherX: incluir los otros sistemas en el menú de arranque.\nGRUB_DISABLE_OS_PROBER=false\n' >> /etc/default/grub
 fi
 
 # Limpieza para que la ISO no herede un machine-id fijo
