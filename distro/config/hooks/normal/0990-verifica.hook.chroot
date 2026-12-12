@@ -31,6 +31,11 @@ requiere /usr/share/doc/datherx-os/LICENSE "licencia GPL-3 dentro del sistema"
 requiere /usr/share/doc/datherx-os/copyright "aviso de copyright"
 requiere /usr/share/themes/DatherX/gtk-3.0/gtk.css "tema GTK propio"
 requiere /usr/share/icons/DatherX/index.theme "juego de iconos propio"
+# Los PNG chicos se dibujaron a 32 px; los grandes son SVG para no verse
+# cuadrados al escalarlos (menú, panel, bienvenida).
+requiere /usr/share/icons/DatherX/scalable/apps "iconos vectoriales (sin pixelado)"
+contiene /usr/share/icons/DatherX/index.theme 'scalable/apps' \
+  "el tema usa los iconos vectoriales"
 requiere /usr/share/backgrounds/datherx/datherx-limpio.png "fondo del login"
 requiere /usr/local/bin/datherx-actualizaciones "lanzador de actualizaciones"
 requiere /usr/local/bin/datherx-bloqueo "script de bloqueo"
@@ -50,6 +55,9 @@ requiere /usr/lib/grub/i386-pc "GRUB para equipos BIOS"
 requiere /usr/bin/efibootmgr "efibootmgr (entrada de arranque UEFI)"
 contiene /etc/default/grub 'GRUB_DISABLE_OS_PROBER=false' \
   "el GRUB instalado incluirá a los otros sistemas (Arch, Windows)"
+# Sin /boot/grub, update-grub falla en plena instalación.
+requiere /boot/grub "directorio /boot/grub (update-grub durante la instalación)"
+contiene /etc/timezone 'America/Mexico_City' "zona horaria por defecto: Ciudad de México"
 
 contiene /etc/os-release "VERSION_ID=\"$VERSION_ESPERADA\"" "os-release en la versión $VERSION_ESPERADA"
 contiene /etc/os-release "^ID=datherx" "os-release identifica a DatherX"
@@ -64,6 +72,13 @@ contiene /usr/local/bin/datherx-instalar 'LANG="$IDIOMA_LANG"' \
   "el instalador arranca en español"
 contiene /etc/X11/xorg.conf.d/40-datherx-touchpad.conf 'Option "Tapping" "on"' \
   "el touchpad responde a un toque"
+
+# Idioma y teclado del sistema instalado: todo en español de México.
+contiene /etc/locale.conf 'LANG=es_MX.UTF-8' "idioma del sistema en español de México"
+contiene /etc/locale.conf 'LC_NUMERIC=es_MX.UTF-8' "números y fechas en formato mexicano"
+contiene /etc/default/keyboard 'XKBLAYOUT="latam"' "teclado latinoamericano"
+contiene /etc/calamares/modules/locale.conf 'Mexico_City' \
+  "el instalador propone Ciudad de México"
 
 if command -v zenity >/dev/null 2>&1; then
   echo "  ok    zenity instalado (bienvenida y Acerca de)"

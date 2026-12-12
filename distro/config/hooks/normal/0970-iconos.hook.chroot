@@ -1,0 +1,6 @@
+#!/bin/sh
+# DatherX OS — caché de iconos al día (los SVG se ven nítidos al instante)
+set -e
+if [ -d /usr/share/icons/DatherX ]; then
+  gtk-update-icon-cache -f -t /usr/share/icons/DatherX >/dev/null 2>&1 || true
+fi

@@ -54,6 +54,25 @@ case "${LANG:-}" in
 esac
 IDIOMA_LANGUAGE="${LANGUAGE:-es_MX}"
 
+# Si la instalación falla, el registro de Calamares vive en /root/.cache y se
+# pierde al reiniciar. Lo copiamos al sistema recién copiado (que sigue
+# montado) y a la sesión viva, para poder diagnosticar sin adivinar.
+guardar_diagnostico() {
+  RAIZ=$(mount | awk '/calamares-root/ {print $3; exit}')
+  [ -n "$RAIZ" ] || RAIZ=$(mount | awk '/\/tmp\/calamares/ {print $3; exit}')
+  ARCHIVOS="/root/.cache/calamares/session.log /var/log/calamares.log"
+  for f in $ARCHIVOS; do
+    [ -f "$f" ] || continue
+    if [ -n "$RAIZ" ] && [ -d "$RAIZ/root" ]; then
+      cp -f "$f" "$RAIZ/root/datherx-instalacion.log" 2>/dev/null \
+        && echo "registro guardado en el sistema instalado: /root/datherx-instalacion.log"
+    fi
+    cp -f "$f" /tmp/datherx-instalacion.log 2>/dev/null \
+      && echo "registro guardado en la viva: /tmp/datherx-instalacion.log"
+    break
+  done
+}
+
 lanzar_sudo() {
   echo "--> intento 1: sudo -n (sin contraseña)"
   sudo -n env \
@@ -65,7 +84,7 @@ lanzar_sudo() {
     HOME=/root \
     QT_QPA_PLATFORM=xcb \
     QT_AUTO_SCREEN_SCALE_FACTOR=1 \
-    calamares
+    calamares -d
 }
 
 lanzar_pkexec() {
@@ -78,7 +97,7 @@ lanzar_pkexec() {
     XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
     QT_QPA_PLATFORM=xcb \
     QT_AUTO_SCREEN_SCALE_FACTOR=1 \
-    calamares
+    calamares -d
 }
 
 lanzar_sudo
@@ -89,6 +108,7 @@ if [ "$estado" -eq 0 ]; then
 fi
 
 echo "sudo -n falló con estado $estado"
+guardar_diagnostico
 lanzar_pkexec
 estado=$?
 if [ "$estado" -eq 0 ]; then

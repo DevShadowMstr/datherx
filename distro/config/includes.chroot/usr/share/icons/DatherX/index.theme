@@ -47,3 +47,10 @@ Type=Fixed
 Size=512
 Context=Applications
 Type=Fixed
+
+[scalable/apps]
+Size=256
+MinSize=16
+MaxSize=512
+Context=Applications
+Type=Scalable

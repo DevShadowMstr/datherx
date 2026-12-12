@@ -34,6 +34,19 @@ elif ! grep -q '^GRUB_DISABLE_OS_PROBER=' /etc/default/grub; then
   printf '\n# DatherX: incluir los otros sistemas en el menú de arranque.\nGRUB_DISABLE_OS_PROBER=false\n' >> /etc/default/grub
 fi
 
+# /boot/grub TIENE que existir antes de instalar. El ayudante
+# "calamares-bootloader-config" corre "update-grub" en el sistema recién
+# copiado, antes de que el módulo de arranque cree el directorio; si falta,
+# update-grub falla y toda la instalación se detiene justo después de copiar
+# el sistema (era el fallo real del 12-12).
+mkdir -p /boot/grub /boot/efi
+
+# Zona horaria por defecto: el instalador propone esta y la viva la usa.
+if [ -f /usr/share/zoneinfo/America/Mexico_City ]; then
+  ln -sf /usr/share/zoneinfo/America/Mexico_City /etc/localtime
+  printf 'America/Mexico_City\n' > /etc/timezone
+fi
+
 # Limpieza para que la ISO no herede un machine-id fijo
 : > /etc/machine-id
 rm -f /var/lib/dbus/machine-id
